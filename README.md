@@ -9,7 +9,7 @@
 ## Первое занятие
 
 1. Прочитай, как меняется состояние на фронте и в какой такт AXI4-Stream принимает слово. [Регистры и симуляция](theory/01-rtl.md) · [Рукопожатие и пакет](theory/02-axis.md)
-2. Нарисуй на бумаге последние три фронта небольшого пакета с паузой. Затем напиши источник по контракту. [Условия](projects/01-axis/README.md) · [Твой файл RTL](projects/01-axis/axis_packet.sv)
+2. Нарисуй четыре фронта для последнего байта. На трёх приёмник держит паузу, на четвёртом принимает слово. Затем напиши источник по контракту. [Условия](projects/01-axis/README.md) · [Твой файл RTL](projects/01-axis/axis_packet.sv)
 3. Запусти проверку из корня репозитория. Она работает в Vivado XSim 2023.2 и показывает первый байт, у которого разошлись ожидаемое и фактическое поведение.
 
 ```powershell
@@ -32,9 +32,13 @@ py -3 projects/02-bpsk/test_modem.py ModemTests.test_transmitter -v
 
 ```powershell
 py -3 projects/01-axis/run.py --step
+if ($LASTEXITCODE -ne 0) { throw "Проверка RTL завершилась ошибкой" }
 py -3 projects/02-bpsk/test_modem.py -v
+if ($LASTEXITCODE -ne 0) { throw "Проверка модема завершилась ошибкой" }
 py -3 projects/02-bpsk/modem.py tx build/practice/packet.iq --input build/practice/axis/packet.bin
+if ($LASTEXITCODE -ne 0) { throw "Ошибка записи I/Q" }
 py -3 projects/02-bpsk/modem.py rx build/practice/packet.iq --out build/practice/received.bin
+if ($LASTEXITCODE -ne 0) { throw "Ошибка приёма I/Q" }
 fc.exe /b .\build\practice\axis\packet.bin .\build\practice\received.bin
 ```
 
