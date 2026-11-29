@@ -1,4 +1,4 @@
-"""Compare two decision windows on the same quantized noisy I/Q capture."""
+"""Measure bit errors for each decision window on the same noisy capture."""
 
 import random
 
@@ -22,20 +22,27 @@ def noisy_capture(clean: bytes, sigma: float) -> bytes:
 
 
 def bit_errors(expected: bytes, decoded: bytes) -> int:
-    return sum((a ^ b).bit_count() for a, b in zip(expected, decoded, strict=True))
+    """Count differing bits in equally sized payloads. Reject unequal lengths."""
+    raise NotImplementedError("Занятие 4: напиши bit_errors в noise_lab.py.")
 
 
 def main() -> None:
     payload = bytes(range(256))
     clean = modulate(payload)
     print(f"{len(payload) * 8} bits, seed {SEED}. Counts are bit errors.")
-    print(f"sigma/A   1 sample   {SAMPLES_PER_SYMBOL} samples")
+    windows = (1, 4, SAMPLES_PER_SYMBOL)
+    print("sigma/A     N=1     N=4     N=8")
     for ratio in (0, 1, 2):
         capture = noisy_capture(clean, ratio * AMPLITUDE)
-        first = bit_errors(payload, demodulate(capture, decision_samples=1))
-        summed = bit_errors(payload, demodulate(capture))
-        print(f"{ratio:>7}   {first:>8}   {summed:>9}")
+        counts = []
+        for window in windows:
+            decoded = demodulate(capture, decision_samples=window)
+            counts.append(bit_errors(payload, decoded))
+        print(f"{ratio:>7}" + "".join(f"{count:>8}" for count in counts))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except NotImplementedError as error:
+        raise SystemExit(str(error)) from None

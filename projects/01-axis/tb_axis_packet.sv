@@ -7,6 +7,7 @@ module tb_axis_packet;
     logic rst_n = 0;
     logic start = 0;
     logic [7:0] first_byte = 0, length = 0;
+    logic [7:0] step = 1;
     logic [7:0] tdata;
     logic tvalid, tlast;
     logic tready = 0;
@@ -60,9 +61,9 @@ module tb_axis_packet;
         launch(8'h41, 0);
         check_idle();
 
-        packet_file = $fopen("packet.bin", "wb");
+        packet_file = $fopen("packet.tmp", "wb");
         if (!packet_file)
-            $fatal(1, "Cannot write packet.bin");
+            $fatal(1, "Cannot write packet.tmp");
         capture = 1;
         launch(8'h41, 4);
         take_byte(8'h41, 0, 1);
@@ -94,6 +95,30 @@ module tb_axis_packet;
         for (int index = 0; index < 255; index++)
             take_byte(index[7:0], index == 254, 0);
         check_idle();
+
+        launch(8'h12, 1);
+        start = 1;         // A fresh command coincides with the last transfer.
+        length = 2;
+        take_byte(8'h12, 1, 0);
+        start = 0;
+        check_idle();
+
+        if ($test$plusargs("CHECK_STEP")) begin
+            step = 3;
+            launch(8'hFE, 3);
+            step = 1;
+            take_byte(8'hFE, 0, 0);
+            take_byte(8'h01, 0, 2);
+            take_byte(8'h04, 1, 0);
+            check_idle();
+            step = 0;
+            launch(8'h7E, 2);
+            step = 8'hFF;
+            take_byte(8'h7E, 0, 0);
+            take_byte(8'h7E, 1, 1);
+            check_idle();
+            $display("PASS step");
+        end
 
         $display("PASS axis_packet");
         $finish;

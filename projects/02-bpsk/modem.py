@@ -13,32 +13,13 @@ SYMBOL_BYTES = SAMPLES_PER_SYMBOL * IQ.size
 
 
 def modulate(payload: bytes) -> bytes:
-    samples = bytearray()
-    for value in payload:
-        for shift in range(7, -1, -1):
-            bit = (value >> shift) & 1
-            i = -AMPLITUDE if bit else AMPLITUDE
-            samples.extend(IQ.pack(i, 0) * SAMPLES_PER_SYMBOL)
-    return bytes(samples)
+    """Encode arbitrary payload bytes as signed little-endian I/Q pairs."""
+    raise NotImplementedError("Занятие 3: напиши modulate в modem.py.")
 
 
 def demodulate(samples: bytes, decision_samples: int = SAMPLES_PER_SYMBOL) -> bytes:
     """Use the first decision_samples of each aligned symbol for the decision."""
-    if not 1 <= decision_samples <= SAMPLES_PER_SYMBOL:
-        raise ValueError("Decision window must fit inside one symbol.")
-    if len(samples) % (BITS_PER_BYTE * SYMBOL_BYTES):
-        raise ValueError("Incomplete byte: expected a whole number of 8-symbol groups.")
-
-    payload = bytearray()
-    for byte_start in range(0, len(samples), BITS_PER_BYTE * SYMBOL_BYTES):
-        value = 0
-        for bit_index in range(BITS_PER_BYTE):
-            start = byte_start + bit_index * SYMBOL_BYTES
-            window = samples[start : start + decision_samples * IQ.size]
-            total_i = sum(i for i, q in IQ.iter_unpack(window))
-            value = (value << 1) | int(total_i < 0)
-        payload.append(value)
-    return bytes(payload)
+    raise NotImplementedError("Занятие 4: напиши demodulate в modem.py.")
 
 
 def save(path: Path, data: bytes) -> None:
@@ -76,7 +57,7 @@ def main() -> None:
             unit = "byte" if len(payload) == 1 else "bytes"
             print(f"RX {len(payload)} {unit} | {payload.hex(' ')}")
             print(repr(payload.decode("utf-8", errors="backslashreplace")))
-    except (ValueError, OSError) as error:
+    except (NotImplementedError, ValueError, OSError) as error:
         parser.exit(1, f"{error}\n")
 
 

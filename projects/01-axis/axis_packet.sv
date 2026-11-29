@@ -6,26 +6,15 @@ module axis_packet (
     input  logic       start,
     input  logic [7:0] first_byte,
     input  logic [7:0] length,
+    input  logic [7:0] step,
     output logic [7:0] tdata,
     output logic       tvalid,
     input  logic       tready,
     output logic       tlast
 );
-    logic [7:0] bytes_left;
-
-    assign tvalid = (bytes_left != 8'd0);
-    assign tlast  = (bytes_left == 8'd1);
-
-    always_ff @(posedge clk) begin
-        if (!rst_n) begin
-            bytes_left <= 8'd0;
-            tdata      <= 8'd0;
-        end else if (tvalid && tready) begin
-            bytes_left <= bytes_left - 8'd1;
-            tdata      <= tdata + 8'd1;
-        end else if (!tvalid && start) begin
-            bytes_left <= length;
-            tdata      <= first_byte;
-        end
-    end
+    // Занятие 1. Замени эти заглушки своим источником пакетов с шагом 1.
+    // Занятие 2. Реализуй изменение шага по контракту в README.
+    assign tvalid = 1'b0;
+    assign tlast  = 1'b0;
+    assign tdata  = 8'h00;
 endmodule
