@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 270" width="1080" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">От пакета AXI4-Stream до символов BPSK</title>
+  <desc id="desc">Четыре байта 41, 42, 43, 44 приняты на фронтах с ready=1. Перед последним приёмом байт 44 удерживается три такта. Его биты 01000100 показаны как знаки I. На каждый бит приходится восемь отсчётов.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #f0f5fa }
+    .title { font-size: 24px; font-weight: 650 }
+    .sub { font-size: 16px; fill: #b4c7d4 }
+    .mono { font: 16px Consolas, "Liberation Mono", monospace; fill: #d9e6f0 }
+    .value { font: 18px Consolas, "Liberation Mono", monospace; fill: #f9e5c1 }
+  </style>
+  <rect width="1080" height="270" rx="16" fill="#102131"/>
+  <path d="M550 24V246" stroke="#3c5363"/>
+
+  <text x="28" y="39" text-anchor="start" class="title">Пакет AXI4-Stream</text>
+  <text x="28" y="66" text-anchor="start" class="sub">Восемь фронтов такта при TVALID = 1</text>
+  <text x="576" y="39" text-anchor="start" class="title">Последний байт в BPSK</text>
+  <text x="576" y="66" text-anchor="start" class="sub">0x44 · старший бит первым</text>
+  <rect x="332" y="84" width="144" height="124" rx="4" fill="#453a30"/>
+  <path d="M140 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M188 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M236 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M284 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M332 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M380 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M428 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M476 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M524 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M675 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M723 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M771 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M819 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M867 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M915 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M963 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M1011 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <path d="M1059 86V207" stroke="#547082" stroke-opacity=".34" stroke-dasharray="2 5"/>
+  <text x="28" y="110" text-anchor="start" class="mono">TDATA</text>
+  <text x="28" y="149" text-anchor="start" class="mono">TREADY</text>
+  <text x="28" y="188" text-anchor="start" class="mono">TLAST</text>
+  <text x="28" y="221" text-anchor="start" class="sub">Принято</text>
+  <polygon points="140,104 145,92 231,92 236,104 231,116 145,116" fill="#203441" stroke="#d6b989" stroke-width="1.4"/>
+  <text x="188.0" y="110" text-anchor="middle" class="value">41</text>
+  <polygon points="236,104 241,92 279,92 284,104 279,116 241,116" fill="#203441" stroke="#d6b989" stroke-width="1.4"/>
+  <text x="260.0" y="110" text-anchor="middle" class="value">42</text>
+  <polygon points="284,104 289,92 327,92 332,104 327,116 289,116" fill="#203441" stroke="#d6b989" stroke-width="1.4"/>
+  <text x="308.0" y="110" text-anchor="middle" class="value">43</text>
+  <polygon points="332,104 337,92 519,92 524,104 519,116 337,116" fill="#203441" stroke="#d6b989" stroke-width="1.4"/>
+  <text x="428.0" y="110" text-anchor="middle" class="value">44</text>
+  <path d="M140 150 H188 V135 H236 H284 H332 V150 H380 H428 H476 V135 H524" fill="none" stroke="#62d9c3" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M140 188 H188 H236 H284 H332 V173 H380 H428 H476 H524" fill="none" stroke="#f4c78d" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="212.0" cy="216" r="4" fill="#62d9c3"/>
+  <circle cx="260.0" cy="216" r="4" fill="#62d9c3"/>
+  <circle cx="308.0" cy="216" r="4" fill="#62d9c3"/>
+  <circle cx="500.0" cy="216" r="4" fill="#62d9c3"/>
+  <text x="28" y="250" text-anchor="start" class="sub">Перед приёмом 0x44 источник держит байт три такта.</text>
+  <text x="576" y="110" text-anchor="start" class="sub">Бит</text>
+  <text x="699.0" y="111" text-anchor="middle" class="value">0</text>
+  <text x="747.0" y="111" text-anchor="middle" class="value">1</text>
+  <text x="795.0" y="111" text-anchor="middle" class="value">0</text>
+  <text x="843.0" y="111" text-anchor="middle" class="value">0</text>
+  <text x="891.0" y="111" text-anchor="middle" class="value">0</text>
+  <text x="939.0" y="111" text-anchor="middle" class="value">1</text>
+  <text x="987.0" y="111" text-anchor="middle" class="value">0</text>
+  <text x="1035.0" y="111" text-anchor="middle" class="value">0</text>
+  <text x="663" y="144" text-anchor="end" class="mono">+4096</text>
+  <text x="663" y="167" text-anchor="end" class="mono">0</text>
+  <text x="663" y="191" text-anchor="end" class="mono">−4096</text>
+  <path d="M675 162H1059" stroke="#91a9b8" stroke-dasharray="5 5"/>
+  <path d="M675 138 H723 V186 H771 V138 H819 H867 H915 V186 H963 V138 H1011 H1059" fill="none" stroke="#62d9c3" stroke-width="3" stroke-linejoin="round"/>
+  <text x="576" y="218" text-anchor="start" class="mono">I[n]</text>
+  <path d="M626 213H662" stroke="#62d9c3" stroke-width="3"/>
+  <text x="689" y="218" text-anchor="start" class="mono">Q[n] = 0</text>
+  <path d="M790 213H826" stroke="#91a9b8" stroke-dasharray="5 5"/>
+  <text x="576" y="250" text-anchor="start" class="sub">8 символов × 8 отсчётов = 64 пары I/Q.</text>
+</svg>
