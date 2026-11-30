@@ -6,6 +6,8 @@
 
 **[Пошаговый план с командами](ROADMAP.md)** · [Учебник по темам](theory/README.md) · [Практикум по RTL](projects/01-axis/README.md) · [Практикум по ЦОС](projects/02-bpsk/README.md)
 
+**Продолжение на Zynq-7100 и RK3568.** [Курс SoC и Embedded Linux](theory/soc-linux/README.md) · [Локальный тренажёр](theory/soc-linux/workbench.html) · [Единый учебник PDF](theory/soc-linux/materials/rk3568-zynq-boot-guide.pdf) · [Сквозные проекты](theory/soc-linux/PROJECTS.md)
+
 ## Занятие 1. Что мне предложил ИИ
 
 ИИ предложил начать с источника пакетов AXI4-Stream. Я задам начальный байт `0x41` и длину 4. Блок должен выдать `41 42 43 44` — это `ABCD` в ASCII. Стенд на три такта остановит приём перед последней буквой. Моя задача — сделать так, чтобы `D` дождалась приёмника и попала в выходной файл один раз.

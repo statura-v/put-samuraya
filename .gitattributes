@@ -5,3 +5,7 @@
 *.md text eol=lf
 *.bin binary
 *.iq binary
+*.pdf binary
+*.png binary
+*.zip binary
+theory/soc-linux/brief/*.md -text

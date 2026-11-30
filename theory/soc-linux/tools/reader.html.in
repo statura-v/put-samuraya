@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Путь самурая · SoC и Embedded Linux</title>
+<style>
+:root{color-scheme:light;--ink:#162b34;--muted:#52646c;--teal:#075f60;--line:#cbd6d4;--paper:#fbfaf6;--wash:#edf3ef}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.62 "Segoe UI",Arial,sans-serif}
+a{color:var(--teal);text-underline-offset:.19em}a:hover{text-decoration-thickness:2px}button,select,input,textarea{font:inherit;color:inherit}
+button,.action{display:inline-block;background:var(--teal);color:white;border:1px solid var(--teal);border-radius:5px;padding:.36rem .85rem;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}select,input,textarea{border:1px solid #a9b8b6;background:white;border-radius:4px;padding:.36rem .55rem}
+:focus-visible{outline:3px solid #cc671a;outline-offset:3px}.top{background:#163c42;color:white}.top>div{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 2rem;flex-wrap:wrap}
+.top a{color:white}.brand{font-size:1.14rem;font-weight:680;text-decoration:none}.toolbar{display:flex;gap:1.2rem;flex-wrap:wrap}
+.layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(225px,295px) minmax(0,1fr);gap:clamp(1.5rem,4vw,5rem);padding:2rem}
+.sidebar{border-right:1px solid var(--line);padding-right:1.3rem}.sidebar summary{font-weight:650;cursor:pointer;padding:.5rem 0}.sidebar details{border-bottom:1px solid var(--line)}
+.sidebar a{display:block;font-size:.94rem;line-height:1.4;padding:.44rem .45rem .44rem .6rem;text-decoration:none}.sidebar a:hover,.sidebar [aria-current=page]{background:var(--wash);text-decoration:underline}
+main:focus{outline:0}article img{max-width:100%;height:auto}main{max-width:84ch;min-width:0}h1,h2,h3{line-height:1.2;text-wrap:balance}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4vw,3.25rem);font-weight:600;margin:.25rem 0 1rem}
+h2{font-size:1.48rem;margin:1.7rem 0 .7rem}h3{font-size:1.12rem;margin:1.25rem 0 .45rem}.context{color:var(--muted);font-size:.9rem;font-weight:650}
+p{margin:.7rem 0 1rem}li{margin:.28rem 0}table{border-collapse:collapse;width:100%;font-size:.92em;background:white}th,td{border-bottom:1px solid var(--line);padding:.48rem .6rem;text-align:left;vertical-align:top}th{background:var(--wash)}.table-wrap,pre{max-width:100%;overflow-x:auto}
+code{font-family:Consolas,monospace;font-size:.91em;overflow-wrap:anywhere}pre{background:#edf0ed;border-left:3px solid #659088;padding:.9rem}pre code{overflow-wrap:normal}article p, article li{overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:1.7rem 0}.links,.steps{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;align-items:center}.steps{justify-content:space-between}
+.note{background:var(--wash);border:1px solid var(--line);padding:1rem 1.2rem;border-radius:6px;margin:1.25rem 0}.note>h2:first-child,.note>p:first-child{margin-top:0}.note label{display:block;margin-top:.6rem}.note textarea{display:block;min-height:5.4rem;width:100%;resize:vertical}.quiet{color:var(--muted);font-size:.93rem}
+fieldset{border:1px solid var(--line);border-radius:6px;padding:1rem;margin:1.2rem 0}fieldset label{display:block;padding:.28rem 0}fieldset button{margin-top:.6rem}fieldset legend{font-weight:650}#notice{min-height:1.5em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:1rem}.cards>a{padding:1rem;border:1px solid var(--line);border-radius:5px;text-decoration:none;background:white}.cards>a:hover strong{text-decoration:underline}.cards span{display:block;color:var(--muted);font-size:.93rem;margin-top:.4rem}
+@media(max-width:760px){.top>div{padding:.8rem 1rem}.layout{display:flex;flex-direction:column;gap:.8rem;padding:1rem}.sidebar{border:0;padding:0}.sidebar>details{border-bottom:1px solid var(--line)}.sidebar>details>nav{max-height:48vh;overflow:auto}.toolbar{gap:.7rem}}
+@media print{.top,.sidebar,.steps,.note,fieldset,#notice{display:none}.layout{display:block;padding:0}main{max-width:100%}}
+</style></head>
+<body><header class="top"><div><a class="brand" href="#home">Путь самурая</a><nav aria-label="Разделы" class="toolbar"><a href="#home">Курс</a><a href="#projects">Проекты</a><a href="#experiments">Модели</a><a href="#journal">Журнал</a></nav></div></header>
+<div class="layout"><aside class="sidebar"><details id="contents"><summary>Оглавление · 47 глав</summary><nav id="chapters" aria-label="Главы"></nav></details></aside><main id="view" tabindex="-1"></main></div>
+<script type="application/json" id="courseData"><!--COURSE_DATA--></script>
+<script><!--EXPERIMENTS_JS--></script>
+<script>
+'use strict';
+const docs=JSON.parse(document.getElementById('courseData').textContent);
+const bySlug=new Map(docs.map(d=>[d.slug,d])), chapterDocs=docs.filter(d=>d.n);
+const view=document.getElementById('view'), catalogue=document.getElementById('chapters');
+const states=['Не изучалась','Изучается','Требует повторения','Теория освоена','Практика освоена'];
+const storeKey='put-samuraya.soc-linux.progress.v1'; let records={}, storageOK=true, stopModel=null;
+function validate(data){
+  if(!data||data.version!==1||!data.chapters||typeof data.chapters!=='object'||Array.isArray(data.chapters))throw Error('Ожидается JSON-журнал курса версии 1.');
+  const clean={};
+  for(const [id,row] of Object.entries(data.chapters)){
+    if(!/^(?:[1-9]|[1-3][0-9]|4[0-7])$/.test(id)||!row||!states.includes(row.status)||typeof row.note!=='string')throw Error('В файле есть неизвестная глава или некорректная запись.');
+    clean[id]={status:row.status,note:row.note};
+  }
+  return clean;
+}
+try{const raw=localStorage.getItem(storeKey);if(raw)records=validate(JSON.parse(raw));}
+catch{storageOK=false;}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify({version:1,chapters:records}));storageOK=true;}
+  catch{storageOK=false;} return storageOK;}
+const $=id=>document.getElementById(id);
+const el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
+function link(label,href){const a=el('a',label);a.href=href;return a;}
+function title(t,context){view.replaceChildren();if(context){const p=el('div',context);p.className='context';view.append(p);}view.append(el('h1',t));document.title=t+' · Путь самурая';}
+for(const part of new Set(chapterDocs.map(c=>c.part))){
+  const group=el('details');group.append(el('summary',part));
+  chapterDocs.filter(c=>c.part===part).forEach(c=>group.append(link(c.title,'#'+c.slug)));catalogue.append(group);
+}
+if(matchMedia('(min-width:761px)').matches)$('contents').open=true;
+const quizzes={
+  7:['При входе в Linux на AArch64 где искать физический адрес DTB?',['В x0','В r2, как в протоколе ARM32','В первом слове корневой ФС'],0,'Протокол arm64 выделяет x0 под физический адрес DTB. На ARM32 с Device Tree эту роль выполняет r2.'],
+  8:['Канал W уже передал данные AXI4-Lite. AWVALID пока равен 0. Что вправе сделать подчинённый IP?',['Сразу выдать успешный ответ B','Сохранить принятое слово и дождаться адреса','Считать адрес равным нулю'],1,'Каналы адреса и данных независимы. Для ответа на запись ведомый должен принять и AW, и W.'],
+  13:['Страница 4 КиБ, VA 0x40001234. PTE отображает её на кадр с базой 0x18005000. Какой получится PA?',['0x18005234','0x18006234','0x40001234'],0,'При трансляции сохраняется младшее 12-битное смещение 0x234. Прибавь его к базе физического кадра.'],
+  16:['Два потока C делят payload и флаг готовности. Как опубликовать обычный payload через атомарный флаг при одном производителе и одном чтении?',['Объявить флаг volatile','Выполнить обычные чтения в цикле','Записать флаг с release и прочитать опубликованное значение с acquire'],2,'Запись payload до release становится видна читателю после acquire, прочитавшего это значение. Для повторного использования буфера нужен также протокол возврата владения.'],
+  26:['При размере страницы 4096 байт регистр лежит по PA 0x41200010. Какую пару взять для mmap через /dev/mem?',['offset 0x41200010, внутри окна 0','offset 0x41200000, внутри окна 0x10','offset 0x10, внутри окна 0x41200000'],1,'Файловое смещение для mmap выравнивают по странице. До нужного регистра остаётся 16 байт внутри отображения.'],
+  35:['RX по некогерентному HP завершён, streaming mapping оставлен для следующего оборота. Что делает драйвер перед чтением CPU?',['Передаёт приложению физический адрес','Читает сразу после получения IRQ','Вызывает dma_sync_single_for_cpu для этого mapping'],2,'IRQ сообщает о событии контроллера. При повторно используемом streaming mapping DMA API отдельно передаёт буфер CPU и обеспечивает видимость записей устройства.'],
+  47:['Два RX-канала, 30,72 млн комплексных отсчётов/с на канал. I и Q по 16 бит. Каков суммарный полезный поток?',['122,88 МБ/с','245,76 МБ/с','491,52 МБ/с'],1,'Каждая комплексная выборка канала занимает 4 байта. Умножь 30,72 млн на 2 канала и на 4 байта. Служебные передачи считаются отдельно.']
+};
+function quiz(row){
+  const [q,choices,correct,explanation]=row;const box=el('fieldset');box.append(el('legend','Самопроверка'),el('p',q));
+  const btn=el('button','Проверить ответ'), feedback=el('p');feedback.setAttribute('aria-live','polite');btn.disabled=true;
+  let pick=-1;choices.forEach((name,i)=>{const label=el('label'),input=el('input');input.type='radio';input.name='selfcheck';input.onchange=()=>{pick=i;btn.disabled=false;feedback.textContent='';};label.append(input,document.createTextNode(' '+name));box.append(label);});
+  btn.onclick=()=>{if(pick>=0)feedback.textContent=(pick===correct?'Верно. ':'Стоит пересмотреть ответ. ')+explanation;};box.append(btn,feedback);view.append(box);
+}
+function editor(n){
+  const box=el('section');box.className='note';const current=records[n]||{status:states[0],note:''};
+  box.innerHTML='<h2>Отметка по главе</h2><label>Состояние <select id="status"></select></label><label>Результат или вопрос для разбора<textarea id="evidence"></textarea></label><p class="quiet" id="saved" aria-live="polite"></p>';
+  view.append(box);states.forEach(s=>$('status').add(new Option(s,s)));$('status').value=current.status;$('evidence').value=current.note;
+  $('saved').textContent=storageOK?'Отметки сохраняются в этом браузере. Копию можно выгрузить в журнале.':'Сведения доступны до закрытия страницы. Выгрузи копию в журнале.';
+  function changed(){records[n]={status:$('status').value,note:$('evidence').value};$('saved').textContent=save()?'Сохранено в этом браузере.':'Сохранено до закрытия страницы. Выгрузи копию в журнале.';}
+  $('status').onchange=changed;$('evidence').oninput=changed;
+}
+function article(d){
+  title(d.title,d.part||'Материалы курса');const body=el('article');body.innerHTML=d.body;view.append(body);
+  if(d.n){if(quizzes[d.n])quiz(quizzes[d.n]);editor(d.n);const steps=el('nav');steps.className='steps';steps.ariaLabel='Соседние главы';
+    if(d.n>1)steps.append(link('← Предыдущая глава','#chapter-'+(d.n-1)));if(d.n<47)steps.append(link('Следующая глава →','#chapter-'+(d.n+1)));view.append(steps);}
+}
+function home(){
+  title('От RTL до работающего Linux','Путь самурая · FPGA и SoC');const block=el('section');
+  block.innerHTML='<p>Проследи один сигнал от регистра в программируемой логике до процесса Linux. Основной стенд — TZT Zynq-7100 с AD9361. Загрузка Diasom RK3568 даёт второй пример с реальной разметкой и Barebox.</p><div class="cards"><a href="#chapter-1"><strong>Открыть первую главу →</strong><span>Архитектура SoC, PS и PL</span></a><a href="materials/rk3568-zynq-boot-guide.pdf"><strong>Открыть учебник PDF →</strong><span>Атлас загрузки, Device Tree и главы курса</span></a><a href="#projects"><strong>Четыре проекта →</strong><span>Регистры, общая память, DMA и радиотракт</span></a><a href="#experiments"><strong>Пошаговые модели →</strong><span>Загрузка, AXI, MMU, кэш, потоки и DMA</span></a></div><h2>Работа со своим стендом</h2><p><a href="#hardware">Карта адресов конкретного XSA</a> и <a href="materials/rk3568-zynq-dt-lab.zip">архив практикума DTS/DTB</a> помогают сверить учебный пример с железом. В <a href="#reading">навигаторе по источникам</a> указано, где проверить каждый механизм.</p><p><a href="#inventory">Связь с исходными материалами</a> · <a href="#progress">Исходный уровень и наблюдения на плате</a> · <a href="#roadmap">Маршрут на 18 месяцев</a> · <a href="#foundations">Исходные 12 глав по RTL и DSP</a></p>';view.append(block);
+}
+function journal(){
+  title('Журнал обучения','Путь самурая');const p=el('p','Поставь отметку в конце главы и сохрани результат опыта. Экспорт переносит отметки и заметки между браузерами. При импорте записи из файла обновляют соответствующие главы.');view.append(p);
+  const actions=el('div');actions.className='links';const exp=el('button','Выгрузить JSON'),imp=el('button','Загрузить JSON'),file=el('input'),notice=el('p');
+  file.type='file';file.accept='.json,application/json';file.hidden=true;notice.id='notice';notice.setAttribute('aria-live','polite');
+  exp.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,chapters:records},null,2)],{type:'application/json'}));const a=link('Скачать',url);a.download='put-samuraya-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  imp.onclick=()=>file.click();file.onchange=async()=>{if(!file.files.length)return;try{const entries=validate(JSON.parse(await file.files[0].text()));Object.assign(records,entries);const ok=save();journal();$('notice').textContent='Загружено записей: '+Object.keys(entries).length+(ok?'.':'. Копия доступна до закрытия страницы.');}catch(e){notice.textContent='Файл не загружен. '+e.message;}finally{file.value='';}};
+  actions.append(exp,imp,file);view.append(actions,notice);const t=el('table'),head=t.createTHead().insertRow();['Глава','Состояние'].forEach(s=>head.append(el('th',s)));const body=t.createTBody();chapterDocs.forEach(c=>{const r=body.insertRow();r.insertCell().append(link(c.title,'#'+c.slug));r.insertCell().textContent=records[c.n]?.status||states[0];});view.append(t);
+}
+function route(){
+  if(stopModel){stopModel();stopModel=null;}
+  const slug=location.hash.slice(1)||'home',d=bySlug.get(slug);
+  for(const a of catalogue.querySelectorAll('a')){if(a.hash==='#'+slug){a.setAttribute('aria-current','page');a.parentElement.open=true;}else a.removeAttribute('aria-current');}
+  if(d)article(d);else if(slug==='experiments'){title('Пошаговые модели','Лабораторный практикум');const host=el('div');view.append(host);stopModel=window.initExperiments(host);}
+  else if(slug==='journal')journal();else home();
+}
+window.addEventListener('hashchange',()=>{route();view.focus({preventScroll:true});window.scrollTo(0,0);});route();
+</script></body></html>
