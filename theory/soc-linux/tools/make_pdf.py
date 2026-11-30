@@ -107,7 +107,7 @@ def ref(key, label):
 
 def make_parts(root):
     course = root / "theory" / "soc-linux"
-    intro = Part("intro", "От RTL до работающей Linux-системы", "ПУТЬ САМУРАЯ  /  УЧЕБНЫЙ КУРС", "",
+    intro = Part("intro", "От RTL до работающей Linux-системы", "УЧЕБНЫЙ КУРС", "",
                  level=1)
     intro.body = f"""
     <p class="lead">Проследи один отсчёт от вывода FPGA до процесса Linux и одну команду в обратную сторону.</p>
@@ -208,7 +208,7 @@ def prepare_links(parts, course, root):
     library.body += '<h2>Примеры из каталога examples</h2><ul>' + "".join(
         f'<li>{ref(p.key,p.source.relative_to(course / "examples").as_posix())}</li>' for p in examples)+"</ul>"
     if local:
-        library.body += '<h2>Другие файлы репозитория</h2><p>Открой эти пути от корня «Пути самурая». Здесь находятся исходные тренировки и материалы для самостоятельных опытов.</p><ul>'+"".join(f'<li><code>{esc(t)}</code></li>' for t in sorted(local))+"</ul>"
+        library.body += '<h2>Другие файлы репозитория</h2><p>Пути к упражнениям и материалам для самостоятельной работы указаны от корня репозитория.</p><ul>'+"".join(f'<li><code>{esc(t)}</code></li>' for t in sorted(local))+"</ul>"
 
 
 def populate_nav(parts, chaps, pages):
@@ -360,7 +360,7 @@ def main():
                 straightened+=1
         w,h=page.rect.width,page.rect.height
         page.draw_line(fitz.Point(48,h-33),fitz.Point(w-48,h-33),color=(.70,.79,.77),width=.45)
-        page.insert_text((48,h-21),"PUT SAMURAYA    /    FPGA   +   SoC   +   EMBEDDED LINUX",fontname="helv",fontsize=7,color=(.22,.38,.40))
+        page.insert_text((48,h-21),"FPGA, SoC, Embedded Linux",fontname="helv",fontsize=7,color=(.22,.38,.40))
         page.insert_text((w-92,h-21),f"{i+1} / {len(result)}",fontname="helv",fontsize=7.8,color=(.12,.32,.34))
     toc=[[1,"Атлас загрузки и Device Tree",1]]+[[2,t,n,info] for _,t,n,info in old.get_toc(simple=False)]
     for p in parts:
@@ -369,7 +369,7 @@ def main():
         dest={"kind":fitz.LINK_GOTO,"page":numbers[p.key]-1,"to":fitz.Point(0,positions[p.key]),"zoom":0}
         toc.append([p.level,p.title,numbers[p.key],dest])
     result.set_toc(toc)
-    result.set_metadata(dict(title="Путь самурая. FPGA, SoC и Embedded Linux",author="Путь самурая",subject="Атлас загрузки и Device Tree, 47 глав и 4 проекта"))
+    result.set_metadata(dict(title="FPGA, SoC и Embedded Linux",subject="Атлас загрузки и Device Tree, 47 глав и 4 проекта"))
     args.output.parent.mkdir(parents=True,exist_ok=True)
     # Keeping the temporary PDF on the output volume makes replacement atomic
     # even when this script is launched from a different disk.
