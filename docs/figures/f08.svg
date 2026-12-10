@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="name">
+<title id="name">Как один пакет оказался в трёх буферах</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#466573" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#466573"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="283" rx="20" fill="#f4f7f5" stroke="#bccdcf" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="283" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#057564" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="26" fill="#152f3b" font-weight="700" text-anchor="start">Как один пакет оказался в трёх буферах</text>
+<text x="960" y="46" font-size="17" fill="#466573" font-weight="600" text-anchor="end" class="mono">ДИАПАЗОН</text>
+<rect x="42" y="114" width="388.827" height="64" rx="7" fill="#bde7da" stroke="#152f3b" stroke-width="1.6"/>
+<rect x="432.827" y="114" width="388.827" height="64" rx="7" fill="#ffda65" stroke="#152f3b" stroke-width="1.6"/>
+<rect x="823.653" y="114" width="132.347" height="64" rx="7" fill="#c5dff2" stroke="#152f3b" stroke-width="1.6"/>
+<text x="237.413" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Дескриптор 1</text>
+<path d="M237.41333333333333 180V202L237.41333333333333 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237.413" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">256 байт</text>
+<text x="628.24" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Дескриптор 2</text>
+<path d="M628.24 180V202L628.24 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="628.24" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">256 байт</text>
+<text x="863" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Дескриптор 3</text>
+<path d="M890.8266666666666 180V202L863 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="863" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">88 байт</text>
+</svg>

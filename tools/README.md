@@ -6,10 +6,13 @@
 
 ```sh
 python tools/build_roadmap.py
+python tools/build_book.py
 python theory/soc-linux/tools/make_workbench.py
 python check.py materials
 ```
 
 Генератор обновляет [текстовый маршрут](../ROADMAP.md) и данные для [интерактивной карты](../docs/index.html). Он проверяет наличие материалов, уникальность шагов, порядок зависимостей и локальные ссылки. Команда `materials` также сверяет наличие разделов в офлайн-читалке и тестовые наборы для Zynq. При изменении числа шагов или этапов обновите [обложку](../docs/roadmap.svg) и [README](../README.md).
+
+Для [режима чтения](../docs/book.html) команда `python tools/build_book.py` собирает главы из Markdown. Каждой главе нужна иллюстрация в `docs/figures/`. Проверка `python tools/build_book.py --check` сверяет опубликованный текст с исходниками. Для пересборки PDF выполните `python theory/soc-linux/tools/make_pdf.py` с зависимостями из [описания курса](../theory/soc-linux/README.md).
 
 Откройте карту, найдите новый шаг через поиск и проверьте переход к условию. После публикации GitHub Pages обслуживает каталог `docs` из ветки `main`.

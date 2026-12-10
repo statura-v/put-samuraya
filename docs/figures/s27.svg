@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="262" viewBox="0 0 1000 262" role="img" aria-labelledby="name">
+<title id="name">Числа относятся к одному экземпляру UIO и одному наблюдателю без перезапуска устройства.</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b3c9ce" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#b3c9ce"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="260" rx="20" fill="#152f3b" stroke="#152f3b" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="260" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#ffda65" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="26" fill="#ffffff" font-weight="700" text-anchor="start">Изменение счётчика UIO на три</text>
+<text x="960" y="46" font-size="17" fill="#b3c9ce" font-weight="600" text-anchor="end" class="mono">ВРЕМЯ →</text>
+<path d="M56 148H955" fill="none" stroke="#b3c9ce" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M148.25 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<circle cx="148.25" cy="148" r="15" fill="#152f3b" stroke="#bde7da" stroke-width="3"/>
+<circle cx="148.25" cy="148" r="6" fill="#bde7da" stroke="none" stroke-width="2"/>
+<text x="148.25" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Чтение 1</text>
+<text x="148.25" y="215" font-size="21" fill="#bde7da" font-weight="600" text-anchor="middle">124</text>
+<path d="M382.75 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<circle cx="382.75" cy="148" r="15" fill="#152f3b" stroke="#c5dff2" stroke-width="3"/>
+<circle cx="382.75" cy="148" r="6" fill="#c5dff2" stroke="none" stroke-width="2"/>
+<text x="382.75" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">События</text>
+<text x="382.75" y="215" font-size="21" fill="#c5dff2" font-weight="600" text-anchor="middle">уведомления</text>
+<path d="M617.25 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<circle cx="617.25" cy="148" r="15" fill="#152f3b" stroke="#ffda65" stroke-width="3"/>
+<circle cx="617.25" cy="148" r="6" fill="#ffda65" stroke="none" stroke-width="2"/>
+<text x="617.25" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Чтение 2</text>
+<text x="617.25" y="215" font-size="21" fill="#ffda65" font-weight="600" text-anchor="middle">127</text>
+<path d="M851.75 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<circle cx="851.75" cy="148" r="15" fill="#152f3b" stroke="#ffac88" stroke-width="3"/>
+<circle cx="851.75" cy="148" r="6" fill="#ffac88" stroke="none" stroke-width="2"/>
+<text x="851.75" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Разность</text>
+<text x="851.75" y="215" font-size="21" fill="#ffac88" font-weight="600" text-anchor="middle">3</text>
+</svg>

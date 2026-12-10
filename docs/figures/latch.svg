@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410" role="img" aria-labelledby="name">
+<title id="name">До и после фронта такта. Вход D остаётся прежним вблизи активного фронта.</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b3c9ce" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#b3c9ce"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="408" rx="20" fill="#152f3b" stroke="#152f3b" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="408" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#ffda65" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="26" fill="#ffffff" font-weight="700" text-anchor="start">Когда регистр меняет состояние</text>
+<text x="960" y="46" font-size="17" fill="#b3c9ce" font-weight="600" text-anchor="end" class="mono">ПРИМЕР • 5 ФРОНТОВ</text>
+<path d="M260 83V383" fill="none" stroke="#b3c9ce" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="260" y="79" font-size="19" fill="#b3c9ce" font-weight="700" text-anchor="middle">1</text>
+<rect x="388" y="84" width="44" height="297" rx="6" fill="#334d52" stroke="none" stroke-width="1.6"/>
+<path d="M410 83V383" fill="none" stroke="#b3c9ce" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="410" y="79" font-size="19" fill="#ffda65" font-weight="700" text-anchor="middle">2</text>
+<path d="M560 83V383" fill="none" stroke="#b3c9ce" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="560" y="79" font-size="19" fill="#b3c9ce" font-weight="700" text-anchor="middle">3</text>
+<path d="M710 83V383" fill="none" stroke="#b3c9ce" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="710" y="79" font-size="19" fill="#b3c9ce" font-weight="700" text-anchor="middle">4</text>
+<rect x="838" y="84" width="44" height="297" rx="6" fill="#334d52" stroke="none" stroke-width="1.6"/>
+<path d="M860 83V383" fill="none" stroke="#b3c9ce" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="860" y="79" font-size="19" fill="#ffda65" font-weight="700" text-anchor="middle">5</text>
+<text x="43" y="133" font-size="26" fill="#bde7da" font-weight="700" text-anchor="start" class="mono">CLK</text>
+<text x="43" y="209" font-size="26" fill="#c5dff2" font-weight="700" text-anchor="start" class="mono">WE</text>
+<text x="43" y="285" font-size="26" fill="#ffda65" font-weight="700" text-anchor="start" class="mono">D</text>
+<text x="43" y="361" font-size="26" fill="#ffac88" font-weight="700" text-anchor="start" class="mono">Q</text>
+<path d="M188 145H260V108H335V145H410V108H485V145H560V108H635V145H710V108H785V145H860V108H935V145H955" fill="none" stroke="#bde7da" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 221H350V184H490V221H785V184H933V221H955" fill="none" stroke="#c5dff2" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 297H320V260H642V297H955" fill="none" stroke="#ffda65" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 373H414V336H864V373H955" fill="none" stroke="#ffac88" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="410" cy="184" r="5" fill="#c5dff2" stroke="none" stroke-width="2"/>
+<circle cx="410" cy="260" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="860" cy="184" r="5" fill="#c5dff2" stroke="none" stroke-width="2"/>
+<circle cx="860" cy="297" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<text x="632" y="365" font-size="19" fill="#ffffff" font-weight="500" text-anchor="middle">хранение</text>
+</svg>

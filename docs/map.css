@@ -184,7 +184,7 @@ footer { margin: 35px 0; padding-top: 20px; font-size: 14px; border-top: 1px sol
   .brand svg { width: 28px }
   .bar { min-height: 60px; gap: 8px }
   nav { gap: 8px; font-size: 14px }
-  nav a:first-child { display: none }
+  nav a:last-child { display: none }
   .intro p { font-size: 15px }
   .map { --gap: 12px; --padding: 10px; padding-top: 20px; padding-bottom: 24px; border-radius: 12px }
   #route { gap: 16px }

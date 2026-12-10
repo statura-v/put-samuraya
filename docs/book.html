@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>Книжка по практике · Читать</title>
+  <meta name="description" content="Иллюстрированный учебник по архитектуре SoC, программируемой логике и Embedded Linux. Примеры, диаграммы и опыты прямо в браузере.">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="steps.js"></script>
+  <script defer src="chapters.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="book.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#S01">
+        <svg width="37" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="35" height="30" rx="7" fill="#ffda62" stroke="currentColor" stroke-width="2"/>
+          <path d="M6 20h6V11h6v9h6V11h7" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+        Книжка по практике
+      </a>
+      <nav aria-label="Навигация по книге">
+        <a id="map" href="index.html">Карта</a>
+        <a href="https://github.com/statura-v/put-samuraya/raw/refs/heads/main/theory/soc-linux/materials/rk3568-zynq-boot-guide.pdf" id="pdf">PDF ↓</a>
+        <button id="sizing" aria-label="Размер текста" title="Изменить размер текста">Аа</button>
+      </nav>
+    </div>
+    <div id="position"></div>
+  </header>
+  <noscript><a href="https://github.com/statura-v/put-samuraya/blob/main/ROADMAP.md">Откройте книгу в Markdown</a></noscript>
+  <main>
+    <aside>
+      <details id="contents" open>
+        <summary>Оглавление · 59 глав</summary>
+        <p class="help">Слева указаны номера шагов на карте.</p>
+        <input id="find" type="search" aria-label="Поиск по главам" placeholder="Найти главу">
+        <nav id="list" aria-label="Главы в порядке карты"></nav>
+      </details>
+    </aside>
+    <div class="paper">
+      <div id="eyebrow"></div>
+      <h1 id="heading" tabindex="-1"></h1>
+      <details id="glossary">
+        <summary>Словарь этой главы</summary>
+        <dl></dl>
+      </details>
+      <article id="article"></article>
+      <footer>
+        <div class="finish"><button id="complete"></button><a id="road">На карту обучения ↗</a></div>
+        <p id="notice" role="status"></p>
+        <a id="practice"></a>
+        <nav class="turns" aria-label="Соседние главы"><a id="back"></a><a id="forward"></a></nav>
+      </footer>
+    </div>
+  </main>
+  <dialog id="zoom" aria-label="Увеличенная иллюстрация">
+    <button id="close" aria-label="Закрыть иллюстрацию">Закрыть ×</button>
+    <div><img id="image" alt=""></div>
+  </dialog>
+</body>
+</html>

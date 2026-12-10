@@ -253,6 +253,17 @@ def main():
             path.write_text(data, encoding="utf-8", newline="\n")
     items = [s for p in phases for s in p["steps"]]
     if args.check:
+        web = read(ROOT / "docs/chapters.js")
+        chapters = json.loads(web.split("const chapters = ", 1)[1].split(";\nconst glossary = ", 1)[0])
+        expected = {s["id"] for s in items if re.fullmatch(r"[SF]\d\d", s["id"])}
+        if set(chapters) != expected:
+            raise ValueError("Web reader and roadmap have different sets of chapters")
+        for key, body in chapters.items():
+            images = re.findall(r'<img [^>]*src="([^"]+)"', body)
+            if not images or any(not (ROOT / "docs" / name).is_file() for name in images):
+                raise ValueError("Missing web illustration: " + key)
+            if any(link not in expected for link in re.findall(r'<a href="#([^"]+)"', body)):
+                raise ValueError("Unknown web chapter linked from " + key)
         reader = read(COURSE / "workbench.html")
         raw = reader.split('id="courseData">', 1)[1].split("</script>", 1)[0]
         pages = json.loads(raw)

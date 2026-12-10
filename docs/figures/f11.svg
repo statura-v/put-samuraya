@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="282" viewBox="0 0 1000 282" role="img" aria-labelledby="name">
+<title id="name">Комплексные тоны с разницей в новую частоту дискретизации после отбора совпадают.</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#466573" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#466573"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="280" rx="20" fill="#f4f7f5" stroke="#bccdcf" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="280" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#057564" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="26" fill="#152f3b" font-weight="700" text-anchor="start">Как две разные частоты превращаются в одну</text>
+<text x="960" y="46" font-size="17" fill="#466573" font-weight="600" text-anchor="end" class="mono">СРАВНЕНИЕ</text>
+<rect x="35" y="79" width="296" height="168" rx="13" fill="#ffffff" stroke="#c7d9d8" stroke-width="1.6"/>
+<rect x="53" y="100" width="45" height="36" rx="8" fill="#bde7da" stroke="none" stroke-width="1.6"/>
+<text x="75" y="125" font-size="19" fill="#152f3b" font-weight="700" text-anchor="middle" class="mono">01</text>
+<text x="54" y="174" font-size="24" fill="#152f3b" font-weight="700" text-anchor="start">До прореживания</text>
+<text x="54" y="213" font-size="21" fill="#466573" font-weight="500" text-anchor="start">1 и 9 кГц</text>
+<rect x="345" y="79" width="296" height="168" rx="13" fill="#ffffff" stroke="#c7d9d8" stroke-width="1.6"/>
+<rect x="363" y="100" width="45" height="36" rx="8" fill="#c5dff2" stroke="none" stroke-width="1.6"/>
+<text x="385" y="125" font-size="19" fill="#152f3b" font-weight="700" text-anchor="middle" class="mono">02</text>
+<text x="364" y="174" font-size="24" fill="#152f3b" font-weight="700" text-anchor="start">Новая частота</text>
+<text x="364" y="213" font-size="21" fill="#466573" font-weight="500" text-anchor="start">8 квыб/с</text>
+<rect x="655" y="79" width="296" height="168" rx="13" fill="#ffffff" stroke="#c7d9d8" stroke-width="1.6"/>
+<rect x="673" y="100" width="45" height="36" rx="8" fill="#ffda65" stroke="none" stroke-width="1.6"/>
+<text x="695" y="125" font-size="19" fill="#152f3b" font-weight="700" text-anchor="middle" class="mono">03</text>
+<text x="674" y="174" font-size="24" fill="#152f3b" font-weight="700" text-anchor="start">После отбора</text>
+<text x="674" y="213" font-size="21" fill="#466573" font-weight="500" text-anchor="start">обе по 1 кГц</text>
+</svg>

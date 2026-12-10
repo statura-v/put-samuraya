@@ -10,6 +10,7 @@ python -m playwright install chromium. Ключи --repo, --atlas и --output
 позволяют воспроизвести сборку вне дерева материалов.
 """
 import argparse
+import base64
 import html
 import os
 import re
@@ -53,8 +54,9 @@ th {background:#e6f0ee;text-align:left}
 th,td {padding:4pt 5pt;border-bottom:.55pt solid #b9c9c7;overflow-wrap:anywhere;vertical-align:top}
 tr {break-inside:avoid}
 .reading th:first-child {width:23%}
-.rtl-notes {line-height:1.35}
-.rtl-notes h2 {margin-top:9pt}
+.rtl-notes {font-size:9.75pt;line-height:1.30}
+.rtl-notes h2 {margin-top:7pt}
+.terms th:first-child,.terms td:first-child {width:15%;white-space:nowrap;font-weight:600}
 code,pre {font-family:Consolas,'DejaVu Sans Mono',monospace}
 code {font-size:.92em;color:#1c4c55;overflow-wrap:anywhere}
 pre {background:#f0f5f4;border-left:2.5pt solid #5e9b94;margin:6pt 0 8pt;
@@ -62,7 +64,10 @@ pre {background:#f0f5f4;border-left:2.5pt solid #5e9b94;margin:6pt 0 8pt;
  box-decoration-break:clone;-webkit-box-decoration-break:clone;orphans:2;widows:2;tab-size:4}
 pre code {font-size:inherit;color:inherit}
 blockquote {margin:8pt 0;padding:3pt 9pt;border-left:2pt solid #6ca299}
-img {max-width:100%}
+img {display:block;width:100%;height:auto;max-height:236pt;object-fit:contain;break-inside:avoid}
+figure {break-inside:avoid;margin:9pt 0 11pt}
+figcaption {font-size:9pt;line-height:1.28;margin:5pt 0;color:#355462}
+figure img {max-height:205pt}
 .contents ol {margin:0;padding:0;list-style:none}
 .contents li {display:flex;gap:8pt;align-items:baseline;margin:0;border-bottom:.4pt solid #c4d3d0;
  padding:2.7pt 0;font-size:10pt;break-inside:avoid}
@@ -133,6 +138,11 @@ def make_parts(root):
         p = Part(f"c{i:02}", title, f"ГЛАВА {i:02}  /  47", md(body), path)
         parts.append(p)
         chaps.append(p)
+    parts.append(Part("basics", "Основы RTL и цифровой связи", "ПРАКТИКУМ НА ПК", "", level=1))
+    for path in sorted(course.parent.glob("[0-9][0-9]-*.md")):
+        title, body = split_title(read(path))
+        number = path.name[:2]
+        parts.append(Part("f" + number, title, "ОСНОВЫ  /  " + number, md(body), path))
     projects = course / "PROJECTS.md"
     chunks = re.split(r"(?m)^## (?=\d+\.)", read(projects))
     assert len(chunks) == 5, projects
@@ -147,6 +157,9 @@ def make_parts(root):
         if p.key.startswith("p") and p.key[1:].isdigit():
             p.source = projects
     reading = course / "READING.md"
+    glossary = course.parent / "GLOSSARY.md"
+    title, body = split_title(read(glossary))
+    parts.append(Part("glossary", title, "СПРАВОЧНИК  /  ТЕРМИНЫ", md(body), glossary, level=1))
     if reading.is_file():
         title, body = split_title(read(reading))
         parts.append(Part("reading", title, "БИБЛИОТЕКА  /  КАК ЧИТАТЬ", md(body), reading))
@@ -176,6 +189,7 @@ def prepare_links(parts, course, root):
             by_path.setdefault(p.source.resolve(), p.key)
     by_path[(course/"materials/rk3568-zynq-boot-guide.pdf").resolve()] = "atlas"
     by_path[(course/"README.md").resolve()] = "intro"
+    by_path[(course.parent/"README.md").resolve()] = "basics"
     local = set()
     for part in parts:
         if not part.source:
@@ -193,6 +207,16 @@ def prepare_links(parts, course, root):
                 local.add(str(path.relative_to(root)).replace("\\","/"))
             return f'<a href="{BASE}{key or "library"}"'
         part.body = re.sub(r'<a href="([^"]+)"', relink, part.body)
+        def image(match):
+            path = (part.source.parent / unquote(html.unescape(match[1]))).resolve()
+            if not path.is_relative_to(root) or path.suffix not in {".svg", ".png"}:
+                raise ValueError(f"Unexpected figure: {path}")
+            mime = "image/svg+xml" if path.suffix == ".svg" else "image/png"
+            data = base64.b64encode(path.read_bytes()).decode("ascii")
+            return f'src="data:{mime};base64,{data}"'
+        part.body = re.sub(r'src="([^"]+)"', image, part.body)
+        part.body = re.sub(r'<p>(<img [^>]+>)</p>\s*<p><em>(.*?)</em></p>',
+                           r'<figure>\1<figcaption>\2</figcaption></figure>', part.body)
     library = next(p for p in parts if p.key == "library")
     examples = [p for p in parts if p.key.startswith("ex")]
     web = [
@@ -226,7 +250,11 @@ def populate_nav(parts, chaps, pages):
     projects = [ix[f"p{i}"] for i in range(1,5)]
     nav2 += '<h2>Сквозные проекты</h2><div class="project-picks">' + ''.join(
         f'<div>{ref(p.key,p.title)} · {pages.get(p.key,"…")}</div>' for p in projects)+'</div>'
-    nav2 += '<p style="font-size:9pt">'+ref("library","Примеры и справка")+f' · {pages.get("library","…")}'
+    fundamentals = [p for p in parts if re.fullmatch(r"f\d+", p.key)]
+    ix["basics"].body = ('<p class="lead">От фронта такта до одного пакета в цифровом канале.</p>'
+                         + '<div class="contents">' + listing(fundamentals + [ix["glossary"]]) + '</div>')
+    nav2 += '<p style="font-size:9pt">'+ref("basics","12 глав RTL и ЦОС")+f' · {pages.get("basics","…")} &nbsp; / &nbsp; '
+    nav2 += ref("library","Примеры и справка")+f' · {pages.get("library","…")}'
     if "reading" in ix:
         nav2 += ' &nbsp; / &nbsp; '+ref("reading","Путеводитель по источникам")+f' · {pages.get("reading","…")}'
     nav2 += '</p>'
@@ -237,16 +265,19 @@ def populate_nav(parts, chaps, pages):
 def render(browser_page, parts):
     # Each thematic block opens a fresh page. Subsequent chapters can start
     # on the same sheet as the closing exercise of the previous chapter.
-    starts_group = {"c01","c03","c08","c10","c17","c21","c24","c26","c31","c33","c39","c42","c45","p1","ex0"}
+    starts_group = {"c01","c03","c10","c17","c21","c26","c31","c33","c42","c45","p1","ex0"}
     def section(p):
-        flow = p.key.startswith(("c","ex")) or p.key=="library" or bool(re.fullmatch(r"p\d+",p.key))
+        flow = p.key.startswith(("c","ex","f")) or p.key in {"library","basics"} or bool(re.fullmatch(r"p\d+",p.key))
         cls = "flow" if flow and p.key not in starts_group else ""
         if p.key=="reading": cls += " reading"
+        if p.key=="glossary": cls += " terms"
         if p.source and p.source.parent.name=="rtl": cls += " rtl-notes"
         return (f'<section class="{cls}"><div class="chapter-heading"><div class="kicker">{esc(p.kicker)}</div>'
                 f'<h1>{esc(p.title)}</h1></div>{p.body}</section>')
     body = ''.join(section(p) for p in parts)
     browser_page.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><style>{CSS}</style><body>{body}</body></html>',wait_until="load")
+    if not browser_page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)"):
+        raise ValueError("A book illustration did not render")
     data = browser_page.pdf(print_background=True, prefer_css_page_size=True, outline=True, tagged=True)
     d = fitz.open(stream=data, filetype="pdf")
     headings = [r for r in d.get_toc(simple=False) if r[0]==1]
@@ -284,7 +315,7 @@ def validate(output, old, parts, numbers, positions):
     coverage=[]
     verified_chars=0
     for i,p in enumerate(parts):
-        if not re.fullmatch(r"c\d+|p\d+",p.key): continue
+        if not re.fullmatch(r"[cfp]\d+",p.key): continue
         start = numbers[p.key]-1
         following = parts[i+1] if i+1<len(parts) else None
         end = numbers[following.key]-1 if following else len(d)-1
@@ -369,7 +400,7 @@ def main():
         dest={"kind":fitz.LINK_GOTO,"page":numbers[p.key]-1,"to":fitz.Point(0,positions[p.key]),"zoom":0}
         toc.append([p.level,p.title,numbers[p.key],dest])
     result.set_toc(toc)
-    result.set_metadata(dict(title="FPGA, SoC и Embedded Linux",subject="Атлас загрузки и Device Tree, 47 глав и 4 проекта"))
+    result.set_metadata(dict(title="Книжка по практике · FPGA, SoC и Embedded Linux",subject="Атлас загрузки и Device Tree, 59 глав и 4 проекта"))
     args.output.parent.mkdir(parents=True,exist_ok=True)
     # Keeping the temporary PDF on the output volume makes replacement atomic
     # even when this script is launched from a different disk.

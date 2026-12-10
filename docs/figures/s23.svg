@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="258" viewBox="0 0 1000 258" role="img" aria-labelledby="name">
+<title id="name">Равенства двух циклических индексов недостаточно, если разрешено заполнить все места.</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#466573" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#466573"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="256" rx="20" fill="#f4f7f5" stroke="#bccdcf" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="256" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#057564" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="26" fill="#152f3b" font-weight="700" text-anchor="start">Когда пустое и полное кольцо выглядят одинаково</text>
+<text x="960" y="46" font-size="17" fill="#466573" font-weight="600" text-anchor="end" class="mono">РАЗБОР</text>
+<rect x="40" y="92" width="302.667" height="106" rx="9" fill="#bde7da" stroke="#152f3b" stroke-width="1.6"/>
+<text x="191.333" y="131" font-size="23" fill="#152f3b" font-weight="650" text-anchor="middle">Запись</text>
+<text x="191.333" y="171" font-size="22" fill="#152f3b" font-weight="500" text-anchor="middle" class="mono">позиция 2</text>
+<path d="M40.0 214v11h302.6666666666667v-11" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346.667" y="92" width="302.667" height="106" rx="9" fill="#c5dff2" stroke="#152f3b" stroke-width="1.6"/>
+<text x="498" y="131" font-size="23" fill="#152f3b" font-weight="650" text-anchor="middle">Чтение</text>
+<text x="498" y="171" font-size="22" fill="#152f3b" font-weight="500" text-anchor="middle" class="mono">позиция 2</text>
+<path d="M346.6666666666667 214v11h302.6666666666667v-11" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="653.333" y="92" width="302.667" height="106" rx="9" fill="#ffda65" stroke="#152f3b" stroke-width="1.6"/>
+<text x="804.667" y="131" font-size="23" fill="#152f3b" font-weight="650" text-anchor="middle">Ёмкость</text>
+<text x="804.667" y="171" font-size="22" fill="#152f3b" font-weight="500" text-anchor="middle" class="mono">4 места</text>
+<path d="M653.3333333333334 214v11h302.6666666666667v-11" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

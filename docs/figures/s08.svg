@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="422" viewBox="0 0 1000 422" role="img" aria-labelledby="name">
+<title id="name">Почему ответ на запись может ждать три такта</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b3c9ce" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#b3c9ce"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="420" rx="20" fill="#152f3b" stroke="#152f3b" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="420" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#ffda65" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="26" fill="#ffffff" font-weight="700" text-anchor="start">Почему ответ на запись может ждать три такта</text>
+<text x="960" y="46" font-size="17" fill="#b3c9ce" font-weight="600" text-anchor="end" class="mono">ПО ФРОНТАМ</text>
+<path d="M267.85714285714283 99V399" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+<text x="267.857" y="88" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">1</text>
+<path d="M373.57142857142856 99V399" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+<text x="373.571" y="88" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">2</text>
+<path d="M479.2857142857143 99V399" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+<text x="479.286" y="88" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">3</text>
+<path d="M585.0 99V399" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+<text x="585" y="88" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">4</text>
+<path d="M690.7142857142857 99V399" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+<text x="690.714" y="88" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">5</text>
+<path d="M796.4285714285714 99V399" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+<text x="796.429" y="88" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">6</text>
+<path d="M902.1428571428571 99V399" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+<text x="902.143" y="88" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">7</text>
+<text x="37" y="148" font-size="22" fill="#bde7da" font-weight="600" text-anchor="start">AW</text>
+<rect x="428.429" y="127" width="101.714" height="30" rx="2" fill="#244652" stroke="none" stroke-width="1.6"/>
+<circle cx="479.286" cy="124" r="5" fill="#bde7da" stroke="none" stroke-width="2"/>
+<path d="M215.0 157H320.7142857142857H426.42857142857144V124H532.1428571428571V157H637.8571428571428H743.5714285714286H849.2857142857142H954.9999999999999" fill="none" stroke="#bde7da" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37" y="216" font-size="22" fill="#c5dff2" font-weight="600" text-anchor="start">W</text>
+<rect x="322.714" y="195" width="101.714" height="30" rx="2" fill="#244652" stroke="none" stroke-width="1.6"/>
+<circle cx="373.571" cy="192" r="5" fill="#c5dff2" stroke="none" stroke-width="2"/>
+<path d="M215.0 225H320.7142857142857V192H426.42857142857144V225H532.1428571428571H637.8571428571428H743.5714285714286H849.2857142857142H954.9999999999999" fill="none" stroke="#c5dff2" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37" y="284" font-size="22" fill="#ffda65" font-weight="600" text-anchor="start">BVALID</text>
+<rect x="534.143" y="263" width="101.714" height="30" rx="2" fill="#244652" stroke="none" stroke-width="1.6"/>
+<circle cx="585" cy="260" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<rect x="639.857" y="263" width="101.714" height="30" rx="2" fill="#244652" stroke="none" stroke-width="1.6"/>
+<circle cx="690.714" cy="260" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<rect x="745.571" y="263" width="101.714" height="30" rx="2" fill="#244652" stroke="none" stroke-width="1.6"/>
+<circle cx="796.429" cy="260" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<rect x="851.286" y="263" width="101.714" height="30" rx="2" fill="#244652" stroke="none" stroke-width="1.6"/>
+<circle cx="902.143" cy="260" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<path d="M215.0 293H320.7142857142857H426.42857142857144H532.1428571428571V260H637.8571428571428H743.5714285714286H849.2857142857142H954.9999999999999" fill="none" stroke="#ffda65" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37" y="352" font-size="22" fill="#ffac88" font-weight="600" text-anchor="start">BREADY</text>
+<rect x="851.286" y="331" width="101.714" height="30" rx="2" fill="#244652" stroke="none" stroke-width="1.6"/>
+<circle cx="902.143" cy="328" r="5" fill="#ffac88" stroke="none" stroke-width="2"/>
+<path d="M215.0 361H320.7142857142857H426.42857142857144H532.1428571428571H637.8571428571428H743.5714285714286H849.2857142857142V328H954.9999999999999" fill="none" stroke="#ffac88" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

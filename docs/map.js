@@ -62,6 +62,7 @@ function refresh() {
 }
 
 function linkFor(step) {
+  if (/^[SF]\d{2}$/.test(step.id)) return "book.html#" + step.id;
   if (!local) return github + step.doc;
   if (!step.doc.includes(".md")) return "../" + step.doc;
   return course + "lesson-" + step.id;
@@ -194,7 +195,6 @@ smallScreen.addEventListener("change", () => {
   select(current, false);
 });
 if (local) {
-  byId("library").href = course + "foundations";
   byId("guide").href = course + "roadmap";
   byId("course").href = course + "home";
 }
@@ -206,5 +206,18 @@ function route() {
   filter();
   if (step.number > 4) buttons.get(step.id).scrollIntoView({block: "nearest"});
 }
+window.addEventListener("storage", event => {
+  if (event.key !== key) return;
+  try {
+    const ids = JSON.parse(event.newValue || "[]");
+    if (Array.isArray(ids)) {
+      done.clear();
+      for (const id of ids) if (lookup.has(id)) done.add(id);
+      refresh();
+    }
+  } catch {
+    storageNotice();
+  }
+});
 window.addEventListener("hashchange", route);
 route();

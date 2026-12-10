@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="348" viewBox="0 0 1000 348" role="img" aria-labelledby="name">
+<title id="name">Что видно на осциллографе и на созвездии</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b3c9ce" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#b3c9ce"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="346" rx="20" fill="#152f3b" stroke="#152f3b" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="346" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#ffda65" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="26" fill="#ffffff" font-weight="700" text-anchor="start">Что видно на осциллографе и на созвездии</text>
+<text x="960" y="46" font-size="17" fill="#b3c9ce" font-weight="600" text-anchor="end" class="mono">ОТСЧЁТЫ</text>
+<path d="M85 199H961" fill="none" stroke="#b3c9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="122.521" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="157.562" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="192.604" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="227.646" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<path d="M105.0 94V294" fill="none" stroke="#b3c9ce" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="175.083" y="95" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle" class="mono">0</text>
+<circle cx="262.688" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="297.729" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="332.771" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="367.812" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<path d="M245.16666666666666 94V294" fill="none" stroke="#b3c9ce" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="315.25" y="95" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle" class="mono">1</text>
+<circle cx="402.854" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="437.896" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="472.938" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="507.979" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<path d="M385.3333333333333 94V294" fill="none" stroke="#b3c9ce" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="455.417" y="95" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle" class="mono">1</text>
+<circle cx="543.021" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="578.062" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="613.104" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="648.146" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<path d="M525.5 94V294" fill="none" stroke="#b3c9ce" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="595.583" y="95" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle" class="mono">0</text>
+<circle cx="683.188" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="718.229" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="753.271" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="788.312" cy="264" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<path d="M665.6666666666666 94V294" fill="none" stroke="#b3c9ce" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="735.75" y="95" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle" class="mono">1</text>
+<circle cx="823.354" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="858.396" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="893.437" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<circle cx="928.479" cy="134" r="5" fill="#ffda65" stroke="none" stroke-width="2"/>
+<path d="M805.8333333333333 94V294" fill="none" stroke="#b3c9ce" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="875.917" y="95" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle" class="mono">0</text>
+<path d="M105.0 134H245.16666666666666V264H385.3333333333333V264H525.5V134H665.6666666666666V264H805.8333333333333V134H945.9999999999999" fill="none" stroke="#ffda65" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="141" font-size="22" fill="#bde7da" font-weight="600" text-anchor="middle">+1</text>
+<text x="50" y="272" font-size="22" fill="#bde7da" font-weight="600" text-anchor="middle">−1</text>
+<text x="495" y="326" font-size="18" fill="#b3c9ce" font-weight="600" text-anchor="middle">Время →</text>
+</svg>

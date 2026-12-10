@@ -34,6 +34,7 @@ def build(root):
                   "bpsk-lab": repo / "projects/02-bpsk/README.md", "foundations": root.parent / "README.md"})
     pages["tasks"] = repo / "README.md"
     pages["checks"] = repo / "CHECK.md"
+    pages["glossary"] = repo / "theory/GLOSSARY.md"
     for path in sorted((repo / "projects").glob("*/[0-9][0-9]-*.md")):
         pages["task-" + path.stem[:2]] = path
     for path in sorted(root.parent.glob("[0-9][0-9]-*.md")):
@@ -56,6 +57,8 @@ def build(root):
         def rebase(match):
             attr, href = match[1], unescape(match[2])
             url = urlsplit(href)
+            if href.startswith("https://statura-v.github.io/put-samuraya/book.html"):
+                return attr + '="../../docs/book.html' + ("#" + url.fragment if url.fragment else "") + '"'
             if href.startswith("https://statura-v.github.io/put-samuraya/"):
                 return attr + '="../../docs/index.html' + ("#" + url.fragment if url.fragment else "") + '"'
             if url.scheme or url.netloc or not url.path:

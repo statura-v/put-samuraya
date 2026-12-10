@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="285" viewBox="0 0 1000 285" role="img" aria-labelledby="name">
+<title id="name">Почему буфер на 4096 байт содержит только 1500 полезных</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#466573" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#466573"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="283" rx="20" fill="#f4f7f5" stroke="#bccdcf" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="283" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#057564" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="23" fill="#152f3b" font-weight="700" text-anchor="start">Почему буфер на 4096 байт содержит только 1500 полезных</text>
+<text x="960" y="46" font-size="17" fill="#466573" font-weight="600" text-anchor="end" class="mono">ДИАПАЗОН</text>
+<rect x="42" y="114" width="333.449" height="64" rx="7" fill="#bde7da" stroke="#152f3b" stroke-width="1.6"/>
+<rect x="377.449" y="114" width="578.551" height="64" rx="7" fill="#ffda65" stroke="#152f3b" stroke-width="1.6"/>
+<text x="209.725" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Получено</text>
+<path d="M209.724609375 180V202L209.724609375 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="209.725" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">1500 байт</text>
+<text x="667.725" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Свободный хвост</text>
+<path d="M667.724609375 180V202L667.724609375 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="667.725" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">2596 байт</text>
+</svg>

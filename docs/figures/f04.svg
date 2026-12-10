@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="348" viewBox="0 0 1000 348" role="img" aria-labelledby="name">
+<title id="name">Один большой выброс против семи маленьких отсчётов</title>
+<defs>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#b3c9ce" opacity=".21"/></pattern>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#b3c9ce"/></marker>
+</defs>
+<style>text{font-family:'Segoe UI',Arial,sans-serif}.mono{font-family:Consolas,'Liberation Mono',monospace}</style>
+<rect x="1" y="1" width="998" height="346" rx="20" fill="#152f3b" stroke="#152f3b" stroke-width="1.7"/>
+<rect x="1" y="1" width="998" height="346" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="24" width="7" height="30" rx="3" fill="#ffda65" stroke="none" stroke-width="1.6"/>
+<text x="56" y="48" font-size="26" fill="#ffffff" font-weight="700" text-anchor="start">Один большой выброс против семи маленьких отсчётов</text>
+<text x="960" y="46" font-size="17" fill="#b3c9ce" font-weight="600" text-anchor="end" class="mono">ОТСЧЁТЫ</text>
+<path d="M85 199H961" fill="none" stroke="#b3c9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M80 199H970" fill="none" stroke="#152f3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 151H961" fill="none" stroke="#b3c9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="55" y="157" font-size="18" fill="#b3c9ce" font-weight="500" text-anchor="middle">0</text>
+<rect x="126.025" y="138.556" width="63.075" height="12.4444" rx="4" fill="#bde7da" stroke="none" stroke-width="1.6"/>
+<text x="157.562" y="126.556" font-size="21" fill="#bde7da" font-weight="700" text-anchor="middle" class="mono">2</text>
+<text x="157.562" y="321" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">1</text>
+<rect x="231.15" y="138.556" width="63.075" height="12.4444" rx="4" fill="#bde7da" stroke="none" stroke-width="1.6"/>
+<text x="262.688" y="126.556" font-size="21" fill="#bde7da" font-weight="700" text-anchor="middle" class="mono">2</text>
+<text x="262.688" y="321" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">2</text>
+<rect x="336.275" y="138.556" width="63.075" height="12.4444" rx="4" fill="#bde7da" stroke="none" stroke-width="1.6"/>
+<text x="367.812" y="126.556" font-size="21" fill="#bde7da" font-weight="700" text-anchor="middle" class="mono">2</text>
+<text x="367.812" y="321" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">3</text>
+<rect x="441.4" y="138.556" width="63.075" height="12.4444" rx="4" fill="#bde7da" stroke="none" stroke-width="1.6"/>
+<text x="472.938" y="126.556" font-size="21" fill="#bde7da" font-weight="700" text-anchor="middle" class="mono">2</text>
+<text x="472.938" y="321" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">4</text>
+<rect x="546.525" y="138.556" width="63.075" height="12.4444" rx="4" fill="#bde7da" stroke="none" stroke-width="1.6"/>
+<text x="578.062" y="126.556" font-size="21" fill="#bde7da" font-weight="700" text-anchor="middle" class="mono">2</text>
+<text x="578.062" y="321" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">5</text>
+<rect x="651.65" y="138.556" width="63.075" height="12.4444" rx="4" fill="#bde7da" stroke="none" stroke-width="1.6"/>
+<text x="683.188" y="126.556" font-size="21" fill="#bde7da" font-weight="700" text-anchor="middle" class="mono">2</text>
+<text x="683.188" y="321" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">6</text>
+<rect x="756.775" y="138.556" width="63.075" height="12.4444" rx="4" fill="#bde7da" stroke="none" stroke-width="1.6"/>
+<text x="788.312" y="126.556" font-size="21" fill="#bde7da" font-weight="700" text-anchor="middle" class="mono">2</text>
+<text x="788.312" y="321" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">7</text>
+<rect x="861.9" y="151" width="63.075" height="112" rx="4" fill="#ffac88" stroke="none" stroke-width="1.6"/>
+<text x="893.438" y="288" font-size="21" fill="#ffac88" font-weight="700" text-anchor="middle" class="mono">−18</text>
+<text x="893.438" y="321" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">8</text>
+<text x="53" y="91" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle">I</text>
+</svg>
