@@ -12,8 +12,8 @@ module axis_packet (
     input  logic       tready,
     output logic       tlast
 );
-    // Занятие 1. Замени эти заглушки своим источником пакетов с шагом 1.
-    // Занятие 2. Реализуй изменение шага по контракту в README.
+    // Задача 1. Замените заглушки источником с шагом 1 (01-source.md).
+    // Задача 2. Добавьте настраиваемый шаг (02-step.md).
     assign tvalid = 1'b0;
     assign tlast  = 1'b0;
     assign tdata  = 8'h00;

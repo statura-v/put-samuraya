@@ -14,12 +14,12 @@ SYMBOL_BYTES = SAMPLES_PER_SYMBOL * IQ.size
 
 def modulate(payload: bytes) -> bytes:
     """Encode arbitrary payload bytes as signed little-endian I/Q pairs."""
-    raise NotImplementedError("Занятие 3: напиши modulate в modem.py.")
+    raise NotImplementedError("Задача 3. Реализуйте modulate в modem.py по условию 03-transmitter.md.")
 
 
 def demodulate(samples: bytes, decision_samples: int = SAMPLES_PER_SYMBOL) -> bytes:
     """Use the first decision_samples of each aligned symbol for the decision."""
-    raise NotImplementedError("Занятие 4: напиши demodulate в modem.py.")
+    raise NotImplementedError("Задача 4. Реализуйте demodulate в modem.py по условию 04-receiver.md.")
 
 
 def save(path: Path, data: bytes) -> None:

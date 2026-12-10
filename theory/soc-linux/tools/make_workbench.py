@@ -32,10 +32,21 @@ def build(root):
     pages.update({"rtl": root / "examples/rtl/README.md", "driver": root / "examples/README-driver.md",
                   "roadmap": repo / "ROADMAP.md", "axis-lab": repo / "projects/01-axis/README.md",
                   "bpsk-lab": repo / "projects/02-bpsk/README.md", "foundations": root.parent / "README.md"})
+    pages["tasks"] = repo / "README.md"
+    pages["checks"] = repo / "CHECK.md"
+    for path in sorted((repo / "projects").glob("*/[0-9][0-9]-*.md")):
+        pages["task-" + path.stem[:2]] = path
     for path in sorted(root.parent.glob("[0-9][0-9]-*.md")):
         pages["rtl-" + path.stem[:2]] = path
+    for path in sorted((repo / "projects").rglob("*.md")):
+        if path not in pages.values():
+            pages["lab-" + "-".join(path.relative_to(repo / "projects").with_suffix("").parts)] = path
     targets = {p: k for k, p in pages.items()}
     targets[(root / "README.md").resolve()] = "home"
+    source = (repo / "docs/steps.js").read_text(encoding="utf-8")
+    phases = json.loads(source.split("const phases = ", 1)[1].strip().removesuffix(";"))
+    lessons = {s["doc"]: s["id"] for phase in phases for s in phase["steps"]}
+    projects = {s: key for s, key in lessons.items() if "PROJECTS.md#" in s}
 
     def render(path):
         source = path.read_text(encoding="utf-8").strip()
@@ -45,10 +56,15 @@ def build(root):
         def rebase(match):
             attr, href = match[1], unescape(match[2])
             url = urlsplit(href)
+            if href.startswith("https://statura-v.github.io/put-samuraya/"):
+                return attr + '="../../docs/index.html' + ("#" + url.fragment if url.fragment else "") + '"'
             if url.scheme or url.netloc or not url.path:
                 return match[0]
             dest = (path.parent / url.path).resolve()
-            if dest in targets:
+            relative = dest.relative_to(repo).as_posix()
+            if relative + "#" + url.fragment in projects:
+                value = "#lesson-" + projects[relative + "#" + url.fragment]
+            elif dest in targets:
                 value = "#" + targets[dest]
             else:
                 value = posixpath.normpath(posixpath.join(Path(os.path.relpath(path.parent,root)).as_posix(), url.path))
@@ -64,7 +80,16 @@ def build(root):
     for slug, path in pages.items():
         title, body = render(path)
         n = int(slug[8:]) if slug.startswith("chapter-") else 0
-        documents.append(dict(slug=slug, title=title, part=parts.get(n, ""), n=n, body=body))
+        lesson = lessons.get(path.relative_to(repo).as_posix())
+        documents.append(dict(slug=slug, title=title, part=parts.get(n, ""), n=n, body=body, lesson=lesson))
+        if slug == "projects":
+            sections = re.split(r"<h2>([1-4])\. (.*?)</h2>", body)
+            assert len(sections) == 13, "Expected four projects"
+            for i in range(1, len(sections), 3):
+                number, heading, content = sections[i:i + 3]
+                key, = [v for k, v in projects.items() if "#" + number + "-" in k]
+                documents.append(dict(slug="lesson-" + key, title=unescape(heading),
+                                      part="Проект " + number, n=0, body=content))
     data = json.dumps(documents, ensure_ascii=False).replace("<", "\\u003c")
     content = template.replace("<!--COURSE_DATA-->", data)
     content = content.replace("<!--EXPERIMENTS_JS-->", (root / "experiments.js").read_text(encoding="utf-8"))

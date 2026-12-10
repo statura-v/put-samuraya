@@ -1,0 +1,10 @@
+case,elf_sha256,board_revision,source_ip,local_tid,remote_tid,expected_bytes,received_bytes,rx,duplicate,wrong_peer,send_errors,timeout_retries,transfer_ms,dally_ms,guard_ok,content_ok,pcap_path,status
+0,,,,,,,,,,,,,,,,,,NOT_RUN
+512,,,,,,,,,,,,,,,,,,NOT_RUN
+513,,,,,,,,,,,,,,,,,,NOT_RUN
+1048576,,,,,,,,,,,,,,,,,,NOT_RUN
+lost_ack,,,,,,,,,,,,,,,,,,NOT_RUN
+lost_data,,,,,,,,,,,,,,,,,,NOT_RUN
+wrong_tid,,,,,,,,,,,,,,,,,,NOT_RUN
+late_data,,,,,,,,,,,,,,,,,,NOT_RUN
+sd_boot,,,,,,,,,,,,,,,,,,NOT_RUN

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="description" content="Пошаговое обучение от архитектуры SoC и первого RTL до драйверов Linux, DMA, Ethernet и цифровой связи на Zynq и Rockchip RK3568.">
+  <title>Карта обучения · Книжка по практике</title>
+  <link rel="stylesheet" href="map.css">
+  <script defer src="steps.js"></script>
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./index.html" aria-label="Книжка по практике, начало карты">
+        <svg width="37" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="35" height="30" rx="7" fill="#ffda62" stroke="currentColor" stroke-width="2"/>
+          <path d="M6 20h6V11h6v9h6V11h7" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+        Книжка по практике
+      </a>
+      <nav aria-label="Материалы">
+        <a id="library" href="https://github.com/statura-v/put-samuraya/blob/main/theory/README.md">Теория</a>
+        <a href="https://github.com/statura-v/put-samuraya">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Карта обучения</h1>
+        <p>15 этапов от устройства SoC до работающего тракта на плате.</p>
+      </div>
+      <section class="progress" aria-label="Прогресс">
+        <div><strong id="counter" aria-live="polite"></strong><button id="clear" hidden>Сбросить</button></div>
+        <progress id="meter" aria-label="Выполнено шагов" max="113" value="0"></progress>
+      </section>
+    </div>
+    <noscript>Для отметок прогресса включите JavaScript. <a href="https://github.com/statura-v/put-samuraya/blob/main/ROADMAP.md">Все задачи доступны на GitHub</a>.</noscript>
+
+    <div class="layout">
+      <section class="map" aria-label="Маршрут по этапам">
+        <div class="map-tools">
+          <input type="search" id="search" aria-label="Найти тему или шаг" placeholder="Поиск по теме или номеру шага">
+          <button type="button" id="resume">Продолжить →</button>
+        </div>
+        <p id="matches" role="status" hidden></p>
+        <div id="route"></div>
+      </section>
+
+      <dialog id="detail" aria-labelledby="title">
+        <div class="panel-top">
+          <span id="category"></span>
+          <button type="button" id="close" aria-label="Закрыть описание">×</button>
+        </div>
+        <h2 id="title"></h2>
+        <div id="requirements" hidden><h3>Сначала</h3><div id="needs"></div></div>
+        <h3>Что сделать</h3>
+        <p id="goal"></p>
+        <div id="test">
+          <h3>Проверка из корня репозитория</h3>
+          <div class="terminal">
+            <code id="command"></code>
+            <button type="button" id="copy" aria-label="Скопировать команду" title="Скопировать команду">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4.5 13H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5"/>
+              </svg>
+            </button>
+          </div>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <h3 id="criterion">Критерий готовности</h3>
+        <p id="result"></p>
+        <div class="links">
+          <a id="statement" target="_blank" rel="noopener">Открыть условие ↗</a>
+        </div>
+        <button type="button" id="done" aria-pressed="false"></button>
+        <div class="turns">
+          <button type="button" id="prev">← Назад</button>
+          <button type="button" id="next">Дальше →</button>
+        </div>
+        <p id="storage">Отметки сохраняются в этом браузере.</p>
+      </dialog>
+    </div>
+    <footer>
+      <a id="guide" href="https://github.com/statura-v/put-samuraya/blob/main/ROADMAP.md">Все шаги в одном списке</a>
+      <a id="course" href="https://github.com/statura-v/put-samuraya/blob/main/theory/soc-linux/README.md">47 глав о SoC и Linux</a>
+    </footer>
+  </main>
+</body>
+</html>

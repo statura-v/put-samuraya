@@ -1,0 +1,16 @@
+case,request_hex,expected,response_hex,note
+empty_payload,5a4c41420101000000000000,REPLY,5a4c41420102000000000000,
+three_binary,5a4c4142010100030000002a0041ff,REPLY,5a4c4142010200030000002a0041ff,
+max_seq,5a4c414201010001ffffffff80,REPLY,5a4c414201020001ffffffff80,
+repeat_seq,5a4c4142010100030000002a0041ff,REPLY,5a4c4142010200030000002a0041ff,repeat seq must also reply
+zero_datagram,,DROP,,no response
+truncated_11,5a4c414201010000000000,DROP,,no response
+wrong_magic,414c41420101000000000000,DROP,,no response
+wrong_version,5a4c41420201000000000000,DROP,,no response
+response_as_request,5a4c41420102000000000000,DROP,,no response
+wrong_type_zero,5a4c41420100000000000000,DROP,,no response
+short_payload,5a4c414201010003000000014142,DROP,,no response
+extra_payload,5a4c414201010001000000014142,DROP,,no response
+length_1025,5a4c41420101040100000001,DROP,,no response
+length_65535,5a4c41420101ffff00000001,DROP,,no response
+declared_empty_with_data,5a4c4142010100000000000000,DROP,,no response

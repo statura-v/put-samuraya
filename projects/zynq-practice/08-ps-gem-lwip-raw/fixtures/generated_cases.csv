@@ -1,0 +1,5 @@
+case,declared_payload_bytes,actual_payload_bytes,seq_hex,payload_rule,request_sha256,expected,response_sha256
+declared_1024_actual_1024,1024,1024,12345678,byte[i]=i%256,e93f4f502613e7b51b5d2c98d474a4c0c8bf446b33718cd9d332a3225e468c47,REPLY,1e68b2aaa5ba24ef04bb459b2defdf45d3bc5ea192855cec5373f6eacc280a9d
+declared_1025_actual_1025,1025,1025,12345678,byte[i]=i%256,874f5acc4cd343544cbdc865d526b9f381a156345d311cd8c2407ce29090e3d1,DROP,
+declared_1024_actual_1025,1024,1025,12345678,byte[i]=i%256,99b3ac04016287d285df88ebb81d5b07e9459d05ada9bdba340b8654b799df2f,DROP,
+declared_1024_actual_1023,1024,1023,12345678,byte[i]=i%256,2149293094aa729922639978bc85e7b3e81719bef1be9f2a1d54338ef093c38c,DROP,

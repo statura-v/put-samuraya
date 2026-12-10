@@ -1,0 +1,71 @@
+{
+  "1_led_flash": [
+    "prj/led_flash/led_flash.xpr",
+    "rtl/LED.v",
+    "sim/sim_led.v"
+  ],
+  "2_led_run": [
+    "prj/led_run/led_run.xpr",
+    "rtl/led_run.v",
+    "sim/sim_led_run.v"
+  ],
+  "3_button_led": [
+    "prj/button_led/button_led.xpr",
+    "rtl/button_filter.v",
+    "sim/sim_button_filter.v"
+  ],
+  "4_pll_test": [
+    "prj/pll_test/pll_test.xpr",
+    "sim/sim_pll.v"
+  ],
+  "5_dual_port_ram": [
+    "prj/dual_port_ram/dual_port_ram.xpr",
+    "rtl/dp_ram.v"
+  ],
+  "6_signal_port_rom": [
+    "prj/signal_port_rom/signal_port_rom.xpr",
+    "rtl/sp_rom_wave_top.v",
+    "sim/sim_sp_rom_wave.v"
+  ],
+  "7_1_fifo_std": [
+    "prj/fifo_std/fifo_std.xpr",
+    "sim/sim_fifo_std.v"
+  ],
+  "7_2_fifo_fwft": [
+    "prj/fifo_fwft/fifo_fwft.xpr",
+    "rtl/fifo_fwft.v",
+    "sim/sim_fifo_fwft.v"
+  ],
+  "8_iic_eeprom": [
+    "prj/iic_eeprom/iic_eeprom.xpr",
+    "rtl/top_e2prom.v",
+    "sim/TB_SIM_EEPROM.v"
+  ],
+  "9_axi_ddr3_test": [
+    "prj/axi_ddr3_test/axi_ddr3_test.xpr",
+    "rtl/ddr3_top.v",
+    "sim/sim_ddr.v"
+  ],
+  "10_ibert_gtx": [
+    "prj/ibert/ibert.xpr",
+    "prj/ibert_7series_gtx_0_ex/ibert_7series_gtx_0_ex.xpr"
+  ],
+  "11_aurora_8b10b": [
+    "prj/aurora_8b10b/aurora_8b10b.xpr",
+    "rtl/top.v"
+  ],
+  "12_aurora_64b66b": [
+    "prj/aurora_64b66b/aurora_64b66b.xpr",
+    "prj/project_1/project_1.xpr",
+    "rtl/aurora_module.v"
+  ],
+  "13_RGMII_UDP": [
+    "prj/RGMII_UDP/RGMII_UDP.xpr",
+    "rtl/eth_udp_loop.v",
+    "sim/TB_SIM_UDP.v"
+  ],
+  "14_XAUI_UDP": [
+    "prj/project_1/project_1.xpr",
+    "rtl/fpga_core.v"
+  ]
+}

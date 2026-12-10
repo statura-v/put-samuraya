@@ -1,0 +1,18 @@
+case,length_bytes,seed_hex,expected_beats,last_keep_hex,first_byte_hex,last_byte_hex,scenario,expected_outcome
+N1,1,C3,1,1,C3,C3,normal,PASS
+N3,3,C3,1,7,C3,C5,normal,PASS
+N4,4,C3,1,F,C3,C6,normal,PASS
+N5,5,C3,2,1,C3,C7,normal,PASS
+N31,31,C3,8,7,C3,E1,normal,PASS
+N32,32,C3,8,F,C3,E2,normal,PASS
+N33,33,C3,9,1,C3,E3,normal,PASS
+N64,64,C3,16,F,C3,02,normal,PASS
+N4095,4095,C3,1024,7,C3,C1,normal,PASS
+N4096,4096,C3,1024,F,C3,C2,normal,PASS
+STALL_LAST,5,C3,2,1,C3,C7,TREADY low for 20 cycles on last beat,PASS
+STALL_FIRST,33,C3,9,1,C3,E3,TREADY low for 12 cycles before first handshake,PASS
+RANDOM,257,C3,65,1,C3,C3,finite pseudorandom stalls,PASS
+RESET_STALL,64,C3,,,,,reset while valid and stalled; abort then restart,ABORT then clean PASS
+ZERO,0,C3,0,,,,invalid request,REJECT no transfer
+OVER,4097,C3,0,,,,invalid request,REJECT no transfer
+NO_SOURCE,64,C3,,,,,DMA armed but no source start; hardware optional,TIMEOUT then recover

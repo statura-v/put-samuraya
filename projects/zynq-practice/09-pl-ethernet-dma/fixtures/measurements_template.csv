@@ -1,0 +1,1 @@
+run,variant,mac,link_bps,frame_bytes,rx_bd_count,tx_bd_count,coalesce_count,delay_setting,offered_frames,received_valid_frames,duplicates,bad_frames,drops,tx_completions,rx_completions,tx_irq,rx_irq,elapsed_seconds,pattern_bytes,goodput_bps,cpu_method,cpu_load,guard_check,status,notes

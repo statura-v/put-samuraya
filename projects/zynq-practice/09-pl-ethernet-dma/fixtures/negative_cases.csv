@@ -1,0 +1,14 @@
+case,input_or_event,layer,expected,safe_scope
+N01,cap=59; request 60 bytes,C,reject before writes; guard unchanged,host
+N02,actual_len=19,C,reject before reading length field,host
+N03,declared length 65535; actual 60,C,reject without OOB,host
+N04,one pattern byte flipped,C,reject mismatch,host
+N05,wrong EtherType,C,drop; no reply,host
+N06,duplicate sequence,C,count duplicate; no success count,host
+N07,last beat stalled 5 cycles,AXIS,stable payload/keep/last; one transfer,model
+N08,TXC stalled independently,AXIS,no incorrect pairing,model
+N09,RXS delayed after RXD in mode permitting this,AXIS/SG,no EOF BD complete before full status; then completion,model
+N10,RX ring empty,SG,no overwrite of CPU buffers; bounded recovery,model
+N11,wrong APP index 5,driver,reject before write,host/mock
+N12,timeout pending TX,recovery,capture status; no reuse until stopped,model
+N13,invalid DMA destination beyond slot,driver wrapper,reject before MMIO or descriptor submit,host/mock only

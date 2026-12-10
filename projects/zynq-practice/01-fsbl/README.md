@@ -1,0 +1,172 @@
+# Практикум 01. Собственный FSBL на TZT Zynq-7100
+
+[Все работы Zynq](../README.md) · [Карта платы](../../../theory/soc-linux/HARDWARE.md)
+
+Версия стенда: XC7Z100, Cortex-A9, Vivado/Vitis 2023.2. Цель: самостоятельно собрать и модифицировать штатный FSBL AMD, проверить холодную загрузку и разобраться с размещением программы в OCM. Материалы к работе — [глава о загрузке](../../../theory/soc-linux/chapters/04.md) и [карта стенда](../../../theory/soc-linux/HARDWARE.md). Команды не проверены на физической плате; конкретные настройки UART, DDR и MIO определяются XSA и схемой платы.
+
+## 1. Архитектура
+
+BootROM загружает первый раздел BOOT.BIN в OCM и передаёт управление FSBL. FSBL настраивает PS, DDR, загрузочное устройство, загружает следующие разделы, при необходимости конфигурирует PL через PCAP, затем передаёт управление приложению. XSA описывает аппаратуру; BSP содержит программную поддержку; ELF содержит код и информацию о размещении; BIF определяет состав образа; Bootgen упаковывает BOOT.BIN. Это различные артефакты.
+
+В исходниках AMD версии xilinx_v2023.2 штатный linker script выделяет области 0x00000000 длиной 0x30000 и 0xFFFF0000 длиной 0xFE00. Физически OCM составляет 256 КиБ. Доступный бюджет программы определяется картой размещения, резервами, стеком и heap; нельзя считать области единым непрерывным диапазоном.
+
+## 2. Безопасный стенд
+
+- Отдельный проект или копия подтверждённой аппаратной платформы. Не изменять рабочий AD9361.
+- Запасная SD с FAT32, UART, желательно JTAG. Проверить схему и boot mode. Сохранить исходный BOOT.BIN и контрольные суммы вне учебной SD. Не программировать QSPI/eMMC.
+- Vivado и Vitis 2023.2. Проверить расположение установленного settings64.sh и загрузить его; затем выполнить `command -v xsct bootgen arm-none-eabi-readelf`.
+- Создать каталог `fsbl-lab` с подкаталогами `hw`, `workspace`, `image`, `evidence`. В hw хранить свой XSA, а при необходимости соответствующий .bit. Workspace и двоичные образы не коммитить.
+
+## 3. Экспорт аппаратной платформы
+
+В Vivado открыть проверенный Block Design с ZYNQ7 Processing System. Сверить DDR, MIO, UART, SD и PLL с платой. Для первого опыта PL не обязательна. Если нужен PL, выполнить Validate Design, генерацию output products и bitstream. File → Export → Export Hardware; Include bitstream при необходимости. Сохранить `hw/system.xsa`. Записать версию Vivado и `sha256sum hw/system.xsa`. При изменении PS заново экспортировать платформу и пересобрать FSBL. Старая конфигурация ps7_init может быть несовместимой.
+
+## 4. Сборка FSBL в Vitis Classic
+
+Создать workspace, Application Project с аппаратной платформой из XSA, standalone, процессором ps7_cortexa9_0 и шаблоном Zynq FSBL (не Zynq MP FSBL). Если платформа уже генерирует fsbl.elf, он годится как эталон. Для редактирования создать отдельный проект, проверить BSP и фактические исходники. Build Application/System Project в зависимости от структуры workspace.
+
+Вариант XSCT (Classic; проверить help app create и app listtemplates в установленном инструменте):
+
+```tcl
+set root [pwd]
+setws [file join $root workspace]
+app create -name lab_fsbl -hw [file join $root hw system.xsa] -proc ps7_cortexa9_0 -os standalone -template {Zynq FSBL}
+app build -name lab_fsbl
+```
+
+Запускать xsct из fsbl-lab. Если автоматически созданная платформа уже существует, выбрать её и подходящий домен, не создавать второй с тем же именем. Unified IDE отличается от Classic. При несовпадении команд использовать GUI и зафиксировать действительные шаги.
+
+Создать отдельное standalone Hello World для того же процессора и XSA, с размещением исполняемых секций в DDR. Самостоятельно добавить уникальную строку UART, например LAB_APP: entered. Не использовать OCM FSBL для приложения.
+
+```bash
+find workspace -type f \( -name '*.elf' -o -name '*.map' -o -name 'lscript.ld' -o -name 'ps7_init.c' -o -name 'xparameters.h' \)
+```
+
+Выбрать нужные результаты и скопировать в image/fsbl.elf и image/app.elf. Это локальные имена, а не гарантированные пути Vitis. Убедиться, что FSBL взят именно из изменяемого проекта.
+
+## 5. Чтение исходников
+
+```bash
+git clone --branch xilinx_v2023.2 --depth 1 https://github.com/Xilinx/embeddedsw.git
+git -C embeddedsw rev-parse HEAD
+cd embeddedsw/lib/sw_apps/zynq_fsbl/src
+grep -nE 'ps7_init|LoadBootImage|FsblHandoff|FsblHook' main.c image_mover.c fsbl_hooks.c
+grep -nE 'FSBL_DEBUG|DEBUG_GENERAL|DEBUG_INFO' fsbl_debug.h
+```
+
+Не заменять сгенерированный проект этим каталогом вслепую: BSP и ps7_init зависят от аппаратной конфигурации.
+
+| Исходник | Что проследить |
+|---|---|
+| main.c | main, ps7_init, выбор загрузочного устройства, LoadBootImage, FsblHandoff |
+| image_mover.c | чтение и обработка разделов, hooks bitstream |
+| fsbl_hooks.c | FsblHookBeforeBitstreamDload, FsblHookAfterBitstreamDload, FsblHookBeforeHandoff, FsblHookFallback |
+| fsbl_debug.h | FSBL_DEBUG и FSBL_DEBUG_INFO |
+| lscript.ld | секции, OCM, heap, stack |
+| ps7_init.c (генерируемый) | порядок настройки PS |
+
+Задание: нарисовать граф вызовов от main до handoff, включая ветви ошибок. Найти, когда выполняются hooks bitstream, когда включаются интерфейсы PS/PL и когда освобождаются сбросы PL. Не обращаться к AXI IP до готовности этих интерфейсов, тактов и сбросов.
+
+## 6. Проверка ELF
+
+Из image выполнить:
+
+```bash
+arm-none-eabi-readelf -h -l -S fsbl.elf
+arm-none-eabi-size -A fsbl.elf
+arm-none-eabi-objdump -h fsbl.elf
+arm-none-eabi-readelf -h -l app.elf
+```
+
+Если префикс инструментов иной, выбрать ARM bare-metal toolchain Vitis. В отчёте указать точку входа, PT_LOAD (p_paddr, p_vaddr, p_filesz, p_memsz), секции .text/.rodata/.data/.bss и стек/heap из linker script/map. Проверить диапазоны, выравнивание, резервирование и отсутствие перекрытия. Размер ELF на диске не равен занимаемой памяти. .bss и стек не обязаны содержать файловые данные. Нарисовать адресную карту и объяснить различие VMA/LMA.
+
+## 7. BOOT.BIN
+
+В каталоге image создать boot.bif для первого опыта без PL:
+
+```text
+the_ROM_image:
+{
+    [bootloader] fsbl.elf
+    app.elf
+}
+```
+
+Для второго опыта между fsbl.elf и app.elf добавить соответствующий system.bit. Затем из image:
+
+```bash
+bootgen -arch zynq -image boot.bif -o BOOT.BIN -w on
+sha256sum fsbl.elf app.elf boot.bif BOOT.BIN
+```
+
+-w on разрешает перезапись выходного файла, а не носителя. Скопировать BOOT.BIN в корень FAT-раздела запасной SD, штатно извлечь носитель. На обесточенной плате выставить подтверждённый SD boot, подключить UART, включить питание. Скорость 115200 8N1 использовать только при соответствующей конфигурации BSP. Сохранить полный лог и повторить холодный старт. JTAG-запуск не доказывает правильность пути загрузки BootROM с SD.
+
+## 8. Самостоятельная модификация
+
+1. Добавить FSBL_DEBUG_INFO в настройки компилятора своего FSBL; проверить fsbl_debug.h и реальные параметры сборки. Сравнить лог эталона и debug-версии.
+2. Найти место после успешного ps7_init, когда UART готов. Добавить свою диагностическую метку.
+3. В fsbl_hooks.c самостоятельно добавить различимые сообщения до/после bitstream и перед handoff. Не менять штатные возвраты статусов или политику fallback.
+4. Сравнить BOOT.BIN без PL и с PL. Проверить по исходникам, почему некоторые hooks отсутствуют в первом случае.
+5. При наличии отдельного учебного AXI GPIO проверить адрес, такты, сброс и готовность PS/PL; реализовать метку перед handoff. Рабочие регистры AD9361 не трогать.
+6. Повторить анализ ELF, bootgen и холодную загрузку. Зафиксировать diff, логи и возможность возврата к эталону.
+
+Подсказки: (1) найти существующие fsbl_printf; (2) сопоставить условную компиляцию fsbl_debug.h с вызовами hooks; (3) breakpoint после ps7_init, проверить Status, PC, SP. Готовый патч намеренно не предоставляется.
+
+## 9. Диагностика
+
+| Симптом | Что проверить |
+|---|---|
+| UART молчит | питание, boot mode, SD/FAT, BOOT.BIN, MIO/baud, debug; при необходимости JTAG PC |
+| PS7_INIT/DDR error | соответствие XSA, ревизии платы, DDR/PLL, ps7_init |
+| PCAP/bitstream error | принадлежность .bit данному XSA, порядок разделов, состояние PCAP |
+| handoff есть, приложение молчит | entry point, linker script, DDR, состояние UART |
+| FSBL не линкуется после изменения | map, секции, стек/heap и границы OCM; не расширять память произвольно |
+| AXI зависает | clock, reset, level shifters, адрес, доступность slave |
+
+Безопасный отрицательный тест: убрать BOOT.BIN только с запасной SD (сохранив копию), записать поведение, вернуть образ. Не отключать DDR clocks и не записывать неизвестные MMIO-регистры.
+
+## 10. Переход к Ethernet в FSBL
+
+Начать с отдельного standalone приложения в DDR, с проверенной PHY-конфигурацией и статическим IP в изолированной локальной сети. Различать PS GEM/MIO, PS GEM/EMIO и независимый PL MAC. Наличие PHY, RGMII, reset и reference clock на конкретной плате проверить по схеме. PL Ethernet требует готового bitstream, тактов, сбросов и интерфейсов PS/PL. PS GEM обычно проще для первого опыта.
+
+Этапы: подтвердить MDIO и link; обмен кадрами; ARP и UDP; DMA, кеши, буферы; TFTP-клиент, загрузка тестового файла в выделенный диапазон DDR с проверкой границ и целостности; анализ footprint. На первом этапе не исполнять полученный сетевой образ. Контрольная сумма не заменяет аутентификацию. По результатам решить, помещается ли сетевой стек в OCM FSBL или целесообразнее отдельная вторая стадия в DDR. Не ослаблять защиту загрузки, не перепрошивать flash. Отдельная лабораторная работа по сетевой части будет расширением этого задания.
+
+## 11. Приёмка
+
+- [ ] Версии инструментов, SHA XSA и commit исходников записаны.
+- [ ] Два ELF проанализированы; диапазоны загрузки не перекрываются.
+- [ ] Эталонный и изменённый BOOT.BIN проверены с запасной SD, UART-логи сохранены.
+- [ ] Объяснены hooks с PL и без PL, порядок ps7_init и handoff.
+- [ ] Объяснены секции, стек, heap, бюджет OCM и различие XSA/BSP/ELF/BIF.
+- [ ] Есть diff своей реализации и порядок возврата к эталону.
+- [ ] Предложена архитектура следующего опыта с Ethernet без предположений о распиновке.
+
+Самопроверка: где работает FSBL до инициализации DDR? Кто копирует второй ELF? Что произойдёт при перекрытии сегментов приложения и FSBL? Чем JTAG отличается от холодного старта? Когда AXI IP становится доступен? Как доказать, что в BOOT.BIN попал изменённый FSBL? Почему увеличение printf влияет на бюджет OCM?
+
+## Источники
+
+- AMD UG585, Zynq-7000 TRM: https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM
+- AMD UG1400, Vitis Embedded Software Development, выпуск 2023.2; разделы XSCT, Application Projects, Bootable Image.
+- AMD UG1283, Bootgen User Guide, выпуск 2023.2; формат BIF.
+- Исходники AMD FSBL версии xilinx_v2023.2: https://github.com/Xilinx/embeddedsw/tree/xilinx_v2023.2/lib/sw_apps/zynq_fsbl/src
+- main.c: https://github.com/Xilinx/embeddedsw/blob/xilinx_v2023.2/lib/sw_apps/zynq_fsbl/src/main.c
+- fsbl_hooks.c: https://github.com/Xilinx/embeddedsw/blob/xilinx_v2023.2/lib/sw_apps/zynq_fsbl/src/fsbl_hooks.c
+- lscript.ld: https://github.com/Xilinx/embeddedsw/blob/xilinx_v2023.2/lib/sw_apps/zynq_fsbl/src/lscript.ld
+
+Статус: подготовленная методика, не отчёт о выполненной лабораторной. Физическая загрузка и сборка Vitis на стенде не проводились.
+
+## Старт и передача управления по исходникам
+
+Не ограничивайся сборкой из шаблона. В отдельной копии `embeddedsw` на теге `xilinx_v2023.2` открой `lib/sw_apps/zynq_fsbl/src/main.c`, `image_mover.c`, `fsbl_hooks.c`, `fsbl_debug.h`, `lscript.ld`. В исходниках проверены `ps7_init()`, `LoadBootImage()`, `FsblHandoff()`, `FsblHookBeforeBitstreamDload()`, `FsblHookAfterBitstreamDload()`, `FsblHookBeforeHandoff()`, `FsblHookFallback()` и макросы `FSBL_DEBUG`, `FSBL_DEBUG_INFO`.
+
+| Контрольная точка | Что найти самостоятельно | Что записать в журнал |
+|---|---|---|
+| Старт до `main()` | Entry point своего ELF, startup из BSP, начальное значение SP | Адрес entry, имя символа, диапазон стека |
+| `ps7_init()` | Вызов, результат и ветвь ошибки | Статус, порядок настройки PS, готовность DDR/UART |
+| `LoadBootImage()` | Обработку разделов и условия вызова bitstream hooks | Граф вызовов и различия образа с PL и без PL |
+| `FsblHandoff()` | Включение интерфейсов PS–PL и вызов handoff hook | Когда безопасно обращаться к своему AXI slave |
+| Передача управления | Фактический адрес приложения и переход | Сопоставление с ELF, PC и UART-логом |
+
+В исходниках linker script объявлены области длиной `0x30000` и `0xFE00`; сумма равна 261632 байтам (255,5 КиБ), но это не свободная память. Отдельно учти размещение сегментов, резервирование, выравнивание и стек. Не пытайся расширить области для устранения ошибки линковки. Сравни карту до и после добавления одной метки и объясни разницу в размере секций. Успех фиксируй только после реального прогона на запасной SD.
+
+Исходники для сверки: [main.c](https://github.com/Xilinx/embeddedsw/blob/xilinx_v2023.2/lib/sw_apps/zynq_fsbl/src/main.c), [image_mover.c](https://github.com/Xilinx/embeddedsw/blob/xilinx_v2023.2/lib/sw_apps/zynq_fsbl/src/image_mover.c), [fsbl_hooks.c](https://github.com/Xilinx/embeddedsw/blob/xilinx_v2023.2/lib/sw_apps/zynq_fsbl/src/fsbl_hooks.c), [lscript.ld](https://github.com/Xilinx/embeddedsw/blob/xilinx_v2023.2/lib/sw_apps/zynq_fsbl/src/lscript.ld).

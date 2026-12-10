@@ -1,0 +1,11 @@
+case,precondition,ready_before,ready_after,result,command_writes,data_reads,additional_check
+T01,valid allowed PHYAD and REGAD,ready,ready after bounded polls,OK,1,1,new value
+T02,valid arguments,busy forever,not started,TIMEOUT_OR_BUSY,0,0,deadline observed
+T03,valid arguments,ready,never ready,TIMEOUT,1,0,do not retry and stop hardware access
+T04,PHYAD=32,not accessed,not accessed,INVALID,0,0,no MMIO reads or writes
+T05,REGAD=32,not accessed,not accessed,INVALID,0,0,no MMIO reads or writes
+T06,reg outside whitelist,not accessed,not accessed,INVALID,0,0,no MMIO reads or writes
+T07,NULL output or context,not accessed,not accessed,INVALID,0,0,no MMIO reads or writes
+T08,valid arguments timer wraps during poll,ready,ready within unsigned elapsed limit,OK,1,1,no signed overflow
+T09,previous failed transaction still possibly active,not accessed,not accessed,IO_UNCERTAIN,0,0,no automatic retry
+T10,valid arguments absent response on wire,ready,ready with data FFFF,OK_OR_IO_UNCERTAIN,1,0_or_1,do not claim a valid PHY from completion alone

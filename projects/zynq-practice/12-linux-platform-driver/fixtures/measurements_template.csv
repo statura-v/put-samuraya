@@ -1,0 +1,1 @@
+run,kernel_release,xsa_sha256,dtb_sha256,device_id,gic_hwirq,linux_virq,trigger_count,count_start,count_end,seq_start,seq_end,successful_reads,poll_result,read_errno,ila_ticks,ila_clock_hz,userspace_latency_us,dmesg_log,notes

@@ -1,0 +1,5 @@
+build,xsa_sha256,toolchain_version,bsp_version,compiler_flags,elf_sha256,elf_file_B,entry_hex,alloc_sections_B,load_union_B,outside_load_reserve_B,largest_symbol,largest_symbol_B,gem_arena_base,gem_arena_B,lwip_allocator,stack_bound_or_unknown,status,evidence
+F,,,,,,,,,,,,,,,,,,
+A,,,,,,,,,,,,,,,,,,
+B,,,,,,,,,,,,,,,,,,
+C,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,25 @@
+case,scenario,refs_before,refs_after,expected,lifetime
+L01,probe fails after state allocation before IRQ registration,1,0,no node; no MMIO before ID/version validation; no free_irq,object destroyed if allocated
+L02,request_irq fails,1,0,source disabled; no free_irq for failed registration,object destroyed
+L03,misc_register fails after request_irq,1,0,mask/readback then free_irq; no node,object destroyed after rollback
+L04,open then second independent open,2,2,second open EBUSY; no extra ref,same object
+L05,dup an open fd,2,2,shares file and cursor; no custom open,release on last file reference
+L06,blocked read then IRQ,2,2,read returns snapshot 16 bytes,cursor equals copied seq
+L07,"O_NONBLOCK read, no event",2,2,EAGAIN,cursor unchanged
+L08,copy_to_user partial failure,2,2,EFAULT; partial userspace modification allowed,cursor unchanged
+L09,new IRQ during successful copy,2,2,old snapshot returned; next read sees newer seq,cursor equals old snapshot seq
+L10,unbind with blocked read,2,1,wake; ENODEV; no MMIO from fd after dead,old object survives
+L11,unbind with poll waiter,2,1,wake; EPOLLERR|EPOLLHUP,old object survives
+L12,unbind after read snapshot before copy,2,1,in-flight read may return 16; next read ENODEV,old object survives
+L13,unbind before write takes io_lock,2,1,valid command returns ENODEV; no MMIO,old object survives
+L14,write owns io_lock before remove,2,1,write may return 4 before/around unbind; serialized MMIO,old object survives
+L15,unbind with ISR active,1,0,free_irq waits outside state_lock; no ISR after return,object destroyed
+L16,"open races with deregister, checks dead first",1,0,ENODEV; no acquired fd ref,object destroyed after deregister/free_irq
+L17,open succeeds just before dead,2,1,open may succeed; subsequent nonzero read ENODEV,old object survives
+L18,close last old fd after unbind,1,0,release without MMIO,destroy exactly once
+L19,rebind while old fd open,1,1,old fd ENODEV; new bind independent,old object remains until release
+L20,bind and close before unbind,2,1,no fd remains; IRQ still owned by bind,destroy on subsequent remove
+L21,poll registration concurrent with IRQ,2,2,either sees readiness or wake then recheck,no missed persistent event
+L22,two IRQ snapshots before read,2,2,one latest snapshot; intermediate notification not queued,cursor advances to latest copied seq
+L23,signal interrupts wait,2,2,kernel wait error; userspace EINTR or restart,cursor unchanged
+L24,rmmod while fd open,2,2,normal unload rejected by module reference; never force,object stays bound

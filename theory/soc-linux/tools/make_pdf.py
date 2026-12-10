@@ -318,7 +318,7 @@ def validate(output, old, parts, numbers, positions):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     installed = HERE.name == "tools" and (HERE.parent/"chapters").is_dir()
-    parser.add_argument("--repo",type=Path,default=HERE.parents[2] if installed else Path("E:/Учёба/put-samuraya"))
+    parser.add_argument("--repo",type=Path,default=HERE.parents[2] if installed else Path.cwd())
     parser.add_argument("--output",type=Path)
     parser.add_argument("--atlas",type=Path)
     parser.add_argument("--edge",type=Path,default=Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"))

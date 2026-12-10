@@ -23,7 +23,7 @@ def noisy_capture(clean: bytes, sigma: float) -> bytes:
 
 def bit_errors(expected: bytes, decoded: bytes) -> int:
     """Count differing bits in equally sized payloads. Reject unequal lengths."""
-    raise NotImplementedError("Занятие 5: напиши bit_errors в noise_lab.py.")
+    raise NotImplementedError("Задача 5. Реализуйте bit_errors в noise_lab.py по условию 05-bit-errors.md.")
 
 
 def main() -> None:

@@ -1,0 +1,9 @@
+case,basis,capacity_B,occupied_B,extra_reserve_or_padding_B,remaining_B,fits_by_size_only,note
+fsbl_default_stack_high,source_constants,65024,54272,0,10752,1,2*0x6000+0x800+3*0x400; no extra gaps
+gem_arena_vs_total_ocm,source_constants,262144,1048576,0,-786432,0,illustrative comparison; physical OCM total not contiguous
+gem_arena_vs_fsbl_regions,source_constants,261632,1048576,0,-786944,0,illustrative comparison; sum of separate regions
+exact_fit,synthetic,65536,32768,32768,0,1,disjoint occupied bytes plus external reserve
+exceed_one_byte,synthetic,65536,32768,32769,-1,0,disjoint occupied bytes plus external reserve
+padding_cost,synthetic,196608,170000,20000,6608,1,second column includes placement padding not already counted
+stack_outside_load,synthetic,65536,30000,32768,2768,1,extra reserve not already represented in PT_LOAD
+already_in_load,synthetic,65536,60000,0,5536,1,stack already included in p_memsz; no double counting

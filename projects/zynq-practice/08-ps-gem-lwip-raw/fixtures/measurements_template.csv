@@ -1,0 +1,3 @@
+run_id,xsa_sha256,bsp_version,phy_id,link_mbps,duplex,payload_bytes,attempts,matched,timeout_count,duplicate_count,wrong_data_count,elapsed_s,rtt_samples,p50_ms,p95_ms,p99_ms,loss_percent,tx_accepted,tx_err,status,notes
+payload_3,,,,,,3,,,,,,,,,,,,,,NOT_RUN,
+payload_1024,,,,,,1024,,,,,,,,,,,,,,NOT_RUN,

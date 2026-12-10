@@ -1,0 +1,7 @@
+case,input_lengths,mapped_lengths,map_nents,prep_nents,unmap_nents,comment
+one,256,256,1,1,1,one mapped segment
+merged,128;128;256,256;256,3,2,3,mock merging only
+all_merged,64;64;64;64,256,4,1,4,mock contiguous mapping
+no_merge,256;256,256;256,2,2,2,no merging
+map_failed,128;128,,2,0,0,no successful mapping
+hardware_split,4096,4096,1,1,1,provider may split per HW length limit; count unchanged at mapping API

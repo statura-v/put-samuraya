@@ -1,0 +1,8 @@
+case,udp_case,segment_lengths,expected,note
+split_magic,three_binary,2;13,REPLY,magic split
+split_length,three_binary,7;8,REPLY,length split
+split_seq,three_binary,10;5,REPLY,seq split
+split_payload,three_binary,12;1;2,REPLY,payload split
+one_byte_chunks,three_binary,1;1;1;1;1;1;1;1;1;1;1;1;1;1;1,REPLY,all fields split
+bad_truncated,truncated_11,4;7,DROP,short total
+large_chain,declared_1024_actual_1024,1;11;256;256;256;256,REPLY,generated case; total 1036

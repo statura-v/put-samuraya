@@ -1,0 +1,6 @@
+case,input_Mbeat_s,pause_us,initial_beats,reserve_beats,arrival_bound_beats,min_depth_beats,next_power_of_two
+pause_2us,50,2,20,8,101,129,256
+short_pause,50,0.5,0,4,26,30,32
+slow_source,25,1,16,6,26,48,64
+long_pause,80,10,8,12,801,821,1024
+no_pause,50,0,10,3,0,13,16
