@@ -4,8 +4,10 @@ const byId = id => document.getElementById(id);
 const local = location.protocol === "file:";
 const github = "https://github.com/statura-v/put-samuraya/blob/main/";
 const course = "../theory/soc-linux/workbench.html#";
-const steps = phases.flatMap(phase => phase.steps);
-const lookup = new Map(steps.map(step => [step.id, step]));
+const allSteps = phases.flatMap(phase => phase.steps);
+const lookup = new Map(allSteps.map(step => [step.id, step]));
+const trackNames = new Map(phases.map(p => [p.track,p.label]));
+let track, steps;
 const key = "rtl-bpsk.practice.progress.v1";
 const detail = byId("detail");
 const search = byId("search");
@@ -38,11 +40,20 @@ function save() {
 }
 
 function refresh() {
-  byId("counter").textContent = "Пройдено " + done.size + " из " + steps.length;
+  const countDone = steps.filter(s => done.has(s.id)).length;
+  const chapters = steps.filter(s => /^[FS]\d\d$/.test(s.id));
+  const passed = chapters.filter(s => scores.get(s.id).best === 3).length;
+  byId("mastery").textContent = chapters.length ? "Тесты на 3/3 · " + passed + " из " + chapters.length : "";
+  byId("counter").textContent = "Пройдено " + countDone + " из " + steps.length;
   byId("meter").max = steps.length;
-  byId("meter").value = done.size;
-  byId("clear").hidden = !done.size;
-  byId("resume").textContent = done.size === steps.length ? "К началу ↑" : "Продолжить →";
+  byId("meter").value = countDone;
+  byId("clear").hidden = !countDone;
+  byId("resume").textContent = countDone === steps.length ? "К началу ↑" : "Продолжить →";
+  for (const button of byId("tracks").children) {
+    const group = allSteps.filter(s => s.track === button.dataset.track);
+    button.setAttribute("aria-pressed", String(button.dataset.track === track));
+    button.querySelector("small").textContent = group.filter(s => done.has(s.id)).length + " из " + group.length + " шагов";
+  }
   for (const [phase, section] of sections) {
     const count = phase.steps.filter(step => done.has(step.id)).length;
     section.querySelector("small").textContent = count + "/" + phase.steps.length;
@@ -51,6 +62,8 @@ function refresh() {
   for (const step of steps) {
     const button = buttons.get(step.id);
     button.classList.toggle("complete", done.has(step.id));
+    const grade = scores.get(step.id);
+    button.querySelector(".test-score").textContent = grade.attempts ? "Тест " + grade.best + "/3" : "";
     button.setAttribute("aria-current", current === step ? "step" : "false");
     button.setAttribute("aria-label", step.number + ". " + step.name + (done.has(step.id) ? ", пройдено" : ""));
   }
@@ -70,7 +83,7 @@ function linkFor(step) {
 
 function select(step, open = true) {
   current = step;
-  const isChapter = step.kind === "Глава SoC";
+  const isChapter = step.kind === "Глава";
   byId("category").textContent = "Шаг " + step.number + " · " + step.kind;
   byId("title").textContent = step.name;
   byId("requirements").hidden = !step.needs.length;
@@ -78,7 +91,7 @@ function select(step, open = true) {
   for (const id of step.needs) {
     const prereq = lookup.get(id);
     const button = document.createElement("button");
-    button.textContent = prereq.number + ". " + prereq.name;
+    button.textContent = (prereq.track === track ? prereq.number + ". " : "") + prereq.name;
     button.addEventListener("click", () => navigate(prereq));
     byId("needs").append(button);
   }
@@ -102,6 +115,11 @@ function select(step, open = true) {
 
 function navigate(step, clearSearch = true) {
   if (!step) return;
+  if (step.track !== track) {
+    if (detail.open) detail.close();
+    location.hash = step.id;
+    return;
+  }
   if (clearSearch && search.value) {
     search.value = "";
     filter();
@@ -113,28 +131,55 @@ function navigate(step, clearSearch = true) {
   if (!smallScreen.matches) button.scrollIntoView({block: "nearest"});
 }
 
-for (const [index, phase] of phases.entries()) {
-  const section = document.createElement("details");
-  section.className = "phase";
-  section.innerHTML = '<summary><span></span><span></span><small></small></summary><p class="target"></p><div class="nodes"></div>';
-  const labels = section.querySelectorAll("summary span");
-  labels[0].textContent = String(index + 1).padStart(2, "0");
-  labels[1].textContent = phase.title;
-  section.querySelector(".target").textContent = phase.target;
-  sections.set(phase, section);
-  for (const step of phase.steps) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "node";
-    button.setAttribute("aria-controls", "detail");
-    button.innerHTML = '<span class="number"></span><span class="name"></span><span class="mark" aria-hidden="true"></span>';
-    button.querySelector(".number").textContent = String(step.number).padStart(2, "0");
-    button.querySelector(".name").textContent = step.name;
-    button.addEventListener("click", () => navigate(step, false));
-    buttons.set(step.id, button);
-    section.querySelector(".nodes").append(button);
+function renderTrack(key) {
+  track = key;
+  steps = allSteps.filter(s => s.track === track);
+  buttons.clear();
+  sections.clear();
+  byId("route").replaceChildren();
+  const first = steps.find(s => /^[FS]\d\d$/.test(s.id));
+  byId("library").href = "book.html#" + (first?.id || "S01");
+  byId("subtitle").textContent = track === "extra" ? trackNames.get(track) :
+    trackNames.get(track) + " · Свой порядок занятий и отдельный прогресс";
+  for (const [index, phase] of phases.filter(p => p.track === track).entries()) {
+    const section = document.createElement("details");
+    section.className = "phase";
+    section.innerHTML = '<summary><span></span><span></span><small></small></summary><p class="target"></p><div class="nodes"></div>';
+    const labels = section.querySelectorAll("summary span");
+    labels[0].textContent = String(index + 1).padStart(2, "0");
+    labels[1].textContent = phase.title;
+    section.querySelector(".target").textContent = phase.target;
+    sections.set(phase, section);
+    for (const step of phase.steps) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "node";
+      button.setAttribute("aria-controls", "detail");
+      button.innerHTML = '<span class="number"></span><span class="name"></span><span class="mark" aria-hidden="true"></span>';
+      button.querySelector(".number").textContent = String(step.number).padStart(2, "0");
+      button.querySelector(".name").textContent = step.name;
+      const mark = document.createElement("small");
+      mark.className = "test-score";
+      button.querySelector(".name").append(mark);
+      button.addEventListener("click", () => navigate(step, false));
+      buttons.set(step.id, button);
+      section.querySelector(".nodes").append(button);
+    }
+    byId("route").append(section);
   }
-  byId("route").append(section);
+}
+
+for (const [key,label] of trackNames) {
+  if (key === "extra") continue;
+  const tab = document.createElement("button");
+  tab.dataset.track = key;
+  tab.textContent = label;
+  tab.append(document.createElement("small"));
+  tab.onclick = () => {
+    if (location.hash === "#" + key) route();
+    else location.hash = key;
+  };
+  byId("tracks").append(tab);
 }
 
 function filter() {
@@ -166,8 +211,8 @@ byId("done").onclick = () => {
   save();
 };
 byId("clear").onclick = () => {
-  if (!confirm("Снять все отметки на этой карте?")) return;
-  done.clear();
+  if (!confirm("Снять отметки в разделе «" + trackNames.get(track) + "»? Баллы за тесты сохранятся.")) return;
+  for (const step of steps) done.delete(step.id);
   save();
 };
 byId("copy").onclick = async () => {
@@ -196,10 +241,14 @@ smallScreen.addEventListener("change", () => {
 });
 if (local) {
   byId("guide").href = course + "roadmap";
-  byId("course").href = course + "home";
+  byId("course").href = course + "glossary";
 }
 function route() {
-  const requested = lookup.get(location.hash.slice(1));
+  const hash = location.hash.slice(1);
+  const requested = lookup.get(hash);
+  const nextTrack = requested?.track || (trackNames.has(hash) ? hash : "cpu");
+  if (detail.open && smallScreen.matches) detail.close();
+  if (track !== nextTrack) renderTrack(nextTrack);
   const step = requested || steps.find(s => !done.has(s.id)) || steps[0];
   select(step, Boolean(requested));
   search.value = "";
@@ -207,6 +256,7 @@ function route() {
   if (step.number > 4) buttons.get(step.id).scrollIntoView({block: "nearest"});
 }
 window.addEventListener("storage", event => {
+  if (event.key?.startsWith(scores.prefix)) { refresh(); return; }
   if (event.key !== key) return;
   try {
     const ids = JSON.parse(event.newValue || "[]");

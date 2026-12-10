@@ -7,43 +7,56 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
+from study_data import audit_study
+
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 COURSE = ROOT / "theory/soc-linux"
 
-# A phase closes with an observable result. A reader can also follow prerequisites
-# within a branch without completing hardware work for a different platform.
+# Every step has one home. Existing IDs also serve as durable bookmarks and storage keys.
+TRACKS = {
+    "cpu": "Процессоры и Linux",
+    "zynq": "Zynq и ПЛИС",
+    "dsp": "Модуляция и ЦОС",
+    "extra": "Совместные опыты по желанию",
+}
+
 PHASES = [
-    ("Архитектура SoC и память", "Нарисуйте путь от подачи питания до первого обращения процессора к периферии.",
-     "S01 S02 S03 F01"),
-    ("Первые схемы на ПЛИС", "Проверьте сигнал на фронте такта, затем измерьте период, задержку и поведение при сбросе.",
-     "B01 B02 B03 B04 F05 B05 B06 B07 B08 F06"),
-    ("AXI и источник пакета", "Свяжите процессор с логикой и добейтесь передачи пакета без потерь при паузах.",
-     "S08 S09 F02 source step"),
-    ("Цифровая связь на Python", "Восстановите сообщение, измерьте ошибки и сверьте пакет из XSim.",
-     "F03 tx F04 rx ber check F11"),
-    ("Загрузка ARM и описание платы", "Сопоставьте загрузчики разных платформ, определите ревизию стенда и проверьте карту адресов.",
-     "S04 S05 S06 S07 Z00 S10 xsa S11 F07 Z02 regs"),
-    ("MMU, кэши и процессы", "Разберите перевод адресов и синхронизируйте два процесса через общее кольцо.",
-     "S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 ipc"),
-    ("Сборка Linux и Device Tree", "Проследите создание ELF, DTB и загрузочного образа до появления терминала.",
+    ("cpu", "Как запускается процессор", "От первого такта до загрузчика. Проследите, где лежат инструкции и данные на каждой стадии.",
+     "S01 S02 S03 S05 S06"),
+    ("cpu", "Адреса, MMU и кэш", "Переведите виртуальный адрес в физический и проверьте границы страниц и строк кэша.",
+     "S11 S12 S13 S14 S15 S16"),
+    ("cpu", "Процессы и синхронизация", "Смоделируйте гонку и передайте блок между двумя процессами.",
+     "S17 S18 S19 S20 S21 S22 S23 ipc"),
+    ("cpu", "Сборка Linux и Device Tree", "Проследите создание ELF, DTB и загрузочного образа до появления терминала.",
      "S24 S25 S42 S43 S44 S45"),
-    ("Запуск Zynq и EEPROM", "Соберите FSBL и проверьте формат конфигурации до обращения к физической памяти платы.",
-     "L01 Z01 B09 L02"),
-    ("MMIO, драйверы и IRQ", "Сопоставьте обращение из приложения с шиной, прерыванием и действиями драйвера.",
-     "S26 gpio mmio S27 S28 S29 S30 S31 L03 S32 S46 driver registers L12"),
-    ("Режимы ARM и доверенная прошивка", "Установите, где исполняются загрузчик, монитор, ядро и пользовательский код.",
-     "S39 S40 S41"),
-    ("DMA, DDR и непрерывный поток", "Пройдите от одного буфера до кольца, двух доменов тактирования и клиента DMAEngine.",
-     "S33 S34 S35 F08 S36 S37 F09 S38 budget B10 L04 L05 L06 L13 dma"),
-    ("Ethernet на Zynq", "Проверьте PHY, обмен UDP через PS и PL, затем приём тестового файла в DDR.",
+    ("cpu", "Работа ядра с устройствами", "Сравните MMIO, UIO и драйвер ядра. Проследите жизнь буфера и запроса прерывания.",
+     "S26 S27 S28 S29 S30 S32 S33 S35 S36 S37"),
+    ("cpu", "Привилегии ARM и загрузка Rockchip", "Разберите режимы выполнения и загрузку Diasom RK3568, затем переходите к сетевому обмену.",
+     "S39 S40 S41 R01 R02 R03 R04 R05 R06 R07"),
+
+    ("zynq", "Регистры и схемы на ПЛИС", "Проверьте сигнал на фронте такта, измерьте период и задержку. Исследуйте память и два варианта FIFO.",
+     "F01 B01 B02 B03 B04 F05 B05 B06 B07 B08 F06"),
+    ("zynq", "AXI и источник пакета", "Свяжите PS и PL. Проверьте источник с паузами в симуляторе.",
+     "S08 S09 F02 source step"),
+    ("zynq", "Загрузка и регистровый блок Zynq", "Проверьте паспорт платы и карту XSA. Соберите FSBL и испытайте собственный IP.",
+     "S04 S07 Z00 S10 xsa F07 Z02 regs L01 Z01 B09 L02"),
+    ("zynq", "Управление и прерывания", "Сопоставьте команду, запись в регистр, линию IRQ и обработку события.",
+     "S31 L03 S46 gpio mmio driver registers L12"),
+    ("zynq", "DMA и очереди", "Настройте перенос в DDR, проверьте дескрипторы и исследуйте смену тактового домена.",
+     "S34 F08 F09 B10 L04 L05 L06 L13 dma"),
+    ("zynq", "Ethernet и обмен с памятью", "Проверьте PHY, обмен UDP через PS и PL и приём тестового файла в DDR.",
      "L07 L08 B14 L09 L10 L11"),
-    ("Rockchip RK3568 и Barebox", "Проследите загрузку Diasom, проверьте дерево устройств и исследуйте ранний сетевой обмен.",
-     "R01 R02 R03 R04 R05 R06 R07"),
-    ("GTX, Aurora и XAUI", "Сравните физический канал, кодирование и полезную скорость двух сетевых трактов.",
-     "B11 B12 B13 B15"),
-    ("Измерения и цифровой тракт AD9361", "Найдите узкое место и подтвердите сквозную передачу измерениями на стенде.",
-     "S47 F10 F12 ad9361"),
+    ("zynq", "GTX, Aurora и измерения", "Сравните физический канал, кодирование и полезную скорость. Подготовьте воспроизводимый отчёт.",
+     "B11 B12 B13 B15 S47 F12"),
+
+    ("dsp", "Символы и приём BPSK", "Начните с байта и сигнала I/Q. Проверьте передатчик и приёмник независимо и оцените долю ошибок.",
+     "F03 tx F04 rx ber"),
+    ("dsp", "Фильтры и цифровые отсчёты", "Исследуйте перенос спектра, поток I/Q и форматы отсчётов. Для расчётов хватит браузера.",
+     "F11 S38 budget F10"),
+
+    ("extra", "Сквозные проверки", "Здесь можно соединить готовые работы. Эти проверки не входят в прогресс трёх направлений.",
+     "check ad9361"),
 ]
 
 # Cross-topic prerequisites in addition to the explicit reading lists in all 47 chapters.
@@ -110,7 +123,7 @@ def catalogue():
         if key == "S22":
             task = "Сопоставьте sched_wakeup и sched_switch для одного потока. Измерьте время ожидания процессора."
         question = next(s for s in lines if s.startswith("**Вопрос.**"))
-        add(key, "Глава SoC", title, path, FIRST_PASS.get(key, task.split("**", 2)[-1]),
+        add(key, "Глава", title, path, FIRST_PASS.get(key, task.split("**", 2)[-1]),
             question.split("**", 2)[-1])
         cards[key]["needs"] = ["S" + n.zfill(2) for n in re.findall(r"\[(\d+)\]", lines[2])]
 
@@ -146,7 +159,7 @@ def catalogue():
 
 def ordered():
     cards = catalogue()
-    order = [key for _, _, keys in PHASES for key in keys.split()]
+    order = [key for _, _, _, keys in PHASES for key in keys.split()]
     counts = Counter(order)
     problems = [k for k in set(order) | set(cards) if counts[k] != 1 or k not in cards]
     if problems:
@@ -164,49 +177,63 @@ def ordered():
         raise ValueError("Two cards point to the same material")
     visited = set()
     phases = []
-    for title, target, keys in PHASES:
+    homes = {k: track for track, _, _, keys in PHASES for k in keys.split()}
+    counters = Counter()
+    for track, title, target, keys in PHASES:
         items = []
         for key in keys.split():
             card = cards[key]
-            missing = set(card["needs"]) - visited
+            unknown = set(card["needs"]) - set(homes)
+            if unknown:
+                raise ValueError(f"Unknown prerequisites of {key}: {unknown}")
+            # A reference to another discipline is useful background, not a gate.
+            needs = [k for k in card["needs"] if track == "extra" or homes[k] == track]
+            missing = set(needs) - visited
             if missing:
                 raise ValueError(f"{key} must follow {missing}")
             if not (ROOT / card["doc"].split("#")[0]).is_file():
                 raise FileNotFoundError(card["doc"])
             visited.add(key)
-            items.append(dict(card, number=len(visited)))
-        phases.append(dict(title=title, target=target, steps=items))
+            counters[track] += 1
+            items.append(dict(card, track=track, needs=needs, number=counters[track]))
+        phases.append(dict(track=track, label=TRACKS[track], title=title, target=target, steps=items))
     return phases
 
 
 
 def markdown(phases):
     lines = [
-        "# Пошаговая карта обучения",
+        "# Три маршрута обучения",
         "",
         "[Интерактивная карта](https://statura-v.github.io/put-samuraya/) · [Начало книги](README.md) · "
-        "[Журнал](theory/soc-linux/PROGRESS.md) · [Команды проверки](CHECK.md)",
+        "[Журнал](theory/soc-linux/PROGRESS.md) · [Общий опыт](CHECK.md)",
         "",
-        "Начните с первого шага. Прочитайте условие, выполните опыт и сохраните наблюдение. "
-        "Перед переходом к следующему этапу сверьте свой результат с целью этапа. "
-        "В столбце «Сначала» указаны номера шагов, к которым стоит вернуться при затруднении.",
+        "Выберите направление. Номера шагов, связи между уроками и прогресс у каждого направления свои. "
+        "В столбце «Сначала» указаны темы, которые пригодятся в работе. "
+        "На странице главы можно изменить условия опыта и ответить на три вопроса. После проверки доступны объяснения и повторная попытка.",
         "",
-        "Ветку на другой плате можно отложить. На карте доступны все шаги, даже если предыдущий опыт требует оборудования. "
-        "Если стенда нет, отметьте в журнале, что удалось проверить на модели, а что осталось измерить.",
-        "",
-        "Чтобы работать без сети, скачайте репозиторий и откройте файл [docs/index.html](docs/index.html). "
-        "Карта хранит отметки в текущем браузере. В [читалке](theory/soc-linux/workbench.html) доступны главы, задания и модели.",
+        "Для работы без сети откройте [карту](docs/index.html) или [книгу](docs/book.html) в скачанном репозитории. "
+        "Результаты сохраняются в браузере. Аппаратные измерения записывайте в журнал отдельно.",
         "",
     ]
-    numbers = {s["id"]: s["number"] for p in phases for s in p["steps"]}
-    for index, phase in enumerate(phases, 1):
-        lines.extend([f"## {index:02}. {phase['title']}", "", phase["target"], "",
-                      "| Шаг | Занятие | Раздел | Сначала |", "|---|---|---|---|"])
-        for s in phase["steps"]:
-            prior = ", ".join(str(numbers[k]) for k in s["needs"]) or "—"
-            title = s["name"].replace("|", r"\|")
-            lines.append(f"| {s['number']} | [{title}]({s['doc']}) | {s['kind']} | {prior} |")
-        lines.append("")
+    steps = {s["id"]: s for p in phases for s in p["steps"]}
+    for track, label in TRACKS.items():
+        subset = [p for p in phases if p["track"] == track]
+        lessons = [s for p in subset for s in p["steps"] if re.fullmatch(r"[SF]\d{2}", s["id"])]
+        lines.extend([f"## {label}", ""])
+        if lessons:
+            lines.extend([f"[Читать с начала](https://statura-v.github.io/put-samuraya/book.html#{lessons[0]['id']}) · "
+                          f"[Открыть карту](https://statura-v.github.io/put-samuraya/#{track})", ""])
+        for index, phase in enumerate(subset, 1):
+            lines.extend([f"### {index}. {phase['title']}", "", phase["target"], "",
+                          "| Шаг | Занятие | Раздел | Сначала |", "|---|---|---|---|"])
+            for s in phase["steps"]:
+                prior = ", ".join(str(steps[k]["number"]) if track != "extra" else steps[k]["name"]
+                                  for k in s["needs"]) or "—"
+                title = s["name"].replace("|", r"\|")
+                url = f"https://statura-v.github.io/put-samuraya/book.html#{s['id']}" if s in lessons else s["doc"]
+                lines.append(f"| {s['number']} | [{title}]({url}) | {s['kind']} | {prior} |")
+            lines.append("")
     lines.append("[Справочник по источникам](theory/soc-linux/READING.md) · [Вернуться к карте](https://statura-v.github.io/put-samuraya/)")
     return "\n".join(lines) + "\n"
 
@@ -253,6 +280,7 @@ def main():
             path.write_text(data, encoding="utf-8", newline="\n")
     items = [s for p in phases for s in p["steps"]]
     if args.check:
+        audit_study(ROOT, items)
         web = read(ROOT / "docs/chapters.js")
         chapters = json.loads(web.split("const chapters = ", 1)[1].split(";\nconst glossary = ", 1)[0])
         expected = {s["id"] for s in items if re.fullmatch(r"[SF]\d\d", s["id"])}

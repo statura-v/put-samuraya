@@ -39,4 +39,4 @@ python check.py 2
 
 [Разрядность и изменяемые входы](../../theory/01-rtl.md) · [Паузы на шине](../../theory/02-axis.md)
 
-[← Задача 1. Источник пакета](01-source.md) · [Задача 3. Передатчик BPSK →](../02-bpsk/03-transmitter.md)
+[← Задача 1. Источник пакета](01-source.md) · [Следующий шаг · загрузка Zynq →](https://statura-v.github.io/put-samuraya/book.html#S04)

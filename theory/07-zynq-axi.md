@@ -36,4 +36,8 @@ AXI4-Lite — адресуемый протокол для одиночных п
 
 **Самостоятельная проверка.** Спроектируй на бумаге три регистра для своего источника и опиши поведение частичной записи. Что произойдёт с уже начатым пакетом, если CPU поменяет шаг счётчика, пока приёмник держит паузу?
 
-[Дальше — DMA и DDR](08-dma.md) · [Оглавление](README.md)
+[Оглавление](README.md)
+
+<!-- interactive-links -->
+
+[Интерактивный опыт](https://statura-v.github.io/put-samuraya/book.html#F07/lab) · [Тест по главе](https://statura-v.github.io/put-samuraya/book.html#F07/quiz) · [Карта направления](https://statura-v.github.io/put-samuraya/#zynq)

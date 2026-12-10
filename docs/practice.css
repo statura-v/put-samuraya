@@ -1,0 +1,80 @@
+.lab {font:16px/1.5 var(--ui); margin:28px 0; padding:22px; background:#f0f6f5; border:1px solid #bfd4cf; border-radius:14px}
+.lab h3 {margin:0 0 8px; font-size:21px}
+.lab h3 small {display:block; margin-bottom:9px; color:var(--teal); font:600 13px var(--mono); letter-spacing:.05em}
+.lab-controls {justify-content:start; gap:10px 17px}
+.lab label {display:flex; align-items:center; gap:7px}
+.lab input {accent-color:var(--teal)}
+.lab input[type="checkbox"] {width:18px; height:18px}
+.lab select {background:white; border:1px solid #829e9d; border-radius:6px; padding:6px}
+.lab-readout {margin-top:17px; padding:15px; background:#163641; border-radius:8px; font:16px/1.55 var(--mono); color:white}
+.lamp {flex-shrink:0; background:#637982; border:2px solid #a3b4b8; width:27px; height:27px; border-radius:50%}
+.lamp.on {background:#ffdf65; border-color:#fff2b0; box-shadow:0 0 19px #ffcd35}
+.lab .reset {background:white; color:var(--ink); border:1px solid var(--line)}
+.lab .history {display:block; margin-top:12px; font:15px/1.45 var(--mono)}
+.lab .scale {margin-top:12px; border-radius:6px; background:#c9dcda; overflow:hidden}
+.lab .scale span {display:block; height:12px; background:var(--teal)}
+.cache-lines {margin-top:14px; height:32px; border:1px solid #8da49e; background:white; border-radius:4px; position:relative}
+.cache-lines span {display:block; width:50%; height:100%; background:#ffda65}
+.cache-lines::after {content:""; position:absolute; inset:0 50% 0 auto; border-left:2px dashed #173641}
+.lab, .knowledge { --ui: "Segoe UI", Arial, sans-serif; --mono: Consolas, monospace; --ink:#182d38; --teal:#086956; --muted:#4b6269; --line:#cbd9d6; scroll-margin-top:96px; color:var(--ink); overflow-wrap:anywhere; }
+.lab button, .knowledge button {font:600 15px var(--ui);cursor:pointer}
+.lab .lab-controls, .lab .lab-readout, .quiz-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lab .lab-readout {justify-content:space-between}
+.lab .lab-controls label {flex-wrap:wrap;max-width:100%;font-size:15px}
+.lab-controls label.slider {display:grid;grid-template-columns:1fr auto;width:100%;gap:3px 14px}
+.lab-controls label.slider input {width:100%;grid-row:2;grid-column:1 / -1;margin:6px 0}
+.lab-controls .current-value {font:600 15px var(--mono);color:var(--teal)}
+.lab .lab-controls select {max-width:100%;min-width:0;white-space:normal}
+.lab .lab-controls button.reset {padding:8px 13px}
+.lab .visual {display:grid;gap:9px;margin-top:18px}
+.lab .visual svg {display:block;width:100%;max-width:500px;margin:auto}
+.lab .model-row {min-width:0}
+.lab .view-fields,.lab .view-flow {grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+.lab .view-fields .model-row, .lab .view-flow .model-row {display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px;border-radius:8px;text-align:center;background:white;border:1px solid var(--line);font-size:14px}
+.lab .view-fields b {font:600 16px/1.35 var(--mono);color:var(--teal)}
+.lab .view-flow .model-row {font-weight:600;position:relative;background:#e6eceb;color:#4f6269}
+.lab .view-flow .model-row.reached {background:#caeade;color:#154e41;border-color:#94cbb9}
+.lab .view-flow .reached::before {content:"✓";font-size:17px}
+.lab .view-flow .model-row:not(.reached)::before {content:"—";font-size:17px}
+.lab .view-bars .model-row,.lab .view-trace .model-row {display:grid;align-items:center;gap:10px;grid-template-columns:minmax(5em,25%) 1fr auto;font-size:14px}
+.lab .view-bars b {font:600 14px var(--mono)}
+.lab .bar-track {display:block;height:16px;background:#d7e3e3;border-radius:5px;overflow:hidden}
+.lab .bar-track span {display:block;height:100%;background:#167a68}
+.lab .view-bars .model-row:nth-child(even) .bar-track span {background:#4367a3}
+.lab .view-trace .model-row {grid-template-columns:5.7em minmax(0,1fr)}
+.lab .cells {display:flex;min-width:0;gap:2px}
+.lab .cells span {display:flex;flex:1;align-items:end;justify-content:center;min-width:0;background:#d8e6e5;border-bottom:3px solid #728d91;font:14px/1.65 var(--mono);border-radius:3px}
+.lab .cells span.high {align-items:start;background:#ffea9b;border-top:3px solid #af7317;border-bottom:0}
+.lab .model-note {margin:12px 0 0;color:#365359;font:15px/1.45 var(--ui)}
+.knowledge {background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:32px;padding:clamp(16px,3vw,30px);font:16px/1.5 var(--ui)}
+.knowledge .quiz-label {display:flex;flex-wrap:wrap;gap:5px 16px;justify-content:space-between;font:600 13px/1.4 var(--mono);color:var(--teal);letter-spacing:.03em}
+.knowledge h2 {margin:10px 0;font:700 27px/1.2 var(--ui);letter-spacing:-.7px}
+.knowledge .quiz-summary,.knowledge .quiz-feedback p {color:var(--muted);font-size:15px;margin:6px 0 16px}
+.knowledge fieldset {border:0;border-top:1px solid #dfe7e5;padding:17px 0 22px;margin:0;min-width:0;scroll-margin-top:94px}
+.knowledge legend {float:left;padding:0;width:100%;font:650 17px/1.4 var(--ui);margin-bottom:13px}
+.knowledge fieldset label {clear:both;display:flex;align-items:start;gap:11px;background:#f5f8f7;border:1px solid #dfebe8;border-radius:8px;margin:7px 0 0;padding:11px 13px;cursor:pointer}
+.knowledge label:has(input:checked) {background:#fff4c6;border-color:#c49b24}
+.knowledge fieldset label.correct {background:#dff4e9;border-color:#65a591}
+.knowledge fieldset label.incorrect {background:#ffede5;border-color:#ce836b}
+.knowledge label:has(input:disabled) {cursor:default}
+.knowledge input {margin:4px 0 0;accent-color:var(--teal);width:17px;height:17px;flex-shrink:0}
+.knowledge .reason {font-size:15px;color:#29474a;margin:13px 0 0}
+.knowledge button.grade {display:inline-flex;justify-content:center;border:0;background:#18333e;color:white;border-radius:9px;padding:13px 19px}
+.knowledge button[hidden] {display:none!important}
+.knowledge button.grade:disabled {background:#e5ebe9;color:#506461;cursor:default}
+.knowledge .review {background:none;border:none;text-decoration:underline;text-underline-offset:3px;color:var(--teal);padding:10px}
+.knowledge .quiz-feedback:empty {display:none}
+.knowledge .quiz-feedback {padding:18px 0 0;border-top:1px solid var(--line);scroll-margin-bottom:25px;outline:none}
+.knowledge .quiz-feedback>strong {font-size:21px}
+.knowledge input:focus-visible, .knowledge button:focus-visible {outline:3px solid #2e7197;outline-offset:3px}
+@media(max-width:520px) {
+  .lab .view-trace .model-row {grid-template-columns:4.7em minmax(0,1fr);gap:4px;font-size:12px}
+  .lab .cells {gap:1px}
+  .lab .cells span {font:11px/2 var(--mono)}
+  .lab .view-fields,.lab .view-flow {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lab .view-fields .model-row,.lab .view-flow .model-row {padding:8px 5px}
+  .lab .view-fields b {font-size:14px}
+  .knowledge {font-size:15px}
+  .knowledge fieldset label {padding:11px 9px;gap:9px}
+  .knowledge button.grade {width:100%}
+}

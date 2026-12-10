@@ -44,4 +44,8 @@
 
 **Проверь понимание.** На бумаге нарисуй три фронта. На первом приходит `start`, на втором меняются входные параметры, на третьем активен сброс. Отметь значения непосредственно до и после каждого фронта. Перед реализацией выпиши, какие значения имеют смысл для приёмника при `tvalid = 0`.
 
-[Дальше — AXI4-Stream](02-axis.md) · [Задание на SystemVerilog](../projects/01-axis/README.md)
+[Задание на SystemVerilog](../projects/01-axis/README.md)
+
+<!-- interactive-links -->
+
+[Интерактивный опыт](https://statura-v.github.io/put-samuraya/book.html#F01/lab) · [Тест по главе](https://statura-v.github.io/put-samuraya/book.html#F01/quiz) · [Карта направления](https://statura-v.github.io/put-samuraya/#zynq)

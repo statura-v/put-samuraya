@@ -44,3 +44,7 @@
 **Проверь понимание.** Для пакета из одного слова выпиши `TVALID` и `TLAST`, когда приёмник сначала занят, а затем готов. Какую ошибку поймает стенд, если увеличивать индекс по одному `TVALID`? Какую другую ошибку он пропустит, если во всех тестах держать `TREADY = 1`?
 
 [Написать свой источник](../projects/01-axis/README.md) · [Оглавление](README.md)
+
+<!-- interactive-links -->
+
+[Интерактивный опыт](https://statura-v.github.io/put-samuraya/book.html#F02/lab) · [Тест по главе](https://statura-v.github.io/put-samuraya/book.html#F02/quiz) · [Карта направления](https://statura-v.github.io/put-samuraya/#zynq)

@@ -51,6 +51,7 @@ def build(root):
 
     def render(path):
         source = path.read_text(encoding="utf-8").strip()
+        source = source.split("<!-- interactive-links -->")[0].rstrip()
         header, body = source.split("\n", 1)
         markup = markdown.markdown(body, extensions=["fenced_code", "tables", "sane_lists"])
 

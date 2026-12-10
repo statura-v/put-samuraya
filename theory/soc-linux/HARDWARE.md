@@ -1,6 +1,6 @@
 # Адресная карта TZT Zynq-7100 и AD9361
 
-Проверенный экспорт Vivado — E:\Projects\FPGA_SDR\rk7100-qt-nav\hardware\rtl\nav-modular\exports\design_1_top.xsa, член design_1.hwh. SHA-256 — aa5dd32dfc44cf8999c3730d1f06bd60cb276b3b7a2afeb6746f5906865d0391. HWH описывает 7z100, ffg900, speed grade -2. Для работающей платы дополнительно установи, какую ревизию bitstream загрузили.
+Проверенный экспорт Vivado — `design_1_top.xsa`, файл `design_1.hwh` внутри архива. SHA-256 — aa5dd32dfc44cf8999c3730d1f06bd60cb276b3b7a2afeb6746f5906865d0391. HWH описывает 7z100, ffg900, speed grade -2. Для работающей платы дополнительно установи, какую ревизию bitstream загрузили.
 
 | Экземпляр | База в заметке | Проверенный диапазон nav-modular, включительно | Назначение |
 |---|---:|---|---|

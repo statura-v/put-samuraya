@@ -7,9 +7,15 @@
   <title>Книжка по практике · Читать</title>
   <meta name="description" content="Иллюстрированный учебник по архитектуре SoC, программируемой логике и Embedded Linux. Примеры, диаграммы и опыты прямо в браузере.">
   <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="practice.css">
   <script defer src="steps.js"></script>
   <script defer src="chapters.js"></script>
+  <script defer src="scores.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="models.js"></script>
+  <script defer src="simulate.js"></script>
   <script defer src="lab.js"></script>
+  <script defer src="quiz.js"></script>
   <script defer src="book.js"></script>
 </head>
 <body>
@@ -33,8 +39,11 @@
   <noscript><a href="https://github.com/statura-v/put-samuraya/blob/main/ROADMAP.md">Откройте книгу в Markdown</a></noscript>
   <main>
     <aside>
+      <label class="direction" for="track">Направление</label>
+      <select id="track"></select>
+      <p class="course-progress" id="mastery"></p>
       <details id="contents" open>
-        <summary>Оглавление · 59 глав</summary>
+        <summary id="toc-label">Оглавление</summary>
         <p class="help">Слева указаны номера шагов на карте.</p>
         <input id="find" type="search" aria-label="Поиск по главам" placeholder="Найти главу">
         <nav id="list" aria-label="Главы в порядке карты"></nav>
@@ -43,11 +52,17 @@
     <div class="paper">
       <div id="eyebrow"></div>
       <h1 id="heading" tabindex="-1"></h1>
+      <nav class="jump" aria-label="Практика по главе">
+        <button id="to-lab" type="button">К опыту ↓</button>
+        <button id="to-quiz" type="button">К тесту ↓</button>
+        <span id="last-score"></span>
+      </nav>
       <details id="glossary">
         <summary>Словарь этой главы</summary>
         <dl></dl>
       </details>
       <article id="article"></article>
+      <div id="self-check"></div>
       <footer>
         <div class="finish"><button id="complete"></button><a id="road">На карту обучения ↗</a></div>
         <p id="notice" role="status"></p>

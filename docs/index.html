@@ -8,6 +8,7 @@
   <title>Карта обучения · Книжка по практике</title>
   <link rel="stylesheet" href="map.css">
   <script defer src="steps.js"></script>
+  <script defer src="scores.js"></script>
   <script defer src="map.js"></script>
 </head>
 <body>
@@ -31,15 +32,17 @@
     <div class="intro">
       <div>
         <h1>Карта обучения</h1>
-        <p>15 этапов от устройства SoC до работающего тракта на плате.</p>
+        <p id="subtitle">Выберите одно из трёх направлений.</p>
       </div>
       <section class="progress" aria-label="Прогресс">
         <div><strong id="counter" aria-live="polite"></strong><button id="clear" hidden>Сбросить</button></div>
         <progress id="meter" aria-label="Выполнено шагов" max="113" value="0"></progress>
+        <div class="mastery" id="mastery"></div>
       </section>
     </div>
     <noscript>Для отметок прогресса включите JavaScript. <a href="https://github.com/statura-v/put-samuraya/blob/main/ROADMAP.md">Все задачи доступны на GitHub</a>.</noscript>
 
+    <nav id="tracks" aria-label="Направления обучения"></nav>
     <div class="layout">
       <section class="map" aria-label="Маршрут по этапам">
         <div class="map-tools">
@@ -84,9 +87,15 @@
         <p id="storage">Отметки сохраняются в этом браузере.</p>
       </dialog>
     </div>
+    <details class="extras">
+      <summary>Совместные опыты по желанию</summary>
+      <p>Эти две работы объединяют темы разных направлений и не влияют на их прогресс.</p>
+      <a href="#check">Проверить передачу AXI4-Stream → BPSK</a>
+      <a href="#ad9361">Собрать цифровую петлю AD9361</a>
+    </details>
     <footer>
       <a id="guide" href="https://github.com/statura-v/put-samuraya/blob/main/ROADMAP.md">Все шаги в одном списке</a>
-      <a id="course" href="https://github.com/statura-v/put-samuraya/blob/main/theory/soc-linux/README.md">47 глав о SoC и Linux</a>
+      <a id="course" href="https://github.com/statura-v/put-samuraya/blob/main/theory/GLOSSARY.md">Словарь терминов</a>
     </footer>
   </main>
 </body>

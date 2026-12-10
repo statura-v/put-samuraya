@@ -1,16 +1,10 @@
-# От RTL до Linux на TZT Zynq-7100
+# Процессоры, SoC и Embedded Linux
 
-[Читать книгу с иллюстрациями](https://statura-v.github.io/put-samuraya/book.html#S01) · [Карта обучения](https://statura-v.github.io/put-samuraya/)
+[Процессоры и Linux](https://statura-v.github.io/put-samuraya/book.html#S01) · [Zynq и ПЛИС](https://statura-v.github.io/put-samuraya/book.html#F01) · [Модуляция и ЦОС](https://statura-v.github.io/put-samuraya/book.html#F03)
 
-Пакет ABCD из начальных упражнений становится тестовым словом в AXI, буфером DMA и набором I/Q в тракте AD9361. Основной стенд — TZT Zynq-7100 с FMC AD9361. Diasom DS-SMARC21-EVB используется для сравнения загрузки и Device Tree. Efinix Trion T20Q100F3C3, Xyloni T8 и ALINX AX7035B подходят для опытов с FIFO, CDC, размещением памяти и timing.
+В каталоге сохранена нумерация 47 исходных глав для ссылок на документацию. Для пошагового чтения выберите одно из направлений выше. В каждом есть свои опыты и итоговые вопросы по главам.
 
-**Материалы курса** — [единый PDF](materials/rk3568-zynq-boot-guide.pdf), [тренажёр и журнал по главам](workbench.html), [четыре сквозных проекта](PROJECTS.md), [практикум DTS/DTB](materials/rk3568-zynq-dt-lab.zip). PDF открывается атласом RK3568 и Zynq. После него идут 47 глав о SoC и Linux, 12 глав по RTL и связи, четыре проекта и приложения.
-
-## Как войти в трек
-
-- **С симуляции.** Пройди [задание RTL](../../projects/01-axis/README.md), сохрани VCD и прочти главы 1–9. Для цифрового канала есть [практикум BPSK](../../projects/02-bpsk/README.md).
-- **От базовых регистров к MMU.** Разбери [карту адресов](HARDWARE.md), главы [10](chapters/10.md)–[16](chapters/16.md) и одну трансляцию VA вручную.
-- **От Linux до платы.** Главы [21](chapters/21.md)–[38](chapters/38.md) связывают системный вызов, UIO, драйвер и DMA. Затем проведи тест с известным рисунком I/Q.
+**Материалы курса** — [единый PDF](materials/rk3568-zynq-boot-guide.pdf), [тренажёр и журнал по главам](workbench.html), [четыре сквозных проекта](PROJECTS.md), [практикум DTS/DTB](materials/rk3568-zynq-dt-lab.zip). PDF открывается атласом RK3568 и Zynq. Далее идут три самостоятельных направления, четыре проекта и приложения. В каждой главе есть вопросы и ссылки на проверку в браузере.
 
 [Где искать ответ в исходниках и книгах](READING.md) · [Инвентаризация](INVENTORY.md) · [Учёт прогресса](PROGRESS.md) · [Пошаговая карта обучения](../../ROADMAP.md)
 

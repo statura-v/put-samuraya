@@ -25,4 +25,4 @@ python projects/02-bpsk/modem.py rx build/practice/hello.iq
 
 Сверьте полученную строку с исходной. Для двоичных данных используйте `--input` вместо `--text` при передаче и `--out` при приёме. После задачи 5 запустите `python projects/02-bpsk/noise_lab.py` для сравнения окон приёма на одной и той же записи.
 
-[Все задачи](../../README.md) · [Сквозная проверка с AXI4-Stream](../../CHECK.md) · [Теория](../../theory/README.md)
+[Все задачи](../../README.md) · [Совместный опыт по желанию](../../CHECK.md) · [Теория](../../theory/README.md)

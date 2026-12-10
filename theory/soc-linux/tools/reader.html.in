@@ -33,9 +33,18 @@ fieldset{border:1px solid var(--line);border-radius:6px;padding:1rem;margin:1.2r
   .tasks td:last-child>code:only-child{white-space:normal}
 }
 @media print{.top,.sidebar,.steps,.note,fieldset,#notice{display:none}.layout{display:block;padding:0}main{max-width:100%}}
-</style></head>
+</style>
+<link rel="stylesheet" href="../../docs/practice.css">
+<script src="../../docs/steps.js"></script>
+<script src="../../docs/scores.js"></script>
+<script src="../../docs/questions.js"></script>
+<script src="../../docs/models.js"></script>
+<script src="../../docs/simulate.js"></script>
+<script src="../../docs/lab.js"></script>
+<script src="../../docs/quiz.js"></script>
+</head>
 <body><header class="top"><div><a class="brand" href="#home">Книжка по практике</a><nav aria-label="Разделы" class="toolbar"><a href="../../docs/index.html">Карта</a><a href="#tasks">Задачи</a><a href="#projects">Проекты</a><a href="#experiments">Модели</a><a href="#journal">Журнал</a></nav></div></header>
-<div class="layout"><aside class="sidebar"><details id="contents"><summary>Оглавление · 47 глав</summary><nav id="chapters" aria-label="Главы"></nav></details></aside><main id="view" tabindex="-1"></main></div>
+<div class="layout"><aside class="sidebar"><details id="contents"><summary>Три направления · 59 глав</summary><nav id="chapters" aria-label="Главы"></nav></details></aside><main id="view" tabindex="-1"></main></div>
 <script type="application/json" id="courseData"><!--COURSE_DATA--></script>
 <script><!--EXPERIMENTS_JS--></script>
 <script>
@@ -63,26 +72,24 @@ const $=id=>document.getElementById(id);
 const el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
 function link(label,href){const a=el('a',label);a.href=href;return a;}
 function title(t,context){view.replaceChildren();if(context){const p=el('div',context);p.className='context';view.append(p);}view.append(el('h1',t));document.title=t==='Книжка по практике'?t:t+' · Книжка по практике';}
-for(const part of new Set(chapterDocs.map(c=>c.part))){
-  const group=el('details');group.append(el('summary',part));
-  chapterDocs.filter(c=>c.part===part).forEach(c=>group.append(link(c.title,'#'+c.slug)));catalogue.append(group);
+const directions = new Map();
+for (const phase of phases) {
+  const chapters = phase.steps.filter(s => Object.hasOwn(questions, s.id));
+  if (!chapters.length) continue;
+  if (!directions.has(phase.track)) {
+    const group = el('details');
+    group.append(el('summary', phase.label));
+    catalogue.append(group);
+    directions.set(phase.track, {group, lessons:[]});
+  }
+  const route = directions.get(phase.track);
+  for (const step of chapters) {
+    const d = bySlug.get('lesson-' + step.id);
+    route.group.append(link(step.number + '. ' + step.name, '#' + d.slug));
+    route.lessons.push(d);
+  }
 }
 if(matchMedia('(min-width:761px)').matches)$('contents').open=true;
-const quizzes={
-  7:['При входе в Linux на AArch64 где искать физический адрес DTB?',['В x0','В r2, как в протоколе ARM32','В первом слове корневой ФС'],0,'Протокол arm64 выделяет x0 под физический адрес DTB. На ARM32 с Device Tree эту роль выполняет r2.'],
-  8:['Канал W уже передал данные AXI4-Lite. AWVALID пока равен 0. Что вправе сделать подчинённый IP?',['Сразу выдать успешный ответ B','Сохранить принятое слово и дождаться адреса','Считать адрес равным нулю'],1,'Каналы адреса и данных независимы. Для ответа на запись ведомый должен принять и AW, и W.'],
-  13:['Страница 4 КиБ, VA 0x40001234. PTE отображает её на кадр с базой 0x18005000. Какой получится PA?',['0x18005234','0x18006234','0x40001234'],0,'При трансляции сохраняется младшее 12-битное смещение 0x234. Прибавь его к базе физического кадра.'],
-  16:['Два потока C делят payload и флаг готовности. Как опубликовать обычный payload через атомарный флаг при одном производителе и одном чтении?',['Объявить флаг volatile','Выполнить обычные чтения в цикле','Записать флаг с release и прочитать опубликованное значение с acquire'],2,'Запись payload до release становится видна читателю после acquire, прочитавшего это значение. Для повторного использования буфера нужен также протокол возврата владения.'],
-  26:['При размере страницы 4096 байт регистр лежит по PA 0x41200010. Какую пару взять для mmap через /dev/mem?',['offset 0x41200010, внутри окна 0','offset 0x41200000, внутри окна 0x10','offset 0x10, внутри окна 0x41200000'],1,'Файловое смещение для mmap выравнивают по странице. До нужного регистра остаётся 16 байт внутри отображения.'],
-  35:['RX по некогерентному HP завершён, streaming mapping оставлен для следующего оборота. Что делает драйвер перед чтением CPU?',['Передаёт приложению физический адрес','Читает сразу после получения IRQ','Вызывает dma_sync_single_for_cpu для этого mapping'],2,'IRQ сообщает о событии контроллера. При повторно используемом streaming mapping DMA API отдельно передаёт буфер CPU и обеспечивает видимость записей устройства.'],
-  47:['Два RX-канала, 30,72 млн комплексных отсчётов/с на канал. I и Q по 16 бит. Каков суммарный полезный поток?',['122,88 МБ/с','245,76 МБ/с','491,52 МБ/с'],1,'Каждая комплексная выборка канала занимает 4 байта. Умножь 30,72 млн на 2 канала и на 4 байта. Служебные передачи считаются отдельно.']
-};
-function quiz(row){
-  const [q,choices,correct,explanation]=row;const box=el('fieldset');box.append(el('legend','Самопроверка'),el('p',q));
-  const btn=el('button','Проверить ответ'), feedback=el('p');feedback.setAttribute('aria-live','polite');btn.disabled=true;
-  let pick=-1;choices.forEach((name,i)=>{const label=el('label'),input=el('input');input.type='radio';input.name='selfcheck';input.onchange=()=>{pick=i;btn.disabled=false;feedback.textContent='';};label.append(input,document.createTextNode(' '+name));box.append(label);});
-  btn.onclick=()=>{if(pick>=0)feedback.textContent=(pick===correct?'Верно. ':'Стоит пересмотреть ответ. ')+explanation;};box.append(btn,feedback);view.append(box);
-}
 function editor(n){
   const box=el('section');box.className='note';const current=records[n]||{status:states[0],note:''};
   box.innerHTML='<h2>Отметка по главе</h2><label>Состояние <select id="status"></select></label><label>Результат или вопрос для разбора<textarea id="evidence"></textarea></label><p class="quiet" id="saved" aria-live="polite"></p>';
@@ -93,12 +100,26 @@ function editor(n){
 }
 function article(d){
   title(d.title,d.part||'Материалы курса');const body=el('article');if(d.slug==='tasks')body.className='tasks';body.innerHTML=d.body;view.append(body);
-  if(d.n){if(quizzes[d.n])quiz(quizzes[d.n]);editor(d.n);const steps=el('nav');steps.className='steps';steps.ariaLabel='Соседние главы';
-    if(d.n>1)steps.append(link('← Предыдущая глава','#chapter-'+(d.n-1)));if(d.n<47)steps.append(link('Следующая глава →','#chapter-'+(d.n+1)));view.append(steps);}
+  if (d.lesson && Object.hasOwn(questions, d.lesson)) {
+    insertLab(d.lesson,body);
+    addKnowledgeCheck(d.lesson,view);
+    if (d.n) editor(d.n);
+    const route = [...directions.values()].find(r => r.lessons.includes(d)).lessons;
+    const i = route.indexOf(d);
+    const steps = el('nav');
+    steps.className='steps';
+    steps.ariaLabel='Соседние главы направления';
+    if (i>0) steps.append(link('← Предыдущая глава','#'+route[i-1].slug));
+    if (i+1<route.length) steps.append(link('Следующая глава →','#'+route[i+1].slug));
+    steps.append(link('На карту','../../docs/index.html#'+d.lesson));
+    view.append(steps);
+  }
 }
 function home(){
-  title('От RTL до работающего Linux','FPGA и SoC');const block=el('section');
-  block.innerHTML='<p>Проследи один сигнал от регистра в программируемой логике до процесса Linux. Основной стенд — TZT Zynq-7100 с AD9361. Загрузка Diasom RK3568 даёт второй пример с реальной разметкой и Barebox.</p><div class="cards"><a href="#chapter-1"><strong>Открыть первую главу →</strong><span>Архитектура SoC, PS и PL</span></a><a href="materials/rk3568-zynq-boot-guide.pdf"><strong>Открыть учебник PDF →</strong><span>Атлас загрузки, Device Tree и главы курса</span></a><a href="#projects"><strong>Четыре проекта →</strong><span>Регистры, общая память, DMA и радиотракт</span></a><a href="#experiments"><strong>Пошаговые модели →</strong><span>Загрузка, AXI, MMU, кэш, потоки и DMA</span></a></div><h2>Работа со своим стендом</h2><p><a href="#hardware">Карта адресов конкретного XSA</a> и <a href="materials/rk3568-zynq-dt-lab.zip">архив практикума DTS/DTB</a> помогают сверить учебный пример с железом. В <a href="#reading">навигаторе по источникам</a> указано, где проверить каждый механизм.</p><p><a href="#inventory">Связь с исходными материалами</a> · <a href="#progress">Журнал наблюдений на плате</a> · <a href="#roadmap">Пошаговая карта обучения</a> · <a href="#foundations">Исходные 12 глав по RTL и DSP</a></p>';view.append(block);
+  title('Книжка по практике','Три направления');
+  const block=el('section');
+  block.innerHTML='<p>Выберите тему. В каждой главе можно менять условия опыта, ответить на три вопроса и посмотреть разбор.</p><div class="cards"><a href="#chapter-1"><strong>Процессоры и Linux →</strong><span>Память, ARM, загрузка, Linux и RK3568</span></a><a href="#rtl-01"><strong>Zynq и ПЛИС →</strong><span>Регистры, AXI, программируемая логика и отладка</span></a><a href="#rtl-03"><strong>Модуляция и ЦОС →</strong><span>Сигналы, BPSK, приём, фильтры и I/Q</span></a><a href="#experiments"><strong>Дополнительные модели →</strong><span>Загрузка, AXI, MMU, кэш, потоки и DMA</span></a></div><h2>Справочные материалы</h2><p><a href="#hardware">Карта адресов</a> · <a href="materials/rk3568-zynq-boot-guide.pdf">PDF</a> · <a href="materials/rk3568-zynq-dt-lab.zip">Практикум DTS/DTB</a> · <a href="#reading">Источники</a> · <a href="#glossary">Словарь</a> · <a href="#roadmap">Все занятия</a></p>';
+  view.append(block);
 }
 function journal(){
   title('Журнал обучения');const p=el('p','Поставь отметку в конце главы и сохрани результат опыта. Экспорт переносит отметки и заметки между браузерами. При импорте записи из файла обновляют соответствующие главы.');view.append(p);
@@ -111,7 +132,7 @@ function journal(){
 function route(){
   if(stopModel){stopModel();stopModel=null;}
   const slug=location.hash.slice(1)||'home',d=bySlug.get(slug);
-  for(const a of catalogue.querySelectorAll('a')){if(a.hash==='#'+slug){a.setAttribute('aria-current','page');a.parentElement.open=true;}else a.removeAttribute('aria-current');}
+  for(const a of catalogue.querySelectorAll('a')){if(a.hash==='#'+(d?.slug||slug)){a.setAttribute('aria-current','page');a.parentElement.open=true;}else a.removeAttribute('aria-current');}
   if(d)article(d);else if(slug==='experiments'){title('Пошаговые модели','Лабораторный практикум');const host=el('div');view.append(host);stopModel=window.initExperiments(host);}
   else if(slug==='journal')journal();else home();
 }

@@ -3,7 +3,10 @@
 const element = id => document.getElementById(id);
 const progressKey = "rtl-bpsk.practice.progress.v1";
 const sequence = phases.flatMap(p => p.steps);
-const reading = sequence.filter(step => Object.hasOwn(chapters, step.id));
+const allChapters = sequence.filter(step => Object.hasOwn(chapters, step.id));
+const tracks = new Map(phases.filter(p => p.track !== "extra").map(p => [p.track,p.label]));
+let reading = [];
+let activeTrack;
 const links = new Map();
 const compact = matchMedia("(max-width: 900px)");
 const contents = element("contents");
@@ -23,16 +26,29 @@ function readProgress() {
 }
 
 function showProgress() {
+  let perfect = 0, finished = 0;
   for (const [id, link] of links) {
     link.classList.toggle("read", saved.has(id));
     link.querySelector("span").textContent = saved.has(id) ? "✓" : String(link.dataset.step).padStart(2, "0");
+    const row = scores.get(id);
+    if (row.best === 3) perfect++;
+    if (saved.has(id)) finished++;
+    link.querySelector(".mark-score").textContent = row.attempts ? "Тест · " + row.best + "/3" : "";
   }
+  element("mastery").textContent = "Прочитано " + finished + "/" + reading.length +
+    " · Тесты на 3/3 — " + perfect + " из " + reading.length;
+  const row = scores.get(current.id);
+  element("last-score").textContent = row.attempts ? "Лучший результат " + row.best + "/3" : "3 вопроса";
   element("complete").textContent = saved.has(current.id) ? "✓ Прочитано · снять отметку" : "Глава прочитана";
   element("complete").setAttribute("aria-pressed", String(saved.has(current.id)));
 }
 
 function makeContents() {
-  for (const [index, phase] of phases.entries()) {
+  links.clear();
+  element("list").replaceChildren();
+  element("track").value = activeTrack;
+  element("toc-label").textContent = "Оглавление направления";
+  for (const [index, phase] of phases.filter(p => p.track === activeTrack).entries()) {
     const lessons = phase.steps.filter(s => Object.hasOwn(chapters, s.id));
     if (!lessons.length) continue;
     const group = document.createElement("section");
@@ -45,6 +61,9 @@ function makeContents() {
       link.dataset.step = lesson.number;
       link.innerHTML = "<span></span><span></span>";
       link.lastElementChild.textContent = lesson.name;
+      const score = document.createElement("small");
+      score.className = "mark-score";
+      link.lastElementChild.append(score);
       link.addEventListener("click", () => { if (compact.matches) contents.open = false; });
       links.set(lesson.id, link);
       group.append(link);
@@ -112,13 +131,18 @@ function prepareGlossary() {
 }
 
 function renderChapter() {
-  const id = location.hash.slice(1);
-  const index = Math.max(0, reading.findIndex(s => s.id === id));
-  current = reading[index];
-  const next = sequence[current.number];
+  const [id, section] = location.hash.slice(1).split("/");
+  current = allChapters.find(s => s.id === id) || allChapters.find(s => s.track === id) || allChapters[0];
+  if (current.track !== activeTrack) {
+    activeTrack = current.track;
+    reading = allChapters.filter(s => s.track === activeTrack);
+    makeContents();
+  }
+  const index = reading.indexOf(current);
+  const next = sequence.find(s => s.track === activeTrack && s.number === current.number + 1);
   element("heading").textContent = current.name;
-  element("eyebrow").textContent = (current.id[0] === "S" ? "SoC и Linux" : "Основы RTL и связи") +
-    "  /  Глава " + current.id.slice(1) + "  ·  Шаг " + current.number;
+  element("eyebrow").textContent = tracks.get(activeTrack) +
+    "  /  Глава " + (index + 1) + " из " + reading.length + "  ·  Шаг " + current.number;
   document.title = current.name + " · Книжка по практике";
   article.innerHTML = chapters[current.id];
   prepareGlossary();
@@ -134,6 +158,10 @@ function renderChapter() {
   }
   prepareFigures();
   insertLab(current.id, article);
+  element("self-check").replaceChildren();
+  const quiz = addKnowledgeCheck(current.id, element("self-check"));
+  element("to-lab").onclick = () => article.querySelector(".lab").scrollIntoView({block:"start"});
+  element("to-quiz").onclick = () => quiz.scrollIntoView({block:"start"});
   const route = "index.html#" + current.id;
   element("map").href = element("road").href = route;
   turn("back", reading[index - 1], "← ");
@@ -162,6 +190,10 @@ function renderChapter() {
   showProgress();
   window.scrollTo(0, 0);
   element("heading").focus({preventScroll:true});
+  if (section === "lab" || section === "quiz") {
+    const target = section === "quiz" ? quiz : article.querySelector(".lab");
+    requestAnimationFrame(() => { if (target.isConnected) target.scrollIntoView({block:"start"}); });
+  }
   position();
 }
 
@@ -191,7 +223,12 @@ element("sizing").onclick = () => {
   position();
 };
 if (localFile) element("pdf").href = "../theory/soc-linux/materials/rk3568-zynq-boot-guide.pdf";
-makeContents();
+for (const [key,label] of tracks) element("track").add(new Option(label,key));
+element("track").onchange = () => {
+  const list = allChapters.filter(s => s.track === element("track").value);
+  location.hash = (list.find(s => !saved.has(s.id)) || list[0]).id;
+};
+window.addEventListener("practice-score", showProgress);
 window.addEventListener("scroll", position, {passive:true});
 window.addEventListener("resize", position);
 compact.addEventListener("change", () => { contents.open = !compact.matches; });

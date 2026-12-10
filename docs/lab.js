@@ -10,13 +10,19 @@ function insertLab(id, article) {
     node.querySelector("h3").append(title);
     node.querySelector("p").textContent = prompt;
     node.querySelector(".lab-controls").innerHTML = controls;
-    const figure = article.querySelector('img[src$="/' + after + '.svg"]').closest("figure");
+    const image = article.querySelector('img[src$="/' + after + '.svg"]');
+    const figure = image.closest("figure, p") || image;
     const anchor = figure.nextElementSibling;
-    if (id === "S01" && anchor?.matches("h2")) anchor.nextElementSibling.nextElementSibling.after(node);
+    if (id === "S01") {
+      const section = [...article.querySelectorAll("h2")].find(h => h.textContent.includes("фронт такта"));
+      (section?.nextElementSibling?.nextElementSibling || figure).after(node);
+    }
     else if (anchor && anchor.matches("p")) anchor.after(node);
     else figure.after(node);
     return node;
   }
+
+  if (workshops[id]) return renderModel(id, panel);
 
   if (id === "S01" || id === "F01") {
     const two = id === "F01";

@@ -48,4 +48,4 @@ Format-Hex build/practice/letter.iq | Select-Object -First 4
 
 [Бит, символ и I/Q](../../theory/03-bpsk.md) · [Двоичные форматы Python](https://docs.python.org/3/library/struct.html#byte-order-size-and-alignment)
 
-[← Задача 2. Настраиваемый шаг](../01-axis/02-step.md) · [Задача 4. Приёмник BPSK →](04-receiver.md)
+[← Символы BPSK](../../theory/03-bpsk.md) · [Задача 4. Приёмник BPSK →](04-receiver.md)

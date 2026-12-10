@@ -51,4 +51,8 @@ sequenceDiagram
 
 **Самостоятельная проверка.** Нарисуй перенос `{source_select, apply_time}` для своего `tx_source_mux`. Отметь, когда слово стабильно, когда появляется подтверждение и что произойдёт при сбросе получателя в середине обмена. Затем найди этот переход в `report_cdc`. Исключение асинхронных часов из обычного STA само по себе не создаёт схему доставки. [AMD UG906, Report Clock Domain Crossings](https://docs.amd.com/r/2023.2-English/ug906-vivado-design-analysis/Report-Clock-Domain-Crossings) · [UG903, Asynchronous Clock Groups](https://docs.amd.com/r/2023.2-English/ug903-vivado-using-constraints/Asynchronous-Clock-Groups)
 
-[Дальше — управление из PS](07-zynq-axi.md) · [Оглавление](README.md)
+[Оглавление](README.md)
+
+<!-- interactive-links -->
+
+[Интерактивный опыт](https://statura-v.github.io/put-samuraya/book.html#F06/lab) · [Тест по главе](https://statura-v.github.io/put-samuraya/book.html#F06/quiz) · [Карта направления](https://statura-v.github.io/put-samuraya/#zynq)

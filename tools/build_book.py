@@ -5,6 +5,8 @@ from html import escape, unescape
 import json
 from pathlib import Path
 import re
+import struct
+import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlsplit
 
 import markdown
@@ -14,6 +16,7 @@ from build_roadmap import ROOT, ordered
 
 def render(source, paths):
     text = source.read_text(encoding="utf-8").split("\n", 1)[1]
+    text = text.split("<!-- interactive-links -->")[0].rstrip()
     result = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
 
     def rebase(match):
@@ -25,6 +28,13 @@ def render(source, paths):
             raise ValueError(f"{source.name}: missing {target.path}")
         if attr == "src":
             value = path.relative_to(ROOT / "docs").as_posix()
+            if path.suffix == ".svg":
+                _, _, w, h = ET.parse(path).getroot().get("viewBox").split()
+            else:
+                with path.open("rb") as image:
+                    image.seek(16)
+                    w, h = struct.unpack(">II", image.read(8))
+            return f'src="{escape(value, quote=True)}" width="{int(w)}" height="{int(h)}"'
         elif path in paths:
             value = "#" + paths[path]
         else:

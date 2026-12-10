@@ -29,4 +29,4 @@ python check.py 1
 
 Напрямую стенд запускается командами `python projects/01-axis/run.py` и `python projects/01-axis/run.py --step`.
 
-[Все задачи](../../README.md) · [Модем на Python](../02-bpsk/README.md) · [Сквозная проверка](../../CHECK.md)
+[Все задачи](../../README.md) · [Карта Zynq](https://statura-v.github.io/put-samuraya/#zynq) · [Совместный опыт по желанию](../../CHECK.md)

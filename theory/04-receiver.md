@@ -37,3 +37,7 @@
 **Проверь понимание.** Рассчитай обе границы для суммы четырёх `int16`. Затем придумай восемь отсчётов одного символа, для которых решение по первому расходится с решением по всему окну. Что в таком случае покажут счётчики ошибочных байтов и ошибочных битов?
 
 [Написать приёмник и посчитать BER](../projects/02-bpsk/README.md) · [Оглавление](README.md)
+
+<!-- interactive-links -->
+
+[Интерактивный опыт](https://statura-v.github.io/put-samuraya/book.html#F04/lab) · [Тест по главе](https://statura-v.github.io/put-samuraya/book.html#F04/quiz) · [Карта направления](https://statura-v.github.io/put-samuraya/#dsp)

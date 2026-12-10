@@ -1,39 +1,89 @@
-# Теория FPGA, SoC и цифровой связи
+# Учебник по направлениям
 
-[Открыть книгу](https://statura-v.github.io/put-samuraya/book.html#S01) · [Словарь](GLOSSARY.md) · [Начать с цифровой схемы](https://statura-v.github.io/put-samuraya/book.html#F01) · [Практикум по связи](https://statura-v.github.io/put-samuraya/book.html#F03)
+[Карта всех работ](../ROADMAP.md) · [Словарь](GLOSSARY.md) · [Оригинальная нумерация 47 глав SoC](soc-linux/README.md)
 
-Для первого пакета нужны четыре главы. Остальные можно открывать по вопросу из своего проекта — например, когда пакет правильно выглядит в VCD, но не оказывается в DDR. Внутри каждой главы есть разбор механизма, пример с числами, вопрос для самостоятельной проверки и ссылки на конкретные места в документации.
+Выберите направление и начните с его первой главы. Номер шага соответствует карте этого направления. В каждой главе есть интерактивный опыт и три вопроса с проверкой.
 
-[Продолжение: 47 глав от BootROM до DMA и драйверов на TZT Zynq-7100](soc-linux/README.md). К главам можно переходить от вопроса из своего проекта или в порядке программы.
+## Процессоры и Linux
 
-## Два микропроекта на ПК
+[Читать в браузере](https://statura-v.github.io/put-samuraya/book.html#S01) · [Карта направления](https://statura-v.github.io/put-samuraya/#cpu)
 
-| Что хочешь сделать | Какую теорию прочитать | Что найти в первоисточнике |
-| --- | --- | --- |
-| Написать RTL, меняющий состояние на нужном фронте | [1. Регистры, разрядность и симуляция](01-rtl.md) | UG901 — присваивания и вывод регистров. UG900 — этапы XSim. |
-| Удержать последний байт во время паузы | [2. AXI4-Stream и границы пакета](02-axis.md) | Arm IHI 0051A §2.2, §2.4, §2.5 — передача, действительные байты, конец пакета. |
-| Закодировать свою фразу в I/Q | [3. Бит, символ и BPSK](03-bpsk.md) | Communications Toolbox — точки созвездия. Python `struct` — порядок байтов. |
-| Принять сообщение и измерить ошибки | [4. Решение по символу, шум и fixed point](04-receiver.md) | Integrate and Dump — окно решения. PG149 — рост разрядности. |
+| Шаг | Глава | Практика в браузере |
+|---|---|---|
+| 1 | [Внутреннее устройство SoC](soc-linux/chapters/01.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S01/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S01/quiz) |
+| 2 | [Организация памяти](soc-linux/chapters/02.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S02/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S02/quiz) |
+| 3 | [От подачи питания до первой программы](soc-linux/chapters/03.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S03/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S03/quiz) |
+| 4 | [U-Boot и Barebox перед входом в Linux](soc-linux/chapters/05.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S05/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S05/quiz) |
+| 5 | [Diasom RK3568 и две части Barebox](soc-linux/chapters/06.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S06/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S06/quiz) |
+| 6 | [MMIO и семантика аппаратного регистра](soc-linux/chapters/11.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S11/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S11/quiz) |
+| 7 | [Зачем процессору MMU](soc-linux/chapters/12.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S12/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S12/quiz) |
+| 8 | [Разобрать адрес по битам и проследить page table walk](soc-linux/chapters/13.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S13/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S13/quiz) |
+| 9 | [Кэш процессора и адрес строки](soc-linux/chapters/14.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S14/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S14/quiz) |
+| 10 | [Права доступа и атрибуты памяти](soc-linux/chapters/15.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S15/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S15/quiz) |
+| 11 | [Несколько ядер и видимость данных](soc-linux/chapters/16.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S16/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S16/quiz) |
+| 12 | [Процессы и потоки](soc-linux/chapters/17.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S17/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S17/quiz) |
+| 13 | [Атомарность и конкурентный доступ](soc-linux/chapters/18.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S18/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S18/quiz) |
+| 14 | [Порядок операций и барьеры памяти](soc-linux/chapters/19.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S19/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S19/quiz) |
+| 15 | [Выбор механизма синхронизации](soc-linux/chapters/20.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S20/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S20/quiz) |
+| 16 | [Из пользовательского кода в ядро и обратно](soc-linux/chapters/21.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S21/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S21/quiz) |
+| 17 | [Задача и планировщик Linux](soc-linux/chapters/22.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S22/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S22/quiz) |
+| 18 | [IPC и разделяемая память](soc-linux/chapters/23.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S23/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S23/quiz) |
+| 20 | [Device Tree от XSA до работающего ядра](soc-linux/chapters/24.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S24/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S24/quiz) |
+| 21 | [Обнаружение устройств и привязка драйвера](soc-linux/chapters/25.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S25/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S25/quiz) |
+| 22 | [От исходника C до исполняемого ELF](soc-linux/chapters/42.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S42/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S42/quiz) |
+| 23 | [PetaLinux, Yocto и Buildroot в одном проекте](soc-linux/chapters/43.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S43/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S43/quiz) |
+| 24 | [Как ядро доходит до терминала](soc-linux/chapters/44.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S44/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S44/quiz) |
+| 25 | [Найти границу отказа при загрузке](soc-linux/chapters/45.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S45/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S45/quiz) |
+| 26 | [Отображение MMIO в процессе через mmap()](soc-linux/chapters/26.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S26/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S26/quiz) |
+| 27 | [UIO — регистры и уведомления в пользовательском процессе](soc-linux/chapters/27.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S27/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S27/quiz) |
+| 28 | [Linux Device Model — от compatible до probe](soc-linux/chapters/28.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S28/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S28/quiz) |
+| 29 | [Работа драйвера с аппаратными регистрами](soc-linux/chapters/29.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S29/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S29/quiz) |
+| 30 | [Пользовательский интерфейс собственного драйвера](soc-linux/chapters/30.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S30/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S30/quiz) |
+| 31 | [Обработка IRQ в Linux](soc-linux/chapters/32.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S32/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S32/quiz) |
+| 32 | [Как DMA переносит данные](soc-linux/chapters/33.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S33/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S33/quiz) |
+| 33 | [Владение буфером и кэширование](soc-linux/chapters/35.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S35/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S35/quiz) |
+| 34 | [Два Linux API для одной DMA-передачи](soc-linux/chapters/36.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S36/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S36/quiz) |
+| 35 | [Кто переводит адрес устройства](soc-linux/chapters/37.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S37/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S37/quiz) |
+| 36 | [В каком режиме выполняется инструкция](soc-linux/chapters/39.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S39/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S39/quiz) |
+| 37 | [TrustZone и обмен через границу доверия](soc-linux/chapters/40.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S40/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S40/quiz) |
+| 38 | [TF-A продолжает работу после запуска Linux](soc-linux/chapters/41.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S41/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S41/quiz) |
 
-После глав 1–2 открой [задание по RTL](../projects/01-axis/README.md), после 3–4 — [задание по ЦОС](../projects/02-bpsk/README.md). Если интереснее начать с радио, первой возьми главу 3.
+## Zynq и ПЛИС
 
-**Проследи единицы на одном пакете.** На восьмибитной шине четыре принятых слова дают четыре байта `ABCD`. Передатчик превращает их в 32 символа BPSK, затем в 256 пар I/Q. При двух компонентах `int16` это 1024 байта в файле отсчётов. Стенд пишет в `packet.bin` только принятые байты данных. Признак `TLAST` остаётся на временной диаграмме. Именно поэтому начало и конец записи могут служить границами пакета в файловом опыте, а при непрерывном захвате на плате границу придётся восстановить.
+[Читать в браузере](https://statura-v.github.io/put-samuraya/book.html#F01) · [Карта направления](https://statura-v.github.io/put-samuraya/#zynq)
 
-Когда пишешь свою практику, оставляй рядом с результатом ссылку на правило, которым руководствовался. Например, для паузы на потоке запиши номер раздела Arm, назови сигналы, которые держал источник, и укажи фронт из своего VCD. Так на ревью можно проверить ход решения непосредственно по руководству.
+| Шаг | Глава | Практика в браузере |
+|---|---|---|
+| 1 | [Регистр, фронт и состояние RTL-блока](01-rtl.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F01/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F01/quiz) |
+| 6 | [Как прочитать один временной путь](05-timing.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F05/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F05/quiz) |
+| 11 | [Как данные пересекают тактовый домен](06-cdc.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F06/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F06/quiz) |
+| 12 | [AMBA AXI на фронтах такта](soc-linux/chapters/08.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S08/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S08/quiz) |
+| 13 | [Интерфейсы PS–PL в Zynq-7000](soc-linux/chapters/09.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S09/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S09/quiz) |
+| 14 | [Как AXI4-Stream передаёт слово](02-axis.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F02/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F02/quiz) |
+| 17 | [Как загружается Zynq-7000](soc-linux/chapters/04.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S04/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S04/quiz) |
+| 18 | [Загрузка Zynq UltraScale+ MPSoC](soc-linux/chapters/07.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S07/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S07/quiz) |
+| 20 | [Физическая карта адресов Zynq-7100](soc-linux/chapters/10.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S10/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S10/quiz) |
+| 22 | [Zynq и управление периферией через AXI4-Lite](07-zynq-axi.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F07/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F07/quiz) |
+| 29 | [От линии PL к обработчику прерывания](soc-linux/chapters/31.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S31/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S31/quiz) |
+| 31 | [Связать операцию программы с транзакцией в ILA](soc-linux/chapters/46.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S46/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S46/quiz) |
+| 37 | [Какой DMA синтезирован в Zynq-7100](soc-linux/chapters/34.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S34/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S34/quiz) |
+| 38 | [Как пакет попадает в DDR](08-dma.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F08/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F08/quiz) |
+| 39 | [От загрузки Zynq до владения DMA-буфером](09-linux.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F09/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F09/quiz) |
+| 56 | [Измерить узкое место тракта, а не только скорость линка](soc-linux/chapters/47.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S47/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S47/quiz) |
+| 57 | [Как измерить результат и передать проект коллеге](12-engineering.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F12/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F12/quiz) |
 
-## Когда переходишь к железу
+## Модуляция и ЦОС
 
-| Инженерный вопрос | Глава | На что опереться |
-| --- | --- | --- |
-| Из-за чего путь не укладывается в такт? | [5. STA, setup, hold и ограничения](05-timing.md) | UG903, UG906 и Efinity Timing Closure User Guide |
-| Как перенести уровень, событие или команду между тактовыми доменами? | [6. CDC, FIFO и снятие сброса](06-cdc.md) | UG953 с диаграммами XPM, отчёт CDC из UG906 |
-| Как CPU записывает регистр периферийного устройства? | [7. Zynq и AXI4-Lite](07-zynq-axi.md) | DS190, UG585 и Arm IHI 0022E |
-| Что задают длина буфера, burst и `TLAST`? | [8. DMA, DDR и пропускная способность](08-dma.md) | PG021 либо руководство ADI AXI DMAC для выбранного IP |
-| Кто сейчас имеет право читать или менять буфер? | [9. Загрузка, Device Tree, DMA API и C](09-linux.md) | PetaLinux UG1144, DTSpec, документация ядра Linux |
-| Когда AD9361 потребляет отсчёт и где лежит знаковый бит? | [10. Цифровой тракт AD9361 и IIO](10-ad9361.md) | Datasheet AD9361, UG-570, ADI HDL 2023_R2, формат IIO scan |
-| Как перенести полосу, уменьшить поток или найти начало записи? | [11. NCO, FIR, децимация и преамбула](11-dsp-chain.md) | PG141, PG149, руководство по корреляционному детектору |
-| Как доказать причину потери и воспроизвести измерение? | [12. ILA, транспорт, регрессия и передача проекта](12-engineering.md) | UG908, PG157 для 10G, PG054 для PCIe и документация Git |
+[Читать в браузере](https://statura-v.github.io/put-samuraya/book.html#F03) · [Карта направления](https://statura-v.github.io/put-samuraya/#dsp)
 
-Для Vivado и PetaLinux в примерах использован релиз 2023.2, для HDL Analog Devices — 2023_R2. Для реальной платы сверяй документ с маркировкой микросхемы, ревизией платы, конфигурацией IP и веткой ядра. Частоты и размеры из численных примеров служат для расчёта.
+| Шаг | Глава | Практика в браузере |
+|---|---|---|
+| 1 | [Как информация попадает в I/Q](03-bpsk.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F03/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F03/quiz) |
+| 3 | [Решение по символу, шум и разрядность](04-receiver.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F04/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F04/quiz) |
+| 6 | [Фильтр, изменение частоты и поиск начала пакета](11-dsp-chain.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F11/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F11/quiz) |
+| 7 | [Непрерывный тракт I/Q и бюджет времени](soc-linux/chapters/38.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#S38/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#S38/quiz) |
+| 9 | [AD9361 от цифрового порта до файла I/Q](10-ad9361.md) | [Опыт](https://statura-v.github.io/put-samuraya/book.html#F10/lab) · [Тест](https://statura-v.github.io/put-samuraya/book.html#F10/quiz) |
 
-[Каталог задач](../README.md) · [Сквозная проверка и маршрут по курсу](../ROADMAP.md)
+## Дополнительно
+
+[Обмен между источником и модемом](../CHECK.md) · [Проекты с измерениями на плате](soc-linux/PROJECTS.md) · [Литература и документация](soc-linux/READING.md)

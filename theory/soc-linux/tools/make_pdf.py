@@ -74,6 +74,10 @@ figure img {max-height:205pt}
 .contents a {text-decoration:none;flex:1}
 .contents .pageno {font-size:9.5pt;font-variant-numeric:tabular-nums;color:#31585b}
 .contents h2 {font-size:12pt;margin-top:8pt}
+.quiz {margin:10pt 0 7pt;padding:10pt 12pt 7pt;background:#eef5f2;border-left:2.5pt solid #147260;break-inside:avoid}
+.quiz h3 {margin:0 0 6pt;color:#135747}
+.quiz-item {margin-bottom:6pt;font-size:9.1pt;line-height:1.35}
+.quiz p {margin:7pt 0 0;font-size:9pt}
 .project-picks {display:grid;grid-template-columns:1fr 1fr;gap:3pt 13pt;
  font-size:8.7pt;line-height:1.24;margin-bottom:6pt}
 .lead {font-size:14.5pt;line-height:1.34;color:#154b52;margin:8pt 0 16pt}
@@ -110,39 +114,47 @@ def ref(key, label):
     return f'<a href="{BASE}{key}">{esc(label)}</a>'
 
 
+def practice_block(key, questions):
+    base = "https://statura-v.github.io/put-samuraya/book.html#" + key
+    prompts = []
+    for i, question in enumerate(questions, 1):
+        choices = "   ·   ".join(f"{letter}) {esc(choice)}" for letter, choice in zip("АБВ", question["choices"]))
+        prompts.append(f'<div class="quiz-item"><b>{i}. {esc(question["prompt"])}</b><br>{choices}</div>')
+    return ('<div class="quiz"><h3>Проверьте себя</h3>' + "".join(prompts) +
+            f'<p><a href="{base}/lab">Провести опыт ↗</a> &nbsp; '
+            f'<a href="{base}/quiz">Ответить и получить разбор ↗</a></p></div>')
+
+
 def make_parts(root):
+    sys.path.insert(0, str(root / "tools"))
+    from study_data import js_data, questions_for
     course = root / "theory" / "soc-linux"
-    intro = Part("intro", "От RTL до работающей Linux-системы", "УЧЕБНЫЙ КУРС", "",
-                 level=1)
-    intro.body = f"""
-    <p class="lead">Проследи один отсчёт от вывода FPGA до процесса Linux и одну команду в обратную сторону.</p>
-    <p>Иллюстрированный атлас на страницах 1–17 показывает, где выполняется первый код и откуда ядро получает описание платы. Дальше тот же путь разобран по слоям на примере TZT Zynq-7100 с FMC AD9361. Для сравнения оставь под рукой Diasom RK3568. У этих платформ различаются первые стадии загрузки, даже когда в конце обе показывают приглашение Linux.</p>
-    <h2>С какого наблюдения начать</h2>
-    <ul><li><b>Плата загрузилась с SD.</b> Сними ранний UART-лог, определи источник корневого раздела и модель живого Device Tree. Сопоставь увиденное со {ref("atlas","схемами атласа")} и {ref("c06","главой о Barebox")}.</li>
-    <li><b>Изменился bitstream.</b> Сохрани XSA, выпиши окно своего IP из {ref("hardware","карты адресов")}, сравни его с DTS. Затем повтори одно чтение в bare-metal и в Linux.</li>
-    <li><b>Появился поток I/Q.</b> Начни с известного счётчика кадров. Проследи владение буфером и подсчитай время до заполнения кольца по {ref("c38","бюджету тракта")}.</li></ul>
-    <h2>Как работать с главой</h2>
-    <p>Сначала зафиксируй ожидаемое наблюдение — слово регистра, UART-строку или число событий. Выполни опыт, сохрани схему подключения и идентификаторы сборки. Сравни ожидаемое с результатом и укажи, на какой границе их можно различить. На вопрос в конце главы ответь своим рисунком, расчётом или коротким журналом.</p>
-    <p>{ref("nav1","Оглавление курса")} · {ref("p1","Сквозные проекты")} · {ref("library","Документы и исходные материалы")}</p>
-    """
-    navs = [Part("nav1", "Содержание курса", "НАВИГАЦИЯ  /  1 ИЗ 2", ""),
-            Part("nav2", "Содержание и практика", "НАВИГАЦИЯ  /  2 ИЗ 2", "")]
-    parts = [intro, *navs]
+    stages = js_data(root, "steps.js", "phases")
+    chapter_ids = {s["id"] for phase in stages for s in phase["steps"] if re.fullmatch(r"[SF]\d\d", s["id"])}
+    bank = questions_for(root, chapter_ids)
+    intro = Part("intro", "Книжка по практике", "ТРИ НАПРАВЛЕНИЯ ОБУЧЕНИЯ", "", level=1)
+    parts = [intro]
+    chaps = {}
+    for track in ("cpu", "zynq", "dsp"):
+        phases = [phase for phase in stages if phase["track"] == track]
+        label = phases[0]["label"]
+        lessons = [step for phase in phases for step in phase["steps"] if step["id"] in bank]
+        chaps[track] = []
+        for i, item in enumerate(lessons, 1):
+            key = item["id"]
+            path = root / item["doc"]
+            _, body = split_title(read(path).split("<!-- interactive-links -->")[0])
+            data = md(body) + practice_block(key, bank[key])
+            part = Part(("c" if key[0] == "S" else "f") + key[1:], item["name"],
+                        f"{label.upper()}   /   {i:02} ИЗ {len(lessons)}   ·   {key}", data, path)
+            chaps[track].append(part)
+        parts.append(Part(track, label, "ОГЛАВЛЕНИЕ НАПРАВЛЕНИЯ", "", level=1))
+        if track == "cpu":
+            parts.append(Part("cpu2", label + " · продолжение", "ОГЛАВЛЕНИЕ НАПРАВЛЕНИЯ", ""))
+        parts.extend(chaps[track])
     hardware = course / "HARDWARE.md"
     title, body = split_title(read(hardware))
-    parts.append(Part("hardware", title, "СТЕНД  /  КАРТА АДРЕСОВ", md(body), hardware))
-    chaps = []
-    for i in range(1, 48):
-        path = course / "chapters" / f"{i:02}.md"
-        title, body = split_title(read(path))
-        p = Part(f"c{i:02}", title, f"ГЛАВА {i:02}  /  47", md(body), path)
-        parts.append(p)
-        chaps.append(p)
-    parts.append(Part("basics", "Основы RTL и цифровой связи", "ПРАКТИКУМ НА ПК", "", level=1))
-    for path in sorted(course.parent.glob("[0-9][0-9]-*.md")):
-        title, body = split_title(read(path))
-        number = path.name[:2]
-        parts.append(Part("f" + number, title, "ОСНОВЫ  /  " + number, md(body), path))
+    parts.append(Part("hardware", title, "СТЕНД  /  КАРТА АДРЕСОВ", md(body), hardware, level=1))
     projects = course / "PROJECTS.md"
     chunks = re.split(r"(?m)^## (?=\d+\.)", read(projects))
     assert len(chunks) == 5, projects
@@ -189,7 +201,7 @@ def prepare_links(parts, course, root):
             by_path.setdefault(p.source.resolve(), p.key)
     by_path[(course/"materials/rk3568-zynq-boot-guide.pdf").resolve()] = "atlas"
     by_path[(course/"README.md").resolve()] = "intro"
-    by_path[(course.parent/"README.md").resolve()] = "basics"
+    by_path[(course.parent/"README.md").resolve()] = "intro"
     local = set()
     for part in parts:
         if not part.source:
@@ -236,38 +248,37 @@ def prepare_links(parts, course, root):
 
 
 def populate_nav(parts, chaps, pages):
+    ix = {p.key: p for p in parts}
+
     def listing(items):
-        return '<ol>'+''.join(f'<li>{ref(p.key, p.title)}<b class="pageno">{pages.get(p.key,"…")}</b></li>' for p in items)+'</ol>'
-    ix={p.key:p for p in parts}
-    def group(label, items):
-        return '<h2>'+esc(label)+'</h2>'+listing(items)
-    nav1 = group("Стенд", [ix["hardware"]])
-    for name, a, b in [("SoC, память и загрузка",0,7),("AXI, адреса и кэш",7,16),("Процессы и системные вызовы",16,23)]:
-        nav1 += group(name,chaps[a:b])
-    nav2 = ""
-    for name,a,b in [("Device Tree и драйверы Linux",23,32),("DMA, память и поток I/Q",32,38),("Режимы CPU, сборка и отладка",38,47)]:
-        nav2 += group(name,chaps[a:b])
-    projects = [ix[f"p{i}"] for i in range(1,5)]
-    nav2 += '<h2>Сквозные проекты</h2><div class="project-picks">' + ''.join(
-        f'<div>{ref(p.key,p.title)} · {pages.get(p.key,"…")}</div>' for p in projects)+'</div>'
-    fundamentals = [p for p in parts if re.fullmatch(r"f\d+", p.key)]
-    ix["basics"].body = ('<p class="lead">От фронта такта до одного пакета в цифровом канале.</p>'
-                         + '<div class="contents">' + listing(fundamentals + [ix["glossary"]]) + '</div>')
-    nav2 += '<p style="font-size:9pt">'+ref("basics","12 глав RTL и ЦОС")+f' · {pages.get("basics","…")} &nbsp; / &nbsp; '
-    nav2 += ref("library","Примеры и справка")+f' · {pages.get("library","…")}'
-    if "reading" in ix:
-        nav2 += ' &nbsp; / &nbsp; '+ref("reading","Путеводитель по источникам")+f' · {pages.get("reading","…")}'
-    nav2 += '</p>'
-    ix["nav1"].body = '<div class="contents">'+nav1+'</div>'
-    ix["nav2"].body = '<div class="contents">'+nav2+'</div>'
+        return '<div class="contents"><ol>' + ''.join(
+            f'<li>{ref(p.key, p.title)}<b class="pageno">{pages.get(p.key,"…")}</b></li>' for p in items
+        ) + '</ol></div>'
+
+    ix["intro"].body = f"""
+    <p class="lead">Выберите тему. В каждом направлении можно начать с первой главы и двигаться в своём темпе.</p>
+    <h2>{ref("cpu","Процессоры и Linux")}</h2>
+    <p>Разберите устройство процессора и памяти. Проследите загрузку ARM и Rockchip, переключение задач и работу драйверов.</p>
+    <h2>{ref("zynq","Zynq и ПЛИС")}</h2>
+    <p>От первого регистра и тактовой диаграммы перейдите к AXI, программируемой логике, прерываниям и переносу данных в DDR.</p>
+    <h2>{ref("dsp","Модуляция и ЦОС")}</h2>
+    <p>Поверните созвездие BPSK, проверьте решение при шуме и исследуйте пропускную способность цифрового тракта.</p>
+    <h2>Как заниматься</h2>
+    <p>В конце каждой главы есть три вопроса. Варианты в браузере перемешиваются. Сравнивайте ответы по смыслу. По ссылкам в конце главы открываются опыт и проверка с объяснениями. Для работы без сети откройте docs/book.html в скачанном репозитории.</p>
+    <p>Исходные номера S и F рядом с заголовками помогают сверять главы со ссылками в практикумах. На страницах 1–17 сохранён атлас загрузки и Device Tree.</p>
+    <h2>Материалы для самостоятельной практики</h2>
+    {listing([ix[k] for k in ("hardware","p1","p2","p3","p4","glossary","reading","library") if k in ix])}
+    """
+    ix["cpu"].body = listing(chaps["cpu"][:19]) + '<p>' + ref("cpu2","Продолжение оглавления →") + '</p>'
+    ix["cpu2"].body = listing(chaps["cpu"][19:])
+    for name in ("zynq","dsp"):
+        ix[name].body = listing(chaps[name])
 
 
 def render(browser_page, parts):
-    # Each thematic block opens a fresh page. Subsequent chapters can start
-    # on the same sheet as the closing exercise of the previous chapter.
-    starts_group = {"c01","c03","c10","c17","c21","c26","c31","c33","c42","c45","p1","ex0"}
+    starts_group = {"c01", "f01", "p1", "ex0"}
     def section(p):
-        flow = p.key.startswith(("c","ex","f")) or p.key in {"library","basics"} or bool(re.fullmatch(r"p\d+",p.key))
+        flow = bool(re.fullmatch(r"(?:[cfp]|ex)\d+", p.key)) or p.key == "library"
         cls = "flow" if flow and p.key not in starts_group else ""
         if p.key=="reading": cls += " reading"
         if p.key=="glossary": cls += " terms"
@@ -400,7 +411,7 @@ def main():
         dest={"kind":fitz.LINK_GOTO,"page":numbers[p.key]-1,"to":fitz.Point(0,positions[p.key]),"zoom":0}
         toc.append([p.level,p.title,numbers[p.key],dest])
     result.set_toc(toc)
-    result.set_metadata(dict(title="Книжка по практике · FPGA, SoC и Embedded Linux",subject="Атлас загрузки и Device Tree, 59 глав и 4 проекта"))
+    result.set_metadata(dict(title="Книжка по практике · FPGA, SoC и Embedded Linux",subject="Три направления, 59 опытов и 177 вопросов для самопроверки"))
     args.output.parent.mkdir(parents=True,exist_ok=True)
     # Keeping the temporary PDF on the output volume makes replacement atomic
     # even when this script is launched from a different disk.
