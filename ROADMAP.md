@@ -203,7 +203,7 @@
 | 52 | [GTX и счётчики IBERT](projects/rk7100/B11.md) | Пример RK7100 | 6 |
 | 53 | [Канал Aurora 8B/10B](projects/rk7100/B12.md) | Пример RK7100 | 52 |
 | 54 | [Канал Aurora 64B/66B](projects/rk7100/B13.md) | Пример RK7100 | 53 |
-| 55 | [UDP через XAUI](projects/rk7100/B15.md) | Пример RK7100 | 54, 48 |
+| 55 | [UDP и интерфейс XGMII](projects/rk7100/B15.md) | Пример RK7100 | 54, 48 |
 | 56 | [Измерить узкое место тракта, а не только скорость линка](https://statura-v.github.io/put-samuraya/book.html#S47) | Глава | 37, 31 |
 | 57 | [Как измерить результат и передать проект коллеге](https://statura-v.github.io/put-samuraya/book.html#F12) | Основы | 31, 56 |
 

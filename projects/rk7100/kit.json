@@ -12,7 +12,7 @@
   "3_button_led": [
     "prj/button_led/button_led.xpr",
     "rtl/button_filter.v",
-    "sim/sim_button_filter.v"
+    "rtl/button_led.v"
   ],
   "4_pll_test": [
     "prj/pll_test/pll_test.xpr",
@@ -25,7 +25,7 @@
   "6_signal_port_rom": [
     "prj/signal_port_rom/signal_port_rom.xpr",
     "rtl/sp_rom_wave_top.v",
-    "sim/sim_sp_rom_wave.v"
+    "python/sine_wave.coe"
   ],
   "7_1_fifo_std": [
     "prj/fifo_std/fifo_std.xpr",
@@ -33,18 +33,19 @@
   ],
   "7_2_fifo_fwft": [
     "prj/fifo_fwft/fifo_fwft.xpr",
-    "rtl/fifo_fwft.v",
     "sim/sim_fifo_fwft.v"
   ],
   "8_iic_eeprom": [
     "prj/iic_eeprom/iic_eeprom.xpr",
     "rtl/top_e2prom.v",
-    "sim/TB_SIM_EEPROM.v"
+    "sim/TB_SIM_EEPROM.v",
+    "sim/AT24C256C.v"
   ],
   "9_axi_ddr3_test": [
     "prj/axi_ddr3_test/axi_ddr3_test.xpr",
     "rtl/ddr3_top.v",
-    "sim/sim_ddr.v"
+    "sim/sim_ddr.v",
+    "rtl/AXI_Master_Drive.v"
   ],
   "10_ibert_gtx": [
     "prj/ibert/ibert.xpr",
@@ -62,10 +63,12 @@
   "13_RGMII_UDP": [
     "prj/RGMII_UDP/RGMII_UDP.xpr",
     "rtl/eth_udp_loop.v",
-    "sim/TB_SIM_UDP.v"
+    "sim/TB_SIM_UDP.v",
+    "sim/TB_SIM_ARP.v"
   ],
   "14_XAUI_UDP": [
     "prj/project_1/project_1.xpr",
-    "rtl/fpga_core.v"
+    "rtl/fpga_core.v",
+    "rtl/fpga.v"
   ]
 }

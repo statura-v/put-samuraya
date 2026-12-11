@@ -18,6 +18,8 @@ def main():
             path = args.folder / folder / name
             if not path.is_file():
                 errors.append(f"Missing: {folder}/{name}")
+            elif path.stat().st_size == 0:
+                errors.append(f"Empty: {folder}/{name}")
             elif path.suffix == ".xpr":
                 try:
                     part = ET.parse(path).find(".//Option[@Name='Part']")
@@ -29,7 +31,7 @@ def main():
                     errors.append(f"{folder}/{name}: {exc}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"PASS: {len(manifest)} example folders, {projects} Vivado projects. Files and part only.")
+    print(f"PASS: {len(manifest)} example folders, {projects} Vivado projects. Checked file presence, size and part only.")
 
 
 if __name__ == "__main__":
