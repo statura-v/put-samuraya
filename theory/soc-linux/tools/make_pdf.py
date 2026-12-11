@@ -63,6 +63,7 @@ pre {background:#f0f5f4;border-left:2.5pt solid #5e9b94;margin:6pt 0 8pt;
  padding:7pt 8pt;font-size:8.7pt;line-height:1.30;white-space:pre-wrap;overflow-wrap:anywhere;
  box-decoration-break:clone;-webkit-box-decoration-break:clone;orphans:2;widows:2;tab-size:4}
 pre code {font-size:inherit;color:inherit}
+pre.short-code {break-inside:avoid}
 blockquote {margin:8pt 0;padding:3pt 9pt;border-left:2pt solid #6ca299}
 img {display:block;width:100%;height:auto;max-height:236pt;object-fit:contain;break-inside:avoid}
 figure {break-inside:avoid;margin:9pt 0 11pt}
@@ -287,6 +288,12 @@ def render(browser_page, parts):
                 f'<h1>{esc(p.title)}</h1></div>{p.body}</section>')
     body = ''.join(section(p) for p in parts)
     browser_page.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><style>{CSS}</style><body>{body}</body></html>',wait_until="load")
+    # Keep short, copyable examples together. Long listings can still span pages.
+    browser_page.eval_on_selector_all("pre", """blocks => {
+        for (const block of blocks) {
+            if (block.clientHeight <= 245) block.classList.add("short-code");
+        }
+    }""")
     if not browser_page.evaluate("Array.from(document.images).every(i => i.complete && i.naturalWidth > 0)"):
         raise ValueError("A book illustration did not render")
     data = browser_page.pdf(print_background=True, prefer_css_page_size=True, outline=True, tagged=True)
