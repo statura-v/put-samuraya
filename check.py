@@ -1,4 +1,4 @@
-"""Проверки учебных задач, стенда AXI4-Stream и данных для лабораторных работ."""
+"""Запустите одну проверку, например python check.py 3."""
 
 import argparse
 from pathlib import Path
@@ -10,11 +10,18 @@ ROOT = Path(__file__).resolve().parent
 AXIS = ROOT / "projects" / "01-axis" / "run.py"
 BPSK = ROOT / "projects" / "02-bpsk"
 BUILD = ROOT / "build" / "practice"
-SUITES = {"3": "TransmitterTests", "4": "ReceiverTests", "5": "BitErrorsTests"}
-EXTRA = {
-    "phy": ("zynq-practice/run_phy.py",),
-    "zynq-data": ("zynq-practice/check_data.py",),
-    "rk3568": ("rk3568/test_boot_trace.py", "-v", "-f"),
+MODEM_TESTS = BPSK / "test_modem.py"
+ZYNQ = ROOT / "projects" / "zynq-practice"
+CHECKS = {
+    "1": (AXIS,),
+    "2": (AXIS, "--step"),
+    "3": (MODEM_TESTS, "-v", "-f", "TransmitterTests"),
+    "4": (MODEM_TESTS, "-v", "-f", "ReceiverTests"),
+    "5": (MODEM_TESTS, "-v", "-f", "BitErrorsTests"),
+    "python": (MODEM_TESTS, "-v", "-f"),
+    "phy": (ZYNQ / "run_phy.py",),
+    "rk3568": (ROOT / "projects" / "rk3568" / "test_boot_trace.py", "-v", "-f"),
+    "zynq-data": (ZYNQ / "check_data.py",),
 }
 
 
@@ -38,34 +45,37 @@ def check_packet() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Задачи
+  1, 2       Источник AXI4-Stream и шаг пакета (Vivado XSim)
+  3, 4, 5    Передатчик, приёмник и счётчик битовых ошибок (Python)
+  rk3568     Журнал загрузки (Python)
+  phy        Декодер PHY (GCC или Clang)
+
+Другие проверки
+  python     Весь модем и его совместные тесты
+  all        Задачи 1–5 и передача пакета из XSim через модем
+  zynq-data  Тестовые данные лабораторных работ
+  materials  Книга, карта, тесты по главам и данные Zynq""",
+    )
     parser.add_argument(
-        "task", choices=["1", "2", *SUITES, "python", "all", *EXTRA, "materials"],
-        help="1–5 — отдельные задачи, python — модем, all — весь тракт AXI/BPSK, "
-             "phy — декодер на C, zynq-data — наборы данных, rk3568 — журнал UART, "
-             "materials — целостность карты и тестовых данных",
+        "task", nargs="?", choices=[*CHECKS, "all", "materials"], metavar="задача",
+        help="Номер или название из списка ниже",
     )
     task = parser.parse_args().task
-    if task == "materials":
+    if task is None:
+        parser.print_help()
+    elif task == "materials":
         run(ROOT / "tools" / "build_roadmap.py", "--check")
-        run(ROOT / "projects" / EXTRA["zynq-data"][0])
-        return
-    if task in EXTRA:
-        script, *args = EXTRA[task]
-        run(ROOT / "projects" / script, *args)
-        return
-    if task == "1":
-        run(AXIS)
-    elif task in ("2", "all"):
-        run(AXIS, "--step")
-
-    if task in SUITES:
-        run(BPSK / "test_modem.py", "-v", "-f", SUITES[task])
-    elif task in ("python", "all"):
-        run(BPSK / "test_modem.py", "-v", "-f")
-
-    if task == "all":
+        run(*CHECKS["zynq-data"])
+    elif task == "all":
+        run(*CHECKS["2"])
+        run(*CHECKS["python"])
         check_packet()
+    else:
+        run(*CHECKS[task])
 
 
 if __name__ == "__main__":
