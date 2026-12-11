@@ -2,7 +2,8 @@
 
 function renderModel(id, panel) {
   const [title, prompt, inputs, compute] = workshops[id];
-  const box = panel(id.toLowerCase(), title, prompt, "");
+  const anchor = id === "S02" ? "ddr" : id.toLowerCase();
+  const box = panel(anchor, title, prompt);
   const controls = box.querySelector(".lab-controls");
   const graphic = document.createElement("div");
   const note = document.createElement("p");
@@ -86,8 +87,22 @@ function renderModel(id, panel) {
     const model = compute(...values);
     graphic.replaceChildren();
     graphic.className = "visual view-" + model.view;
-    if (["iq","spectrum"].includes(model.view)) plot(model.view, model.items);
-    else for (const [label, value, max, offset = 0] of model.items) {
+    box.querySelector(".lab-readout output").textContent = model.value;
+    note.textContent = model.note;
+
+    if (["iq","spectrum"].includes(model.view)) return plot(model.view, model.items);
+    if (model.view === "cache") {
+      const line = node(graphic, "div", "", "cache-lines");
+      node(line, "span").style.marginLeft = 100 * model.items[0] / 128 + "%";
+      return;
+    }
+    if (model.view === "trace") {
+      const ruler = node(graphic, "div", "", "model-row ruler");
+      node(ruler, "b", id === "F06" ? "Интервал" : "Фронт");
+      const cells = node(ruler, "span", "", "cells");
+      for (let i = 1; i <= model.items[0][1].length; i++) node(cells, "span", i);
+    }
+    for (const [label, value, max, offset = 0] of model.items) {
       const row = node(graphic, "div", "", "model-row");
       if (model.view === "flow") {
         row.classList.toggle("reached", value);
@@ -109,8 +124,6 @@ function renderModel(id, panel) {
         node(row, "b", value);
       }
     }
-    box.querySelector(".lab-readout output").textContent = model.value;
-    note.textContent = model.note;
   }
   const reset = node(controls,"button","Сброс","reset");
   reset.type = "button";

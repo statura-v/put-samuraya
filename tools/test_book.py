@@ -8,6 +8,35 @@ ROOT = Path(__file__).resolve().parents[1]
 READER = ROOT / "docs" / "book.html"
 WORKBENCH = ROOT / "theory" / "soc-linux" / "workbench.html"
 
+# Independent examples from the text. A control can change the display even
+# when the underlying calculation is wrong, so check the values as well.
+def check_examples(page):
+    def model(key, *args):
+        return page.evaluate("([key,args]) => workshops[key][3](...args)", [key, args])
+
+    for index, total in [(0, 6144), (6, 1104)]:
+        assert str(total) in model("S02", index)["value"]
+    assert model("S14", 16)["items"] == [16]
+    assert model("S24", 1, 0, False)["items"] == [["Адрес шины", "0x41200000"], ["Размер", "0x1000"]]
+    for priority in (False, True):
+        for enabled in (False, True):
+            events, clear, pending, irq = [bits for _, bits in model("S31", 5, priority, enabled)["items"]]
+            assert sum(events) == 2 and clear[4] == 1
+            assert pending == [0, 1, 1, 1] + [int(priority)] * 4
+            assert irq == (pending if enabled else [0] * 8)
+    assert model("S38", 2)["items"][0][1] == 512
+    for pause in range(6):
+        valid, ready, last, accepted = [bits for _, bits in model("F02", pause)["items"]]
+        assert sum(accepted) == 3 and sum(last) == pause + 1
+        assert [i+1 for i, bit in enumerate(accepted) if bit] == [1, 2, 3 + pause]
+        assert all(t == (v and r) for t, v, r in zip(accepted, valid, ready))
+    for bit in (0, 1):
+        assert model("F03", bit, 1)["items"] == [0, 1 - 2*bit]
+    for sample, expected in [(-15, 1), (-14, 0), (-13, 0)]:
+        assert model("F04", sample)["value"].endswith("бит " + str(expected))
+    assert model("F11", 2, 9)["items"] == [8, 1]
+
+
 # Use the actual shuffled radio inputs, not a second implementation of grading.
 EXERCISE = """offline => {
   const expect = (ok, message) => { if (!ok) throw Error(location.hash + " " + message); };
@@ -66,6 +95,8 @@ def exercise(browser, path, width):
         errors = []
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.goto(path.as_uri())
+        if path == READER:
+            check_examples(page)
         count = page.evaluate(EXERCISE, path == WORKBENCH)
         page.reload()
         if errors or not page.evaluate("Object.keys(questions).every(id => scores.get(id).best === 3)"):
