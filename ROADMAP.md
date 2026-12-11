@@ -125,7 +125,7 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 12 | [AMBA AXI на фронтах такта](https://statura-v.github.io/put-samuraya/book.html#S08) | Глава | — |
+| 12 | [AMBA AXI на фронтах такта](https://statura-v.github.io/put-samuraya/book.html#S08) | Глава | 1 |
 | 13 | [Интерфейсы PS–PL в Zynq-7000](https://statura-v.github.io/put-samuraya/book.html#S09) | Глава | 12 |
 | 14 | [Как AXI4-Stream передаёт слово](https://statura-v.github.io/put-samuraya/book.html#F02) | Основы | 1, 12 |
 | 15 | [Источник AXI4-Stream](projects/01-axis/01-source.md) | Задача | 14 |
@@ -142,7 +142,7 @@
 | 19 | [Паспорт стенда](projects/zynq-practice/Z00-board.md) | Подготовка Zynq | 17, 13 |
 | 20 | [Физическая карта адресов Zynq-7100](https://statura-v.github.io/put-samuraya/book.html#S10) | Глава | 12, 13 |
 | 21 | [Чтение карты XSA](theory/soc-linux/examples/xsa_map.py) | Разбор примера | 19, 20 |
-| 22 | [Zynq и управление периферией через AXI4-Lite](https://statura-v.github.io/put-samuraya/book.html#F07) | Основы | 13 |
+| 22 | [Zynq и управление периферией через AXI4-Lite](https://statura-v.github.io/put-samuraya/book.html#F07) | Основы | 13, 20 |
 | 23 | [Периферия AXI4-Lite](projects/zynq-practice/Z02-axi-lite.md) | Подготовка Zynq | 19, 22 |
 | 24 | [Проверка регистров в XSim](theory/soc-linux/examples/rtl/README.md) | Разбор примера | 23 |
 | 25 | [Загрузчик FSBL](projects/zynq-practice/01-fsbl/README.md) | Практикум Zynq | 19, 17 |
