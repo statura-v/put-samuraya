@@ -143,7 +143,7 @@ const radioLab = (() => {
     return result(bits+" → "+pair(i,q),"Углы и внутренние точки имеют разную энергию. Усредните I² + Q² по всем шестнадцати равновероятным точкам.",d);
   }
   function ofdm(offset, level) {
-    const d=drawing("Две поднесущие за одну миллисекунду","N = 8",538);
+    const d=drawing("Компонента I двух тонов до деления на 8","1 мс",538);
     const n=8, second=2+offset;
     // The second frequency may lie between bins. Inspect all DFT magnitudes.
     const re=[], im=[];

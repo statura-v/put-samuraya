@@ -9,7 +9,7 @@
 <rect x="1" y="1" width="998" height="352" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
 <rect x="34" y="24" width="7" height="30" rx="3" fill="#ffda65" stroke="none" stroke-width="1.6"/>
 <text x="56" y="48" font-size="26" fill="#ffffff" font-weight="700" text-anchor="start">Два регистра и один тактовый фронт</text>
-<text x="960" y="46" font-size="17" fill="#b3c9ce" font-weight="600" text-anchor="end" class="mono">ПО ФРОНТАМ</text>
+<text x="960" y="46" font-size="17" fill="#b3c9ce" font-weight="600" text-anchor="end" class="mono">ДО ФРОНТА</text>
 <path d="M267.85714285714283 99V331" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
 <text x="267.857" y="88" font-size="19" fill="#b3c9ce" font-weight="600" text-anchor="middle" class="mono">1</text>
 <path d="M373.57142857142856 99V331" fill="none" stroke="#b3c9ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>

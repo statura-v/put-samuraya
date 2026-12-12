@@ -17,15 +17,64 @@ def check_examples(page):
 
     for index, total in [(0, 6144), (6, 1104)]:
         assert str(total) in model("S02", index)["value"]
+    for offset in range(11):
+        for unpack, size in [(False, 5), (True, 9)]:
+            overlap = len(set(range(size)) & {offset, offset + 1})
+            assert model("S05", offset, unpack)["value"] == f"Пересечение · {overlap} МиБ"
+    # boot/default tests files in order, independently of the early boot medium.
+    for mask in range(8):
+        available = [bool(mask & bit) for bit in (1, 2, 4)]
+        for pbl in (0, 1):
+            boot = model("S06", pbl, *available, 0)
+            data = dict(boot["items"])
+            assert data["Метка PBL"] == ("eMMC" if pbl else "SD")
+            if mask == 0:
+                assert data["Корень /"] == "Не смонтирован"
+                continue
+            first = available.index(True)
+            assert data["Файл ядра"] == ["SD · Image.gz", "SD · vmlinuz", "eMMC · Image.gz"][first]
+            assert data["Корень /"] == ["SD", "SD", "eMMC"][first]
+            changed = model("S06", pbl, *available, 2)
+            assert dict(changed["items"])["Корень /"] == "eMMC"
+    for a, w, ready in [(1, 5, 1), (5, 1, 8), (2, 2, 3)]:
+        rows = dict(model("S08", a, w, ready)["items"])
+        taken = [i+1 for i,(v,r) in enumerate(zip(rows["BVALID"], rows["BREADY"])) if v and r]
+        assert taken == [max(a+1, w+1, ready)]
     assert model("S14", 16)["items"] == [16]
+    for writes in range(7):
+        for reserve in (False, True):
+            row = dict(model("S23", writes, 0, reserve)["items"])
+            accepted = min(writes, 3 if reserve else 4)
+            assert row["Запись"] == (2+accepted) % 4
+            assert row["Полных оборотов записи"] == int(accepted == 4)
     assert model("S24", 1, 0, False)["items"] == [["Адрес шины", "0x41200000"], ["Размер", "0x1000"]]
-    for priority in (False, True):
-        for enabled in (False, True):
-            events, clear, pending, irq = [bits for _, bits in model("S31", 5, priority, enabled)["items"]]
-            assert sum(events) == 2 and clear[4] == 1
-            assert pending == [0, 1, 1, 1] + [int(priority)] * 4
-            assert irq == (pending if enabled else [0] * 8)
+    for batch, count in [(1, 6), (2, 3), (4, 2), (6, 1)]:
+        uio = model("S27", 6, batch)
+        assert dict(uio["items"])["Уведомления"] == count
+        assert uio["value"].endswith(str(124+count))
+    assert "124 → 125 → 126 → 127" in model("S27", 6, 2)["note"]
+    for mode, record in enumerate(["Нет нового", "№17", "№19", "Нет нового"]):
+        assert dict(model("S30", mode)["items"])["B"] == record
+    for second in (5, 6, 7):
+        for priority in (False, True):
+            for enabled in (False, True):
+                result = model("S31", second, priority, enabled)
+                events, clear, pending, irq = [bits for _, bits in result["items"]]
+                assert sum(events) == 2 and events[second-1] and clear[5] == 1
+                tail = {5: [0]*3, 6: [int(priority)]*3, 7: [0,1,1]}
+                assert pending == [0,1,1,1,1] + tail[second]
+                assert irq == (pending if enabled else [0] * 8)
+    for step, value in enumerate(["17", "Запрещено", "Ещё рано", "Ещё рано", "42"]):
+        assert dict(model("S35", step)["items"])["Чтение CPU"] == value
+    assert dict(model("S35", 2)["items"])["DDR"] == "Неизвестно"
+    for mode, count in enumerate([4,3,2]):
+        data = dict(model("S36", 4, mode, False)["items"])
+        assert data["Результат map"] == count and data["Число для unmap"] == 4
+    assert dict(model("S36", 4, 1, True)["items"])["Число для unmap"] == "Нет вызова"
     assert model("S38", 2)["items"][0][1] == 512
+    assert model("S38", 4.75)["value"] == "Не поместится 16 КиБ"
+    assert model("S45", 5, 0)["value"].endswith("нет · LED горит")
+    assert model("S45", 0, 5)["value"].endswith("нет · LED погашен")
     for pause in range(6):
         valid, ready, last, accepted = [bits for _, bits in model("F02", pause)["items"]]
         assert sum(accepted) == 3 and sum(last) == pause + 1
@@ -35,7 +84,8 @@ def check_examples(page):
         assert model("F03", bit, 1)["items"] == [0, 1 - 2*bit]
     for sample, expected in [(-15, 1), (-14, 0), (-13, 0)]:
         assert model("F04", sample)["value"].endswith("бит " + str(expected))
-    assert model("F11", 2, 9)["items"] == [8, 1]
+    for tone, alias in [(4, -4), (7, -1), (8, 0), (9, 1), (12, -4)]:
+        assert model("F11", 2, tone)["items"] == [8, alias]
     for pair, bits in enumerate(["00", "01", "11", "10"]):
         x = -1 if bits[1] == "1" else 1
         y = -1 if bits[0] == "1" else 1

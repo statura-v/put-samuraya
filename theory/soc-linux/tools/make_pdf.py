@@ -54,6 +54,7 @@ th {background:#e6f0ee;text-align:left}
 th,td {padding:4pt 5pt;border-bottom:.55pt solid #b9c9c7;overflow-wrap:anywhere;vertical-align:top}
 tr {break-inside:avoid}
 .reading th:first-child {width:23%}
+.boot-protocol th:first-child {width:17%}
 .rtl-notes {font-size:9.75pt;line-height:1.30}
 .rtl-notes h2 {margin-top:7pt}
 .terms th:first-child,.terms td:first-child {width:15%;white-space:nowrap;font-weight:600}
@@ -317,6 +318,7 @@ def render(browser_page, parts):
         flow = bool(re.fullmatch(r"(?:[cfp]|ex)\d+", p.key)) or p.key in ("library", "code")
         cls = "flow" if flow and p.key not in starts_group else ""
         if p.key=="reading": cls += " reading"
+        if p.key=="c05": cls += " boot-protocol"
         if p.key=="glossary": cls += " terms"
         if p.source and p.source.parent.name=="rtl": cls += " rtl-notes"
         return (f'<section class="{cls}"><div class="chapter-heading"><div class="kicker">{esc(p.kicker)}</div>'

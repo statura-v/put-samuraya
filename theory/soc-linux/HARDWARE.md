@@ -4,18 +4,42 @@
 
 | Экземпляр | База в заметке | Проверенный диапазон nav-modular, включительно | Назначение |
 |---|---:|---|---|
-| axi_gpio_0 | 0x41200000 | 0x41200000–0x4120007F | Два канала, фиксированные выходы. Назначение каждой линии смотри в BD и XDC. |
+| axi_bram_ctrl_0 | — | 0x40000000–0x40000FFF | Окно контроллера блочной памяти, 4096 байтов. |
+| axi_gpio_0 | 0x41200000 | 0x41200000–0x4120007F | Два 32-битных канала с фиксированным направлением на выход. Назначение каждой линии смотри в BD и XDC. |
+| axi_gpio_nav_status | — | 0x41210000–0x4121007F | Два 32-битных входных канала состояния. |
 | axi_ad9361_0 | 0x43C00000 | 0x43C00000–0x43C0FFFF | Регистры цифрового интерфейсного ядра в PL. Для самого радиочипа предусмотрена SPI. |
 | axi_ad9361_adc_dma | 0x7C400000 | 0x43C10000–0x43C1FFFF | Управление RX через GP0. Мастера записи данных и SG входят в interconnect_0, затем S_AXI_HP0. |
 | axi_ad9361_dac_dma | 0x7C420000 | 0x43C20000–0x43C2FFFF | Управление TX через GP0. Мастера чтения и SG идут через interconnect_1 к S_AXI_HP1. |
 
-В том же XSA присутствует axi_gpio_nav_status с базой 0x41210000. У обоих DMAC CACHE_COHERENT=false, DMA_SG_TRANSFER=true. У RX CYCLIC=false, у TX CYCLIC=true. Пара DMA-адресов из заметки встречается в карте ADI FMCOMMS5. Программирование выполняют по карте выбранного bitstream. [ADI FMCOMMS5](https://analogdevicesinc.github.io/hdl/projects/fmcomms5/) · [ADI DMAC](https://analogdevicesinc.github.io/hdl/2023_R2/library/axi_dmac/) · [AMD UG585](https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM)
+Прочерк означает, что для сравнения нет адреса из исходной заметки. У обоих DMAC `CACHE_COHERENT=false` и `DMA_SG_TRANSFER=true`. У RX `CYCLIC=false`, у TX `CYCLIC=true`. Эти параметры описывают конфигурацию IP. Режим конкретного запуска проверь отдельно в драйвере. Пара DMA-адресов из заметки встречается в карте ADI FMCOMMS5. Программирование выполняют по карте выбранного bitstream. [ADI FMCOMMS5](https://analogdevicesinc.github.io/hdl/projects/fmcomms5/) · [ADI DMAC](https://analogdevicesinc.github.io/hdl/2023_R2/library/axi_dmac/) · [AMD UG585](https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM)
 
-Утилита [xsa_map.py](examples/xsa_map.py) показывает экземпляр, master interface, базу, включительный конец и размер окна. Запуск из каталога трека: python examples/xsa_map.py путь/к/design.xsa. Направление потока и IRQ проверяют по соединениям в BD или HWH.
+## Как повторить сверку без платы
+
+Из корня репозитория запусти [xsa_map.py](examples/xsa_map.py) с собственным экспортом. Подставь путь к файлу вместо примера.
+
+~~~sh
+python theory/soc-linux/examples/xsa_map.py "path/to/design_1_top.xsa"
+~~~
+
+Сначала сравни SHA-256 и имя проекта. По умолчанию утилита выбирает только `MEMRANGE` для `M_AXI_GP0`. У указанного экспорта получаются шесть строк таблицы выше. Проверь размер одного окна вручную. Для ADC DMAC он равен `0x43C1FFFF − 0x43C10000 + 1 = 65536` байтов. Верхняя граница включена.
+
+Окна регистров показывают, куда обращается CPU. Для проверки движения данных открой `design_1.hwh` и проследи соединения по именам сетей.
+
+| Что проследить | RX, приём | TX, передача |
+|---|---|---|
+| Порт отсчётов, 64 бита | `fifo_wr` от ADC | `m_axis` к DAC |
+| Путь полезных данных в памяти | `m_dest_axi` через HP0 | `m_src_axi` через HP1 |
+| Прерывание через `xlconcat_0` | `In0` | `In1` |
+
+Порты отсчётов работают от `util_clkdiv_0_clk_out`. Регистры, интерфейсы памяти и чтение дескрипторов — от `processing_system7_0_FCLK_CLK0`. Разбор сигналов есть в [главе о DMA](chapters/34.md), входов IRQ — в [главе о прерываниях](chapters/31.md).
+
+Контроллеры SD0 и SD1 встроены в PS. Их не будет в списке IP на GP0. Для проверки microSD и eMMC сопоставь параметры `PCW_SD0_SD0_IO` и `PCW_SD1_SD1_IO` с [таблицей выводов платы](chapters/10.md), затем перейди к [практикуму eMMC](../../projects/zynq-practice/14-emmc/README.md).
 
 ## Сборка программ
 
 Для [примера SCRATCH](examples/zynq7100-mmio.c) создай собственный lab_regs по [контракту ABI](PROJECTS.md). Для [AXI GPIO](examples/axi_gpio_led.c) нужен отдельный экземпляр с одним фиксированным выходом на учебный LED. Подбери реальную базу каждого блока в Address Editor. На время опыта регистры находятся в исключительном владении приложения. Примеры рассчитаны на little-endian Linux ARM и разрешённый MMIO.
+
+Команды ниже выполняются в Bash из каталога `theory/soc-linux`. Адреса для учебных блоков возьми из своего проекта. В таблице выше отдельного `lab_regs` нет.
 
 ~~~bash
 # После загрузки environment-setup из SDK с переменной CC

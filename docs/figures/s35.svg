@@ -24,8 +24,8 @@
 <path d="M617.25 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
 <circle cx="617.25" cy="148" r="15" fill="#152f3b" stroke="#ffda65" stroke-width="3"/>
 <circle cx="617.25" cy="148" r="6" fill="#ffda65" stroke="none" stroke-width="2"/>
-<text x="617.25" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Завершение</text>
-<text x="617.25" y="215" font-size="21" fill="#ffda65" font-weight="600" text-anchor="middle">возврат владения</text>
+<text x="617.25" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Успех RX</text>
+<text x="617.25" y="215" font-size="21" fill="#ffda65" font-weight="600" text-anchor="middle">sync для CPU</text>
 <path d="M851.75 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
 <circle cx="851.75" cy="148" r="15" fill="#152f3b" stroke="#ffac88" stroke-width="3"/>
 <circle cx="851.75" cy="148" r="6" fill="#ffac88" stroke="none" stroke-width="2"/>

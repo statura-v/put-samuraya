@@ -19,7 +19,7 @@
 <text x="385.5" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Буфер</text>
 <path d="M385.5 180V202L385.5 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="385.5" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">64 байта</text>
-<text x="786.25" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Свободный хвост</text>
+<text x="786.25" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">За буфером</text>
 <path d="M786.25 180V202L786.25 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="786.25" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">48 байт</text>
 <path d="M500 100V196" fill="none" stroke="#152f3b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>

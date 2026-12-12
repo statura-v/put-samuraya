@@ -15,7 +15,7 @@
 <text x="209.725" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Получено</text>
 <path d="M209.724609375 180V202L209.724609375 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="209.725" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">1500 байт</text>
-<text x="667.725" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">Свободный хвост</text>
+<text x="667.725" y="92" font-size="21" fill="#152f3b" font-weight="650" text-anchor="middle">За сообщением</text>
 <path d="M667.724609375 180V202L667.724609375 220" fill="none" stroke="#466573" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="667.725" y="249" font-size="22" fill="#152f3b" font-weight="600" text-anchor="middle" class="mono">2596 байт</text>
 </svg>

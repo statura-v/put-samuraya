@@ -60,7 +60,7 @@ function renderModel(id, panel) {
       drawing("circle",{cx:240,cy:94,r:67,stroke:"#a0bdba",fill:"none","stroke-dasharray":"5 5"});
       line(108,94,372,94); line(240,9,240,179);
       label(386,99,"I"); label(260,17,"Q");
-      label(110,117,"−1"); label(366,117,"+1");
+      label(173,120,"−1"); label(307,120,"+1");
       drawing("circle",{cx:240-67*i,cy:94+67*q,r:8,fill:"white",stroke:"#7c9496","stroke-width":2});
       line(240,94,240+67*i,94-67*q,"#096f65",4);
       drawing("circle",{cx:240+67*i,cy:94-67*q,r:10,fill:"#ffda62",stroke:"#152f3b","stroke-width":3});
@@ -70,9 +70,14 @@ function renderModel(id, panel) {
       svg.setAttribute("aria-label","Тоны 1 кГц и "+alias+" кГц");
       line(40,143,440,143); line(240,20,240,149);
       for (const f of [-rate/2,0,rate/2]) label(x(f),167,f+" кГц");
-      line(x(1),142,x(1),32,"#086956",6);
-      line(x(alias),142,x(alias),74,"#a34a24",5);
-      label(x(1),23,"1 кГц"); label(x(alias),62,alias+" кГц");
+      if (alias === 1) {
+        line(x(1),142,x(1),38,"#086956",7);
+        label(x(1),27,"Оба · 1 кГц");
+      } else {
+        line(x(1),142,x(1),32,"#086956",6);
+        line(x(alias),142,x(alias),74,"#a34a24",5);
+        label(x(1),23,"1 кГц"); label(x(alias),62,alias+" кГц");
+      }
     }
   }
 

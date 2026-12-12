@@ -8,7 +8,7 @@
 <rect x="1" y="1" width="998" height="256" rx="20" fill="#f4f7f5" stroke="#bccdcf" stroke-width="1.7"/>
 <rect x="1" y="1" width="998" height="256" rx="20" fill="url(#dots)" stroke="none" stroke-width="1.6"/>
 <rect x="34" y="24" width="7" height="30" rx="3" fill="#057564" stroke="none" stroke-width="1.6"/>
-<text x="56" y="48" font-size="26" fill="#152f3b" font-weight="700" text-anchor="start">Как подтверждение одного события стирает соседнее</text>
+<text x="56" y="48" font-size="26" fill="#152f3b" font-weight="700" text-anchor="start">Как очистить только нужный флаг W1C</text>
 <text x="960" y="46" font-size="17" fill="#466573" font-weight="600" text-anchor="end" class="mono">РАЗБОР</text>
 <rect x="40" y="92" width="302.667" height="106" rx="9" fill="#bde7da" stroke="#152f3b" stroke-width="1.6"/>
 <text x="191.333" y="131" font-size="23" fill="#152f3b" font-weight="650" text-anchor="middle">До записи</text>

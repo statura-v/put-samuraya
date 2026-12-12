@@ -29,6 +29,6 @@
 <path d="M851.75 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
 <circle cx="851.75" cy="148" r="15" fill="#152f3b" stroke="#ffac88" stroke-width="3"/>
 <circle cx="851.75" cy="148" r="6" fill="#ffac88" stroke="none" stroke-width="2"/>
-<text x="851.75" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Программа B</text>
-<text x="851.75" y="215" font-size="21" fill="#ffac88" font-weight="600" text-anchor="middle">EL0</text>
+<text x="851.75" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Планировщик</text>
+<text x="851.75" y="215" font-size="21" fill="#ffac88" font-weight="600" text-anchor="middle">EL1 · выбор B</text>
 </svg>

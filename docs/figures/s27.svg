@@ -14,17 +14,17 @@
 <path d="M148.25 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
 <circle cx="148.25" cy="148" r="15" fill="#152f3b" stroke="#bde7da" stroke-width="3"/>
 <circle cx="148.25" cy="148" r="6" fill="#bde7da" stroke="none" stroke-width="2"/>
-<text x="148.25" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Чтение 1</text>
+<text x="148.25" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">До серии</text>
 <text x="148.25" y="215" font-size="21" fill="#bde7da" font-weight="600" text-anchor="middle">124</text>
 <path d="M382.75 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
 <circle cx="382.75" cy="148" r="15" fill="#152f3b" stroke="#c5dff2" stroke-width="3"/>
 <circle cx="382.75" cy="148" r="6" fill="#c5dff2" stroke="none" stroke-width="2"/>
-<text x="382.75" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">События</text>
-<text x="382.75" y="215" font-size="21" fill="#c5dff2" font-weight="600" text-anchor="middle">уведомления</text>
+<text x="382.75" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Три раза</text>
+<text x="382.75" y="215" font-size="21" fill="#c5dff2" font-weight="600" text-anchor="middle">IRQ и чтение</text>
 <path d="M617.25 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
 <circle cx="617.25" cy="148" r="15" fill="#152f3b" stroke="#ffda65" stroke-width="3"/>
 <circle cx="617.25" cy="148" r="6" fill="#ffda65" stroke="none" stroke-width="2"/>
-<text x="617.25" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">Чтение 2</text>
+<text x="617.25" y="100" font-size="23" fill="#ffffff" font-weight="650" text-anchor="middle">После серии</text>
 <text x="617.25" y="215" font-size="21" fill="#ffda65" font-weight="600" text-anchor="middle">127</text>
 <path d="M851.75 112V187" fill="none" stroke="#b3c9ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
 <circle cx="851.75" cy="148" r="15" fill="#152f3b" stroke="#ffac88" stroke-width="3"/>
