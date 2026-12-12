@@ -29,7 +29,8 @@ header { background: white; border-bottom: 1px solid var(--edge) }
   justify-content: space-between;
   gap: 1rem;
 }
-.bar { min-height: 73px }
+.bar { min-height: 73px; flex-wrap: wrap; padding: 12px 0 }
+.bar nav { flex-wrap: wrap }
 .brand { gap: .75rem; font-size: 19px; font-weight: 720; letter-spacing: -.5px }
 .bar a { text-decoration: none }
 nav { gap: 1.8rem; font-size: 15px; font-weight: 600 }

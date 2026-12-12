@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <title>От Python к плате · Книжка по практике</title>
+  <link rel="stylesheet" href="tracks.css">
+  <script defer src="track-data.js"></script>
+  <script defer src="tracks.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <svg width="37" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="35" height="30" rx="7" fill="#ffda62" stroke="currentColor" stroke-width="2"/>
+          <path d="M6 20h6V11h6v9h6V11h7" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+        Книжка по практике
+      </a>
+      <nav aria-label="Материалы">
+        <a href="index.html">Карта книги</a>
+        <a href="labs.html">Практикумы</a>
+        <a id="home" href="https://github.com/statura-v/coding_teach">Coding Teach ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Для моделей нужен JavaScript. <a href="book.html#S01">Открыть книгу</a></noscript>
+    <div class="intro">
+      <h1>От Python к плате</h1>
+      <nav class="tabs" aria-label="Направление">
+        <a id="tab-embedded" href="#embedded">C и микроконтроллеры</a>
+        <a id="tab-rtl" href="#rtl">FPGA и RTL</a>
+      </nav>
+    </div>
+    <section class="bench" aria-label="Пробное занятие">
+      <div>
+        <div class="label">Первая проба · 5 минут</div>
+        <h2 id="trial"></h2>
+        <p id="prompt"></p>
+        <button id="restart">Сбросить опыт</button>
+      </div>
+      <div id="model"></div>
+    </section>
+    <div class="top">
+      <h2>План на 16 недель</h2>
+      <div class="meter"><span id="counter"></span><progress id="progress" value="0" max="16" aria-label="Пройдено недель"></progress></div>
+    </div>
+    <div class="grid">
+      <aside>
+        <details id="outline" open>
+          <summary>Все недели</summary>
+          <nav id="path" aria-label="Недели"></nav>
+        </details>
+        <p id="notice">Отметки и заметки хранятся в этом браузере. Для каждого ученика выберите отдельный профиль браузера.</p>
+        <button id="export">Скачать журнал ↓</button>
+        <button id="import">Загрузить журнал</button>
+        <input id="file" type="file" accept=".json" hidden>
+      </aside>
+      <article id="lesson" tabindex="-1"></article>
+    </div>
+  </main>
+  <footer class="wrap">Модели в браузере показывают логику. Для проверки программы и схемы используйте компилятор и симулятор. Испытания платы записывайте отдельно.</footer>
+</body>
+</html>

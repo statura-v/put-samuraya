@@ -1,5 +1,7 @@
 # Книжка по практике
 
+**Начинаете с Python?** Попробуйте [C и микроконтроллеры](https://statura-v.github.io/put-samuraya/tracks.html#embedded) и [FPGA и RTL](https://statura-v.github.io/put-samuraya/tracks.html#rtl). В каждой ветке 16 недель с примерами, вопросами и практикой. Для первой пробы достаточно браузера. Без сети откройте [docs/tracks.html](docs/tracks.html) в скачанной копии. [Условия первых задач на C и SystemVerilog](projects/first-board/README.md) · [Общий старт в Coding Teach](https://github.com/statura-v/coding_teach).
+
 [![Три направления обучения. Процессоры и Linux, Zynq и ПЛИС, модуляция и ЦОС](docs/roadmap.svg)](https://statura-v.github.io/put-samuraya/)
 
 Кастомный сборник задач и интерактивный учебник. **Выберите любое из трёх направлений.** В каждом своё оглавление, последовательность занятий и прогресс. Для опытов и проверки знаний достаточно браузера.
