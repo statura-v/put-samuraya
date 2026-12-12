@@ -47,7 +47,15 @@ function makeContents() {
   links.clear();
   element("list").replaceChildren();
   element("track").value = activeTrack;
-  element("board-guide").hidden = activeTrack !== "zynq";
+  const guides = {
+    zynq: ["labs.html","18 лабораторных Zynq-7100 →"],
+    dsp: ["labs.html#qpsk","Задачи QPSK, QAM и OFDM →"],
+    cpu: ["labs.html#c-bits","Практикум на C →"]
+  };
+  const [url,label] = guides[activeTrack];
+  element("board-guide").href = url;
+  element("board-guide").textContent = label;
+  element("board-guide").hidden = false;
   element("toc-label").textContent = "Оглавление направления";
   for (const [index, phase] of phases.filter(p => p.track === activeTrack).entries()) {
     const lessons = phase.steps.filter(s => Object.hasOwn(chapters, s.id));

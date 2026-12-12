@@ -156,6 +156,32 @@ def make_parts(root):
     hardware = course / "HARDWARE.md"
     title, body = split_title(read(hardware))
     parts.append(Part("hardware", title, "СТЕНД  /  КАРТА АДРЕСОВ", md(body), hardware, level=1))
+    tasks = {s["id"]: s for phase in stages for s in phase["steps"]}
+    def task_list(keys, *, commands=False):
+        return '<div class="contents"><ol>' + "".join(
+            f'<li><a href="https://statura-v.github.io/put-samuraya/labs.html#{key}">'
+            f'{esc(tasks[key]["name"])}</a><b class="pageno">{esc(tasks[key]["command"] if commands else key)}</b></li>'
+            for key in keys) + "</ol></div>"
+    board = ("<p>Выберите работу, чтобы открыть её в браузере. Для занятий без сети в скачанном "
+             "сборнике откройте docs/labs.html. В самом PDF далее приведена " + ref("emmc","работа по eMMC") + ".</p>"
+             + "<h2>Подготовка</h2>" + task_list(["Z00", "Z01", "Z02"])
+             + "<h2>Лабораторные работы</h2>" + task_list([f"L{i:02}" for i in range(1, 19)]))
+    parts.append(Part("labs", "18 работ для Zynq-7100", "ПРАКТИКУМ  /  ПЛАТА", board, level=1))
+    emmc = root / tasks["L14"]["doc"]
+    title, body = split_title(read(emmc))
+    parts.append(Part("emmc", title, "ПРАКТИКУМ  /  RK-ZYNQ7100-F", md(body), emmc))
+    code_tasks = ("<p>У каждой работы есть отдельная заготовка или функция и команда проверки. "
+                  "Тесты выполняются на компьютере. Подключение платы не требуется.</p>"
+                  "<h2>Системное программирование на C</h2>" + task_list(["c-bits", "c-emmc", "c-ring"], commands=True)
+                  + "<h2>Модуляция и приём на Python</h2>" + task_list(["tx", "rx", "ber", "qpsk", "pilot", "qam", "decision", "ofdm", "prefix"], commands=True)
+                  + "<h2>AXI4-Stream на SystemVerilog в Vivado XSim</h2>" + task_list(["source", "step"], commands=True)
+                  + "<h2>С чего начать</h2><p>Откройте условие, найдите файл для работы и "
+                    "запустите указанную команду из корня скачанного сборника. Пока в функции заглушка, "
+                    "проверка ожидаемо завершается ошибкой. После решения сравните фактический результат с ожидаемым.</p>")
+    parts.append(Part("code", "Задачи с автопроверкой", "ПРАКТИКУМ  /  КОД", code_tasks, level=1))
+    examples = ("<h2>RK-ZYNQ7100-F</h2>" + task_list([f"B{i:02}" for i in range(1, 16)])
+                + "<h2>Rockchip RK3568</h2>" + task_list([f"R{i:02}" for i in range(1, 8)]))
+    parts.append(Part("boards", "Практикумы для плат", "ПРАКТИКУМ  /  ПРИМЕРЫ", examples, level=1))
     projects = course / "PROJECTS.md"
     chunks = re.split(r"(?m)^## (?=\d+\.)", read(projects))
     assert len(chunks) == 5, projects
@@ -196,6 +222,10 @@ def make_parts(root):
 
 
 def prepare_links(parts, course, root):
+    from study_data import js_data
+    labs = {(root / item["doc"]).resolve(): item["id"]
+            for group in js_data(root,"steps.js","phases") for item in group["steps"]
+            if item["doc"].startswith("projects/") and item["doc"].endswith(".md")}
     by_path = {}
     for p in parts:
         if p.source:
@@ -216,6 +246,11 @@ def prepare_links(parts, course, root):
                 raise ValueError(f"Unexpected URL {target} in {part.source}")
             path = (part.source.parent / unquote(url.path)).resolve() if url.path else part.source.resolve()
             key = by_path.get(path)
+            if not key and path in labs:
+                return f'<a href="https://statura-v.github.io/put-samuraya/labs.html#{labs[path]}"'
+            if not key and path.is_relative_to(root / "projects"):
+                rel = path.relative_to(root).as_posix()
+                return f'<a href="https://github.com/statura-v/put-samuraya/blob/main/{esc(rel)}"'
             if not key:
                 local.add(str(path.relative_to(root)).replace("\\","/"))
             return f'<a href="{BASE}{key or "library"}"'
@@ -268,7 +303,7 @@ def populate_nav(parts, chaps, pages):
     <p>В конце каждой главы есть три вопроса. Варианты в браузере перемешиваются. Сравнивайте ответы по смыслу. По ссылкам в конце главы открываются опыт и проверка с объяснениями. Для работы без сети откройте docs/book.html в скачанном репозитории.</p>
     <p>Исходные номера S и F рядом с заголовками помогают сверять главы со ссылками в практикумах. На страницах 1–17 сохранён атлас загрузки и Device Tree.</p>
     <h2>Материалы для самостоятельной практики</h2>
-    {listing([ix[k] for k in ("hardware","p1","p2","p3","p4","glossary","reading","library") if k in ix])}
+    {listing([ix[k] for k in ("hardware","labs","emmc","code","boards","p1","p2","p3","p4","glossary","reading","library") if k in ix])}
     """
     ix["cpu"].body = listing(chaps["cpu"][:19]) + '<p>' + ref("cpu2","Продолжение оглавления →") + '</p>'
     ix["cpu2"].body = listing(chaps["cpu"][19:])
@@ -279,7 +314,7 @@ def populate_nav(parts, chaps, pages):
 def render(browser_page, parts):
     starts_group = {"c01", "f01", "p1", "ex0"}
     def section(p):
-        flow = bool(re.fullmatch(r"(?:[cfp]|ex)\d+", p.key)) or p.key == "library"
+        flow = bool(re.fullmatch(r"(?:[cfp]|ex)\d+", p.key)) or p.key in ("library", "code")
         cls = "flow" if flow and p.key not in starts_group else ""
         if p.key=="reading": cls += " reading"
         if p.key=="glossary": cls += " terms"
@@ -333,7 +368,7 @@ def validate(output, old, parts, numbers, positions):
     coverage=[]
     verified_chars=0
     for i,p in enumerate(parts):
-        if not re.fullmatch(r"[cfp]\d+",p.key): continue
+        if not re.fullmatch(r"[cfp]\d+|emmc",p.key): continue
         start = numbers[p.key]-1
         following = parts[i+1] if i+1<len(parts) else None
         end = numbers[following.key]-1 if following else len(d)-1

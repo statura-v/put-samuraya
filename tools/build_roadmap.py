@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
-from study_data import audit_study
+from study_data import audit_study, js_data
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
@@ -281,6 +281,15 @@ def main():
         expected = {s["id"] for s in items if re.fullmatch(r"[SF]\d\d", s["id"])}
         if set(chapters) != expected:
             raise ValueError("Web reader and roadmap have different sets of chapters")
+        labs = js_data(ROOT, "labs.js", "labs")
+        lab_ids = {s["id"] for s in items if s["doc"].startswith("projects/") and s["doc"].endswith(".md")}
+        if set(labs) != lab_ids:
+            raise ValueError("Lab catalogue and roadmap disagree")
+        for key, body in {**chapters, **labs}.items():
+            for dest, anchor in re.findall(r'<a href="(book\.html|labs\.html)?#([^"]+)"', body):
+                is_book = dest == "book.html" if dest else key in chapters
+                if anchor.split("/")[0] not in (chapters if is_book else labs):
+                    raise ValueError(f"{key}: unknown lesson {dest}#{anchor}")
         for key, body in chapters.items():
             images = re.findall(r'<img [^>]*src="([^"]+)"', body)
             if not images or any(not (ROOT / "docs" / name).is_file() for name in images):

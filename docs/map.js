@@ -76,6 +76,7 @@ function refresh() {
 
 function linkFor(step) {
   if (/^[SF]\d{2}$/.test(step.id)) return "book.html#" + step.id;
+  if (step.doc.startsWith("projects/") && step.doc.endsWith(".md")) return "labs.html#" + step.id;
   if (!local) return github + step.doc;
   if (!step.doc.includes(".md")) return "../" + step.doc;
   return course + "lesson-" + step.id;
@@ -242,7 +243,6 @@ smallScreen.addEventListener("change", () => {
   select(current, false);
 });
 if (local) {
-  byId("board-all").href = course + "lab-zynq-practice-README";
   byId("guide").href = course + "roadmap";
   byId("course").href = course + "glossary";
 }

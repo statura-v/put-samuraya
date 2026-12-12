@@ -45,13 +45,18 @@ class Pilot(Samples):
                 turn = cmath.exp(1j*angle)
                 points = [s*turn for s in original]
                 saved = points.copy()
-                self.assert_samples(correct_phase(2*(1+1j)*turn, points), original)
+                result = correct_phase(2*(1+1j)*turn, points)
+                self.assertIsNot(result, points)
+                self.assert_samples(result, original)
                 self.assertEqual(points, saved)
 
     def test_bad_pilot_and_empty_data(self):
         with self.assertRaises(ValueError):
             correct_phase(0j, [])
-        self.assert_samples(correct_phase(1+1j, []), [])
+        empty = []
+        result = correct_phase(1+1j, empty)
+        self.assertIsNot(result, empty)
+        self.assert_samples(result, [])
 
 
 class QAM(Samples):
@@ -115,7 +120,10 @@ class Prefix(Samples):
         self.assert_samples(prefix(data,3), data*2)
         self.assert_samples(prefix(data,0), data)
         self.assertIsNot(prefix(data,0), data)
-        self.assert_samples(prefix([],0), [])
+        empty = []
+        result = prefix(empty, 0)
+        self.assertIsNot(result, empty)
+        self.assert_samples(result, [])
 
     def test_bad_length(self):
         for n in (-1,4):

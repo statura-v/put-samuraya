@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 READER = ROOT / "docs" / "book.html"
+CATALOG = ROOT / "docs" / "labs.html"
 WORKBENCH = ROOT / "theory" / "soc-linux" / "workbench.html"
 
 # Independent examples from the text. A control can change the display even
@@ -109,6 +110,39 @@ EXERCISE = """offline => {
 }"""
 
 
+def check_catalog(page):
+    count = page.evaluate("""() => {
+      const tiles = [...document.querySelectorAll(".tiles a")].map(a => a.hash.slice(1));
+      const expected = Object.keys(labs);
+      if (new Set(tiles).size !== expected.length || tiles.length !== expected.length)
+        throw Error("Duplicate or missing tiles");
+      for (const id of expected) {
+        history.replaceState(null, "", "#" + id);
+        render();
+        if (!tiles.includes(id) || !article.innerText.trim() || get("lesson").hidden ||
+            get("route").hash !== "#" + id || active.id !== id)
+          throw Error("Cannot open " + id);
+        if (document.documentElement.scrollWidth > innerWidth + 1)
+          throw Error("Horizontal overflow in " + id);
+        for (const a of article.querySelectorAll("a[href^='#']")) {
+          if (!expected.includes(a.hash.slice(1))) throw Error("Missing " + a.hash + " in " + id);
+        }
+      }
+      history.replaceState(null, "", location.pathname);
+      render();
+      return tiles.length;
+    }""")
+    page.locator("#find").fill("no-such-lab")
+    assert page.locator("#empty").is_visible()
+    page.locator("#find").fill("еммс")
+    assert page.locator("#empty").is_hidden()
+    page.locator('.tiles a[href="#L14"]').click()
+    page.locator("#complete").click()
+    page.reload()
+    assert page.locator("#complete").get_attribute("aria-pressed") == "true"
+    print(f"PASS catalog at {page.viewport_size['width']}px: {count} tasks, search, progress")
+
+
 def exercise(browser, path, width):
     context = browser.new_context(viewport={"width": width, "height": 900})
     try:
@@ -116,6 +150,10 @@ def exercise(browser, path, width):
         errors = []
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.goto(path.as_uri())
+        if path == CATALOG:
+            check_catalog(page)
+            assert not errors, errors
+            return
         if path == READER:
             check_examples(page)
         count = page.evaluate(EXERCISE, path == WORKBENCH)
@@ -131,6 +169,6 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
         with pw.chromium.launch(executable_path=str(edge) if edge.exists() else None, headless=True) as browser:
-            for file in (READER, WORKBENCH):
+            for file in (CATALOG, READER, WORKBENCH):
                 for size in (390, 1280):
                     exercise(browser, file, size)

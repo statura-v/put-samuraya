@@ -38,7 +38,8 @@ CHECKS = {
 
 
 def run(script: Path, *args: str | Path) -> None:
-    result = subprocess.run([sys.executable, script, *args], cwd=ROOT)
+    # Avoid caching a student's previous edit if two same-size saves occur in one second.
+    result = subprocess.run([sys.executable, "-B", script, *args], cwd=ROOT)
     if result.returncode:
         raise SystemExit(result.returncode)
 

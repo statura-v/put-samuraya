@@ -10,7 +10,7 @@
 | **Zynq и ПЛИС** · 17 глав | Собрать схему из регистров, передать пакет по AXI и записать его в память | [Читать](https://statura-v.github.io/put-samuraya/book.html#F01) · [Карта](https://statura-v.github.io/put-samuraya/#zynq) |
 | **Модуляция и ЦОС** · 11 глав | Перейти от BPSK к QPSK и 16-QAM, разделить поднесущие OFDM и подобрать префикс | [Читать](https://statura-v.github.io/put-samuraya/book.html#F03) · [Карта](https://statura-v.github.io/put-samuraya/#dsp) |
 
-[Пошаговое оглавление](ROADMAP.md) · [Словарь](theory/GLOSSARY.md) · [Журнал занятий](theory/soc-linux/PROGRESS.md) · [Скачать PDF](theory/soc-linux/materials/rk3568-zynq-boot-guide.pdf)
+[Каталог практикумов с поиском](https://statura-v.github.io/put-samuraya/labs.html) · [Пошаговое оглавление](ROADMAP.md) · [Словарь](theory/GLOSSARY.md) · [Журнал занятий](theory/soc-linux/PROGRESS.md) · [Скачать PDF](theory/soc-linux/materials/rk3568-zynq-boot-guide.pdf)
 
 ## Модуляция и ЦОС
 

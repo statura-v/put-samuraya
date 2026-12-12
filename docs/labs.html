@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикумы · Книжка по практике</title>
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="labs.css">
+  <script defer src="steps.js"></script>
+  <script defer src="labs.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="labs.html">
+        <svg width="37" height="32" viewBox="0 0 37 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="35" height="30" rx="7" fill="#ffda62" stroke="currentColor" stroke-width="2"/>
+          <path d="M6 20h6V11h6v9h6V11h7" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+        </svg>
+        Практикумы
+      </a>
+      <nav aria-label="Учебные материалы"><a href="book.html">Книга</a><a href="index.html">Карта</a></nav>
+    </div>
+  </header>
+  <noscript><a href="https://github.com/statura-v/put-samuraya/tree/main/projects">Файлы практикумов</a></noscript>
+  <main>
+    <aside>
+      <a href="labs.html" class="all">Все задания</a>
+      <input id="find" type="search" aria-label="Поиск заданий" placeholder="Например, eMMC или QAM">
+      <p id="empty" role="status" hidden>Ничего не найдено. Попробуйте название устройства или номер работы.</p>
+      <details id="contents" open>
+        <summary>Оглавление</summary>
+        <nav id="list" aria-label="Выбор работы"></nav>
+      </details>
+    </aside>
+    <div class="paper">
+      <div id="eyebrow"></div>
+      <h1 id="heading" tabindex="-1">Практикумы</h1>
+      <div id="catalog">
+        <p id="start">Впервые работаете с платой? Начните с <a href="#Z00">паспорта стенда</a>.
+          Для проверки накопителей откройте <a href="#L14">eMMC и microSD</a>,
+          а для настроек на шине I²C — <a href="#L02">EEPROM</a>.</p>
+      </div>
+      <div id="lesson" hidden>
+        <div class="actions"><a id="route">Шаг на карте</a><a id="source">Исходник на GitHub ↗</a></div>
+        <details id="outline"><summary>Разделы работы</summary><nav></nav></details>
+        <article></article>
+        <footer>
+          <div class="finish"><button id="complete"></button><a href="labs.html">Все задания</a></div>
+          <p id="notice" role="status"></p>
+          <nav class="turns"><a id="back"></a><a id="forward"></a></nav>
+        </footer>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

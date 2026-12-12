@@ -60,6 +60,8 @@ def build(root):
             url = urlsplit(href)
             if href.startswith("https://statura-v.github.io/put-samuraya/book.html"):
                 return attr + '="../../docs/book.html' + ("#" + url.fragment if url.fragment else "") + '"'
+            if href.startswith("https://statura-v.github.io/put-samuraya/labs.html"):
+                return attr + '="../../docs/labs.html' + ("#" + url.fragment if url.fragment else "") + '"'
             if href.startswith("https://statura-v.github.io/put-samuraya/"):
                 return attr + '="../../docs/index.html' + ("#" + url.fragment if url.fragment else "") + '"'
             if url.scheme or url.netloc or not url.path:

@@ -1,5 +1,7 @@
 # Практикум Zynq-7100 · от загрузки до DMAEngine
 
+**[Открыть каталог работ в браузере](https://statura-v.github.io/put-samuraya/labs.html)** · [Сразу к eMMC](https://statura-v.github.io/put-samuraya/labs.html#L14)
+
 [Карта Zynq](https://statura-v.github.io/put-samuraya/#zynq) · [15 примеров RK-ZYNQ7100-F](../rk7100/README.md) · [Сквозные проекты](../../theory/soc-linux/PROJECTS.md)
 
 **Ищете память на RK-ZYNQ7100-F?** Начните с [работы 14 про eMMC и microSD](14-emmc/README.md). Для проверки границ чтения есть [задача на C](../c-basics/emmc.md). Если вам нужна маленькая микросхема для настроек на шине I²C, откройте [работу 02 про EEPROM](02-eeprom/README.md).
