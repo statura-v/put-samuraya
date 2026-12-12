@@ -8,6 +8,30 @@ URL = (DOCS / "tracks.html").as_uri()
 EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 
 
+def check_signals(page):
+    """Compare every eight-cycle READY pattern with the first three ready edges."""
+    traces = page.evaluate("""() => {
+        const buttons = Array.from(document.querySelectorAll('#model button'));
+        const traces = [];
+        for (let mask = 0; mask < 256; mask++) {
+            buttons.forEach((button, i) => {
+                if (Number(button.textContent) !== ((mask >> i) & 1)) button.click();
+            });
+            traces.push(Object.fromEntries(Array.from(document.querySelectorAll('#signals .row'),
+                row => [row.firstElementChild.textContent,
+                        Array.from(row.querySelectorAll('b'), b => b.textContent).join('')])));
+        }
+        return traces;
+    }""")
+    for mask, trace in enumerate(traces):
+        accepted = [i for i in range(8) if mask & (1 << i)][:3]
+        words = "".join("ABC·"[sum(edge < i for edge in accepted)] for i in range(8))
+        assert trace["Слово"] == words, mask
+        assert trace["VALID"] == "".join("0" if c == "·" else "1" for c in words), mask
+        assert trace["TLAST"] == "".join("1" if c == "C" else "0" for c in words), mask
+        assert trace["Принято"] == "".join("✓" if i in accepted else "·" for i in range(8)), mask
+
+
 def check(browser, width):
     context = browser.new_context(viewport={"width": width, "height": 900}, offline=True)
     page = context.new_page()
@@ -31,6 +55,7 @@ def check(browser, width):
     assert "0 из 3" in page.inner_text("#result")
     page.click("#restart")
     assert page.inner_text("#result").endswith("такте 3")
+    check_signals(page)
     chapters = (DOCS / "chapters.js").read_text(encoding="utf-8")
     practicals = (DOCS / "labs.js").read_text(encoding="utf-8")
     for name in ("embedded", "rtl"):
@@ -68,7 +93,7 @@ def check(browser, width):
     assert page.is_checked("#finished")
     assert not errors, errors
     context.close()
-    print(f"PASS {width}px: 32 weeks, 64 answers, both models, local journal and JSON.")
+    print(f"PASS {width}px: 32 weeks, 64 answers, byte model, 256 READY traces, local journal and JSON.")
 
 
 if __name__ == "__main__":

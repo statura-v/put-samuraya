@@ -62,7 +62,7 @@ function trial(kind) {
   byId("trial").textContent = isC ? "Соберите байт" : "Задержите слово";
   byId("prompt").textContent = isC
     ? "Нажимайте на нули и единицы. Сложите веса под единицами. Получите 73, затем измените только бит 3. На сколько изменилось число?"
-    : "Отправитель показывает слово, пока VALID равен 1. Приёмник забирает его при READY = 1. Нажмите на такты, чтобы задержать C на два такта. Когда оно пройдёт?";
+    : "Слово принято на такте, когда VALID и READY равны 1. TLAST отмечает последнее слово C. Переключайте READY, чтобы задержать C на два такта. Когда завершится пакет?";
   const model = byId("model");
   const row = (name, body) => '<div class="row"><span>' + name + '</span>' + body + '</div>';
   const each = fn => Array.from({length:8},(_,i) => fn(i)).join("");
@@ -91,7 +91,8 @@ function trial(kind) {
         if (taken[i]) { count++; last = i+1; }
       });
       byId("signals").innerHTML = row("VALID", cells(i => +(data[i] !== "·"))) +
-        row("Слово", cells(i => data[i])) + row("Принято", cells(i => taken[i] ? "✓" : "·"));
+        row("Слово", cells(i => data[i])) + row("TLAST", cells(i => +(data[i] === "C"))) +
+        row("Принято", cells(i => taken[i] ? "✓" : "·"));
       text = "Передано " + count + " из 3" + (count === 3 ? " · C принято на такте " + last : " · пакет ещё идёт");
     }
     byId("result").textContent = text;
@@ -144,7 +145,7 @@ function display() {
   lesson.innerHTML = `
     <div class="label">Неделя ${format(n)} · ${track.phases[Math.floor((n-1)/4)]}</div>
     <h2>${title}</h2>
-    ${n === 1 ? '<p class="lead">'+track.goal+'</p>' : ''}
+    ${n === 1 ? '<p class="lead">'+track.goal+' <a href="'+repo+'">Установка инструментов и файлы для занятий ↗</a></p>' : ''}
     <p>${theory}</p>
     ${example.split(/\n\n(?=\/\/)/).map(block => '<pre tabindex="0"><code>'+html(block)+'</code></pre>').join("")}
     <h3>Самостоятельная работа</h3>
