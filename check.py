@@ -34,11 +34,17 @@ CHECKS = {
     "ofdm": (RADIO_TESTS, "-v", "-f", "OFDM"),
     "prefix": (RADIO_TESTS, "-v", "-f", "Prefix"),
     "radio": (RADIO_TESTS, "-v"),
+    "zynq-models": (ZYNQ / "test_models.py",),
 }
+for code in ["Z00", "Z01", "Z02"] + [f"L{n:02}" for n in range(1, 19)]:
+    if code == "L07":
+        CHECKS[code] = CHECKS["phy"]
+    else:
+        CHECKS[code] = (ZYNQ / "test_models.py", "-f", "Models.test_" + code)
 
 
 def run(script: Path, *args: str | Path) -> None:
-    # Avoid caching a student's previous edit if two same-size saves occur in one second.
+    # Do not write new bytecode next to the student's files.
     result = subprocess.run([sys.executable, "-B", script, *args], cwd=ROOT)
     if result.returncode:
         raise SystemExit(result.returncode)
@@ -66,6 +72,9 @@ def main() -> None:
   3, 4, 5    Передатчик, приёмник и счётчик битовых ошибок (Python)
   rk3568     Журнал загрузки (Python)
   phy        Декодер PHY (GCC или Clang)
+  Z00…Z02    Подготовка RK-ZYNQ7100-F, например python check.py Z02
+  L01…L18    Модель одной лабораторной, например python check.py L04
+             L07 запускает декодер на C, остальные используют Python
   c-bits     Изменение битового поля на C
   emmc       Границы чтения логических блоков на C
   c-ring     Состояния буфера на C
@@ -78,6 +87,7 @@ def main() -> None:
   radio      Все задачи QPSK, 16-QAM и OFDM вместе
   all        Задачи 1–5 и передача пакета из XSim через модем
   zynq-data  Тестовые данные лабораторных работ
+  zynq-models  Все 20 моделей на Python, без L07 и доступа к плате
   materials  Книга, карта, тесты по главам и данные Zynq""",
     )
     parser.add_argument(
