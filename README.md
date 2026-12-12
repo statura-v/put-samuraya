@@ -12,6 +12,14 @@
 
 [Пошаговое оглавление](ROADMAP.md) · [Словарь](theory/GLOSSARY.md) · [Журнал занятий](theory/soc-linux/PROGRESS.md) · [Скачать PDF](theory/soc-linux/materials/rk3568-zynq-boot-guide.pdf)
 
+## Задачи для RK-ZYNQ7100-F
+
+[Открыть все лабораторные работы для Zynq-7100](projects/zynq-practice/README.md) · [Примеры под вашу плату](projects/rk7100/README.md) · [Практикум на C](projects/c-basics/README.md)
+
+- [eMMC и microSD](projects/zynq-practice/14-emmc/README.md) — найдите оба накопителя на схеме и определите, с какого из них Linux читает корневую файловую систему. Для [проверки диапазона блоков](projects/c-basics/emmc.md) запустите `python check.py emmc`.
+- [EEPROM на I²C](projects/zynq-practice/02-eeprom/README.md) — разберите настройки платы и проверьте контрольную сумму записи.
+- [Загрузчик FSBL](projects/zynq-practice/01-fsbl/README.md) · [Прерывания](projects/zynq-practice/03-axi-interrupts/README.md) · [DMA в DDR](projects/zynq-practice/04-simple-dma/README.md) · [Ethernet](projects/zynq-practice/07-ethernet-phy-mdio/README.md) · [Драйвер Linux](projects/zynq-practice/12-linux-platform-driver/README.md)
+
 ## Первое занятие
 
 [Откройте опыт со светодиодом](https://statura-v.github.io/put-samuraya/book.html#S01/lab). Включите `D` и `WE`, затем нажмите «Подать фронт». Теперь снимите обе галочки. Как поведёт себя светодиод при следующем нажатии?
@@ -50,7 +58,7 @@
 
 ## Практические задания по направлениям
 
-Для семи задач есть заготовки и тесты. Выберите задачу по ссылке, откройте указанный в условии файл и замените заглушку своим кодом. До этого тест должен завершаться ошибкой.
+Для задач с кодом есть заготовки и тесты. Выберите задачу по ссылке, откройте указанный в условии файл и замените заглушку своим кодом. До этого тест должен завершаться ошибкой.
 
 Запускайте команды из папки с `check.py`. Нужен Python 3.10 или новее. В Windows вместо `python` можно писать `py -3`.
 

@@ -48,7 +48,8 @@
 | 16 | [Из пользовательского кода в ядро и обратно](https://statura-v.github.io/put-samuraya/book.html#S21) | Глава | 7, 12 |
 | 17 | [Задача и планировщик Linux](https://statura-v.github.io/put-samuraya/book.html#S22) | Глава | 12, 16 |
 | 18 | [IPC и разделяемая память](https://statura-v.github.io/put-samuraya/book.html#S23) | Глава | 12, 15, 16 |
-| 19 | [Два процесса и общая память](theory/soc-linux/PROJECTS.md#2-два-процесса-и-общее-кольцо-в-ddr) | Сквозной проект | 15, 18 |
+| 19 | [C3. Кто владеет буфером](projects/c-basics/ring.md) | Задача | 12, 14, 15 |
+| 20 | [Два процесса и общая память](theory/soc-linux/PROJECTS.md#2-два-процесса-и-общее-кольцо-в-ddr) | Сквозной проект | 15, 18 |
 
 ### 4. Сборка Linux и Device Tree
 
@@ -56,12 +57,12 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 20 | [Device Tree от XSA до работающего ядра](https://statura-v.github.io/put-samuraya/book.html#S24) | Глава | 6 |
-| 21 | [Обнаружение устройств и привязка драйвера](https://statura-v.github.io/put-samuraya/book.html#S25) | Глава | 20 |
-| 22 | [От исходника C до исполняемого ELF](https://statura-v.github.io/put-samuraya/book.html#S42) | Глава | 16 |
-| 23 | [PetaLinux, Yocto и Buildroot в одном проекте](https://statura-v.github.io/put-samuraya/book.html#S43) | Глава | 20, 22 |
-| 24 | [Как ядро доходит до терминала](https://statura-v.github.io/put-samuraya/book.html#S44) | Глава | 4, 20, 23 |
-| 25 | [Найти границу отказа при загрузке](https://statura-v.github.io/put-samuraya/book.html#S45) | Глава | 3, 4, 24 |
+| 21 | [Device Tree от XSA до работающего ядра](https://statura-v.github.io/put-samuraya/book.html#S24) | Глава | 6 |
+| 22 | [Обнаружение устройств и привязка драйвера](https://statura-v.github.io/put-samuraya/book.html#S25) | Глава | 21 |
+| 23 | [От исходника C до исполняемого ELF](https://statura-v.github.io/put-samuraya/book.html#S42) | Глава | 16 |
+| 24 | [PetaLinux, Yocto и Buildroot в одном проекте](https://statura-v.github.io/put-samuraya/book.html#S43) | Глава | 21, 23 |
+| 25 | [Как ядро доходит до терминала](https://statura-v.github.io/put-samuraya/book.html#S44) | Глава | 4, 21, 24 |
+| 26 | [Найти границу отказа при загрузке](https://statura-v.github.io/put-samuraya/book.html#S45) | Глава | 3, 4, 25 |
 
 ### 5. Работа ядра с устройствами
 
@@ -69,16 +70,16 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 26 | [Отображение MMIO в процессе через mmap()](https://statura-v.github.io/put-samuraya/book.html#S26) | Глава | 6, 8 |
-| 27 | [UIO — регистры и уведомления в пользовательском процессе](https://statura-v.github.io/put-samuraya/book.html#S27) | Глава | 21, 26 |
-| 28 | [Linux Device Model — от compatible до probe](https://statura-v.github.io/put-samuraya/book.html#S28) | Глава | 20, 21 |
-| 29 | [Работа драйвера с аппаратными регистрами](https://statura-v.github.io/put-samuraya/book.html#S29) | Глава | 6, 10, 28 |
-| 30 | [Пользовательский интерфейс собственного драйвера](https://statura-v.github.io/put-samuraya/book.html#S30) | Глава | 16, 28, 29 |
-| 31 | [Обработка IRQ в Linux](https://statura-v.github.io/put-samuraya/book.html#S32) | Глава | 29, 30 |
-| 32 | [Как DMA переносит данные](https://statura-v.github.io/put-samuraya/book.html#S33) | Глава | 9, 11 |
-| 33 | [Владение буфером и кэширование](https://statura-v.github.io/put-samuraya/book.html#S35) | Глава | 9, 11, 32 |
-| 34 | [Два Linux API для одной DMA-передачи](https://statura-v.github.io/put-samuraya/book.html#S36) | Глава | 32, 33 |
-| 35 | [Кто переводит адрес устройства](https://statura-v.github.io/put-samuraya/book.html#S37) | Глава | 8, 34 |
+| 27 | [Отображение MMIO в процессе через mmap()](https://statura-v.github.io/put-samuraya/book.html#S26) | Глава | 6, 8 |
+| 28 | [UIO — регистры и уведомления в пользовательском процессе](https://statura-v.github.io/put-samuraya/book.html#S27) | Глава | 22, 27 |
+| 29 | [Linux Device Model — от compatible до probe](https://statura-v.github.io/put-samuraya/book.html#S28) | Глава | 21, 22 |
+| 30 | [Работа драйвера с аппаратными регистрами](https://statura-v.github.io/put-samuraya/book.html#S29) | Глава | 6, 10, 29 |
+| 31 | [Пользовательский интерфейс собственного драйвера](https://statura-v.github.io/put-samuraya/book.html#S30) | Глава | 16, 29, 30 |
+| 32 | [Обработка IRQ в Linux](https://statura-v.github.io/put-samuraya/book.html#S32) | Глава | 30, 31 |
+| 33 | [Как DMA переносит данные](https://statura-v.github.io/put-samuraya/book.html#S33) | Глава | 9, 11 |
+| 34 | [Владение буфером и кэширование](https://statura-v.github.io/put-samuraya/book.html#S35) | Глава | 9, 11, 33 |
+| 35 | [Два Linux API для одной DMA-передачи](https://statura-v.github.io/put-samuraya/book.html#S36) | Глава | 33, 34 |
+| 36 | [Кто переводит адрес устройства](https://statura-v.github.io/put-samuraya/book.html#S37) | Глава | 8, 35 |
 
 ### 6. Привилегии ARM и загрузка Rockchip
 
@@ -86,16 +87,16 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 36 | [В каком режиме выполняется инструкция](https://statura-v.github.io/put-samuraya/book.html#S39) | Глава | 16, 31 |
-| 37 | [TrustZone и обмен через границу доверия](https://statura-v.github.io/put-samuraya/book.html#S40) | Глава | 36 |
-| 38 | [TF-A продолжает работу после запуска Linux](https://statura-v.github.io/put-samuraya/book.html#S41) | Глава | 5, 36, 37 |
-| 39 | [Этапы загрузки и журнал UART](projects/rk3568/R01.md) | Rockchip | 5, 36, 38 |
-| 40 | [Индикация стадий загрузки](projects/rk3568/R02.md) | Rockchip | 39, 6 |
-| 41 | [Device Tree и ревизии SMARC](projects/rk3568/R03.md) | Rockchip | 39, 20, 21 |
-| 42 | [Связь GMAC, MDIO и PHY](projects/rk3568/R04.md) | Rockchip | 41 |
-| 43 | [От compatible до драйвера Barebox](projects/rk3568/R05.md) | Rockchip | 42, 28 |
-| 44 | [Кадры и владение DMA-буфером](projects/rk3568/R06.md) | Rockchip | 43, 33 |
-| 45 | [Получение файла в память](projects/rk3568/R07.md) | Rockchip | 44 |
+| 37 | [В каком режиме выполняется инструкция](https://statura-v.github.io/put-samuraya/book.html#S39) | Глава | 16, 32 |
+| 38 | [TrustZone и обмен через границу доверия](https://statura-v.github.io/put-samuraya/book.html#S40) | Глава | 37 |
+| 39 | [TF-A продолжает работу после запуска Linux](https://statura-v.github.io/put-samuraya/book.html#S41) | Глава | 5, 37, 38 |
+| 40 | [Этапы загрузки и журнал UART](projects/rk3568/R01.md) | Rockchip | 5, 37, 39 |
+| 41 | [Индикация стадий загрузки](projects/rk3568/R02.md) | Rockchip | 40, 6 |
+| 42 | [Device Tree и ревизии SMARC](projects/rk3568/R03.md) | Rockchip | 40, 21, 22 |
+| 43 | [Связь GMAC, MDIO и PHY](projects/rk3568/R04.md) | Rockchip | 42 |
+| 44 | [От compatible до драйвера Barebox](projects/rk3568/R05.md) | Rockchip | 43, 29 |
+| 45 | [Кадры и владение DMA-буфером](projects/rk3568/R06.md) | Rockchip | 44, 34 |
+| 46 | [Получение файла в память](projects/rk3568/R07.md) | Rockchip | 45 |
 
 ## Zynq и ПЛИС
 
@@ -142,70 +143,80 @@
 | 19 | [Паспорт стенда](projects/zynq-practice/Z00-board.md) | Подготовка Zynq | 17, 13 |
 | 20 | [Физическая карта адресов Zynq-7100](https://statura-v.github.io/put-samuraya/book.html#S10) | Глава | 12, 13 |
 | 21 | [Чтение карты XSA](theory/soc-linux/examples/xsa_map.py) | Разбор примера | 19, 20 |
-| 22 | [Zynq и управление периферией через AXI4-Lite](https://statura-v.github.io/put-samuraya/book.html#F07) | Основы | 13, 20 |
-| 23 | [Периферия AXI4-Lite](projects/zynq-practice/Z02-axi-lite.md) | Подготовка Zynq | 19, 22 |
-| 24 | [Проверка регистров в XSim](theory/soc-linux/examples/rtl/README.md) | Разбор примера | 23 |
-| 25 | [Загрузчик FSBL](projects/zynq-practice/01-fsbl/README.md) | Практикум Zynq | 19, 17 |
-| 26 | [Драйвер I²C](projects/zynq-practice/Z01-i2c.md) | Подготовка Zynq | 19 |
-| 27 | [EEPROM в модели I²C](projects/rk7100/B09.md) | Пример RK7100 | 26 |
-| 28 | [Конфигурация EEPROM](projects/zynq-practice/02-eeprom/README.md) | Практикум Zynq | 25, 26, 27 |
+| 22 | [C1. Битовое поле регистра](projects/c-basics/bits.md) | Задача | 20 |
+| 23 | [Zynq и управление периферией через AXI4-Lite](https://statura-v.github.io/put-samuraya/book.html#F07) | Основы | 13, 20 |
+| 24 | [Периферия AXI4-Lite](projects/zynq-practice/Z02-axi-lite.md) | Подготовка Zynq | 19, 23 |
+| 25 | [Проверка регистров в XSim](theory/soc-linux/examples/rtl/README.md) | Разбор примера | 24 |
+| 26 | [Загрузчик FSBL](projects/zynq-practice/01-fsbl/README.md) | Практикум Zynq | 19, 17 |
 
-### 4. Управление и прерывания
+### 4. Память RK-ZYNQ7100-F
+
+Сопоставьте eMMC и microSD с выводами платы. Проверьте границы чтения и разберите EEPROM на шине I²C.
+
+| Шаг | Занятие | Раздел | Сначала |
+|---|---|---|---|
+| 27 | [eMMC и microSD](projects/zynq-practice/14-emmc/README.md) | Практикум Zynq | 17, 19 |
+| 28 | [C2. Границы чтения eMMC](projects/c-basics/emmc.md) | Задача | 27 |
+| 29 | [Драйвер I²C](projects/zynq-practice/Z01-i2c.md) | Подготовка Zynq | 19 |
+| 30 | [EEPROM в модели I²C](projects/rk7100/B09.md) | Пример RK7100 | 29 |
+| 31 | [Конфигурация EEPROM](projects/zynq-practice/02-eeprom/README.md) | Практикум Zynq | 26, 29, 30 |
+
+### 5. Управление и прерывания
 
 Сопоставьте команду, запись в регистр, линию IRQ и обработку события.
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 29 | [От линии PL к обработчику прерывания](https://statura-v.github.io/put-samuraya/book.html#S31) | Глава | 13, 20 |
-| 30 | [IRQ от PL до Cortex-A9](projects/zynq-practice/03-axi-interrupts/README.md) | Практикум Zynq | 25, 23, 29 |
-| 31 | [Связать операцию программы с транзакцией в ILA](https://statura-v.github.io/put-samuraya/book.html#S46) | Глава | 12, 29 |
-| 32 | [Пример AXI GPIO на C](theory/soc-linux/examples/axi_gpio_led.c) | Разбор примера | — |
-| 33 | [Проверка ID и SCRATCH](theory/soc-linux/examples/zynq7100-mmio.c) | Разбор примера | 23 |
-| 34 | [Пример драйвера с IRQ](theory/soc-linux/examples/README-driver.md) | Разбор примера | 24 |
-| 35 | [Регистры AXI4-Lite](theory/soc-linux/PROJECTS.md#1-управление-своим-axi4-lite-ip-четырьмя-способами) | Сквозной проект | 30, 34, 31 |
-| 36 | [Драйвер Linux](projects/zynq-practice/12-linux-platform-driver/README.md) | Практикум Zynq | 35 |
+| 32 | [От линии PL к обработчику прерывания](https://statura-v.github.io/put-samuraya/book.html#S31) | Глава | 13, 20 |
+| 33 | [IRQ от PL до Cortex-A9](projects/zynq-practice/03-axi-interrupts/README.md) | Практикум Zynq | 26, 24, 32 |
+| 34 | [Связать операцию программы с транзакцией в ILA](https://statura-v.github.io/put-samuraya/book.html#S46) | Глава | 12, 32 |
+| 35 | [Пример AXI GPIO на C](theory/soc-linux/examples/axi_gpio_led.c) | Разбор примера | — |
+| 36 | [Проверка ID и SCRATCH](theory/soc-linux/examples/zynq7100-mmio.c) | Разбор примера | 24 |
+| 37 | [Пример драйвера с IRQ](theory/soc-linux/examples/README-driver.md) | Разбор примера | 25 |
+| 38 | [Регистры AXI4-Lite](theory/soc-linux/PROJECTS.md#1-управление-своим-axi4-lite-ip-четырьмя-способами) | Сквозной проект | 33, 37, 34 |
+| 39 | [Драйвер Linux](projects/zynq-practice/12-linux-platform-driver/README.md) | Практикум Zynq | 38 |
 
-### 5. DMA и очереди
+### 6. DMA и очереди
 
 Настройте перенос в DDR, проверьте дескрипторы и исследуйте смену тактового домена.
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 37 | [Какой DMA синтезирован в Zynq-7100](https://statura-v.github.io/put-samuraya/book.html#S34) | Глава | 12, 13 |
-| 38 | [Как пакет попадает в DDR](https://statura-v.github.io/put-samuraya/book.html#F08) | Основы | 37 |
-| 39 | [От загрузки Zynq до владения DMA-буфером](https://statura-v.github.io/put-samuraya/book.html#F09) | Основы | — |
-| 40 | [AXI и внешняя DDR3](projects/rk7100/B10.md) | Пример RK7100 | 37 |
-| 41 | [Simple DMA](projects/zynq-practice/04-simple-dma/README.md) | Практикум Zynq | 23, 30, 14 |
-| 42 | [Scatter-Gather](projects/zynq-practice/05-scatter-gather/README.md) | Практикум Zynq | 41 |
-| 43 | [Асинхронный FIFO](projects/zynq-practice/06-async-fifo-cdc/README.md) | Практикум Zynq | 42, 11 |
-| 44 | [Клиент Linux DMAEngine](projects/zynq-practice/13-linux-dmaengine/README.md) | Практикум Zynq | 42, 36 |
-| 45 | [Поток через FIFO и DMA в DDR](theory/soc-linux/PROJECTS.md#3-аппаратный-генератор--fifo--dma--ddr--cpu) | Сквозной проект | 43, 44 |
+| 40 | [Какой DMA синтезирован в Zynq-7100](https://statura-v.github.io/put-samuraya/book.html#S34) | Глава | 12, 13 |
+| 41 | [Как пакет попадает в DDR](https://statura-v.github.io/put-samuraya/book.html#F08) | Основы | 40 |
+| 42 | [От загрузки Zynq до владения DMA-буфером](https://statura-v.github.io/put-samuraya/book.html#F09) | Основы | — |
+| 43 | [AXI и внешняя DDR3](projects/rk7100/B10.md) | Пример RK7100 | 40 |
+| 44 | [Simple DMA](projects/zynq-practice/04-simple-dma/README.md) | Практикум Zynq | 24, 33, 14 |
+| 45 | [Scatter-Gather](projects/zynq-practice/05-scatter-gather/README.md) | Практикум Zynq | 44 |
+| 46 | [Асинхронный FIFO](projects/zynq-practice/06-async-fifo-cdc/README.md) | Практикум Zynq | 45, 11 |
+| 47 | [Клиент Linux DMAEngine](projects/zynq-practice/13-linux-dmaengine/README.md) | Практикум Zynq | 45, 39 |
+| 48 | [Поток через FIFO и DMA в DDR](theory/soc-linux/PROJECTS.md#3-аппаратный-генератор--fifo--dma--ddr--cpu) | Сквозной проект | 46, 47 |
 
-### 6. Ethernet и обмен с памятью
+### 7. Ethernet и обмен с памятью
 
 Проверьте PHY, обмен UDP через PS и PL и приём тестового файла в DDR.
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 46 | [PHY, MDIO и RGMII](projects/zynq-practice/07-ethernet-phy-mdio/README.md) | Практикум Zynq | 19, 25, 13, 31 |
-| 47 | [PS GEM и lwIP RAW](projects/zynq-practice/08-ps-gem-lwip-raw/README.md) | Практикум Zynq | 30, 42, 46 |
-| 48 | [ARP и UDP через RGMII](projects/rk7100/B14.md) | Пример RK7100 | 46, 47 |
-| 49 | [Ethernet в PL](projects/zynq-practice/09-pl-ethernet-dma/README.md) | Практикум Zynq | 43, 47, 31 |
-| 50 | [Сетевой этап после FSBL](projects/zynq-practice/10-network-stage-memory/README.md) | Практикум Zynq | 42, 47 |
-| 51 | [TFTP в DDR](projects/zynq-practice/11-tftp-ddr/README.md) | Практикум Zynq | 47, 50 |
+| 49 | [PHY, MDIO и RGMII](projects/zynq-practice/07-ethernet-phy-mdio/README.md) | Практикум Zynq | 19, 26, 13, 34 |
+| 50 | [PS GEM и lwIP RAW](projects/zynq-practice/08-ps-gem-lwip-raw/README.md) | Практикум Zynq | 33, 45, 49 |
+| 51 | [ARP и UDP через RGMII](projects/rk7100/B14.md) | Пример RK7100 | 49, 50 |
+| 52 | [Ethernet в PL](projects/zynq-practice/09-pl-ethernet-dma/README.md) | Практикум Zynq | 46, 50, 34 |
+| 53 | [Сетевой этап после FSBL](projects/zynq-practice/10-network-stage-memory/README.md) | Практикум Zynq | 45, 50 |
+| 54 | [TFTP в DDR](projects/zynq-practice/11-tftp-ddr/README.md) | Практикум Zynq | 50, 53 |
 
-### 7. GTX, Aurora и измерения
+### 8. GTX, Aurora и измерения
 
 Сравните физический канал, кодирование и полезную скорость. Подготовьте воспроизводимый отчёт.
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 52 | [GTX и счётчики IBERT](projects/rk7100/B11.md) | Пример RK7100 | 6 |
-| 53 | [Канал Aurora 8B/10B](projects/rk7100/B12.md) | Пример RK7100 | 52 |
-| 54 | [Канал Aurora 64B/66B](projects/rk7100/B13.md) | Пример RK7100 | 53 |
-| 55 | [UDP и интерфейс XGMII](projects/rk7100/B15.md) | Пример RK7100 | 54, 48 |
-| 56 | [Измерить узкое место тракта, а не только скорость линка](https://statura-v.github.io/put-samuraya/book.html#S47) | Глава | 37, 31 |
-| 57 | [Как измерить результат и передать проект коллеге](https://statura-v.github.io/put-samuraya/book.html#F12) | Основы | 31, 56 |
+| 55 | [GTX и счётчики IBERT](projects/rk7100/B11.md) | Пример RK7100 | 6 |
+| 56 | [Канал Aurora 8B/10B](projects/rk7100/B12.md) | Пример RK7100 | 55 |
+| 57 | [Канал Aurora 64B/66B](projects/rk7100/B13.md) | Пример RK7100 | 56 |
+| 58 | [UDP и интерфейс XGMII](projects/rk7100/B15.md) | Пример RK7100 | 57, 51 |
+| 59 | [Измерить узкое место тракта, а не только скорость линка](https://statura-v.github.io/put-samuraya/book.html#S47) | Глава | 40, 34 |
+| 60 | [Как измерить результат и передать проект коллеге](https://statura-v.github.io/put-samuraya/book.html#F12) | Основы | 34, 59 |
 
 ## Модуляция и ЦОС
 

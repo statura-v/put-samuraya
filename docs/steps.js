@@ -286,6 +286,22 @@ const phases = [
         "number": 18
       },
       {
+        "id": "c-ring",
+        "kind": "Задача",
+        "name": "C3. Кто владеет буфером",
+        "doc": "projects/c-basics/ring.md",
+        "goal": "Проверьте переходы от свободного буфера к записи, чтению и возврату.",
+        "result": "Проверены все пары состояний. При ошибке исходный владелец сохраняется.",
+        "command": "python check.py c-ring",
+        "needs": [
+          "S17",
+          "S19",
+          "S20"
+        ],
+        "track": "cpu",
+        "number": 19
+      },
+      {
         "id": "ipc",
         "kind": "Сквозной проект",
         "name": "Два процесса и общая память",
@@ -298,7 +314,7 @@ const phases = [
           "S23"
         ],
         "track": "cpu",
-        "number": 19
+        "number": 20
       }
     ]
   },
@@ -320,7 +336,7 @@ const phases = [
           "S11"
         ],
         "track": "cpu",
-        "number": 20
+        "number": 21
       },
       {
         "id": "S25",
@@ -334,7 +350,7 @@ const phases = [
           "S24"
         ],
         "track": "cpu",
-        "number": 21
+        "number": 22
       },
       {
         "id": "S42",
@@ -348,7 +364,7 @@ const phases = [
           "S21"
         ],
         "track": "cpu",
-        "number": 22
+        "number": 23
       },
       {
         "id": "S43",
@@ -363,7 +379,7 @@ const phases = [
           "S42"
         ],
         "track": "cpu",
-        "number": 23
+        "number": 24
       },
       {
         "id": "S44",
@@ -379,7 +395,7 @@ const phases = [
           "S43"
         ],
         "track": "cpu",
-        "number": 24
+        "number": 25
       },
       {
         "id": "S45",
@@ -395,7 +411,7 @@ const phases = [
           "S44"
         ],
         "track": "cpu",
-        "number": 25
+        "number": 26
       }
     ]
   },
@@ -418,7 +434,7 @@ const phases = [
           "S13"
         ],
         "track": "cpu",
-        "number": 26
+        "number": 27
       },
       {
         "id": "S27",
@@ -433,7 +449,7 @@ const phases = [
           "S26"
         ],
         "track": "cpu",
-        "number": 27
+        "number": 28
       },
       {
         "id": "S28",
@@ -448,7 +464,7 @@ const phases = [
           "S25"
         ],
         "track": "cpu",
-        "number": 28
+        "number": 29
       },
       {
         "id": "S29",
@@ -464,7 +480,7 @@ const phases = [
           "S28"
         ],
         "track": "cpu",
-        "number": 29
+        "number": 30
       },
       {
         "id": "S30",
@@ -480,7 +496,7 @@ const phases = [
           "S29"
         ],
         "track": "cpu",
-        "number": 30
+        "number": 31
       },
       {
         "id": "S32",
@@ -495,7 +511,7 @@ const phases = [
           "S30"
         ],
         "track": "cpu",
-        "number": 31
+        "number": 32
       },
       {
         "id": "S33",
@@ -510,7 +526,7 @@ const phases = [
           "S16"
         ],
         "track": "cpu",
-        "number": 32
+        "number": 33
       },
       {
         "id": "S35",
@@ -526,7 +542,7 @@ const phases = [
           "S33"
         ],
         "track": "cpu",
-        "number": 33
+        "number": 34
       },
       {
         "id": "S36",
@@ -541,7 +557,7 @@ const phases = [
           "S35"
         ],
         "track": "cpu",
-        "number": 34
+        "number": 35
       },
       {
         "id": "S37",
@@ -556,7 +572,7 @@ const phases = [
           "S36"
         ],
         "track": "cpu",
-        "number": 35
+        "number": 36
       }
     ]
   },
@@ -579,7 +595,7 @@ const phases = [
           "S32"
         ],
         "track": "cpu",
-        "number": 36
+        "number": 37
       },
       {
         "id": "S40",
@@ -593,7 +609,7 @@ const phases = [
           "S39"
         ],
         "track": "cpu",
-        "number": 37
+        "number": 38
       },
       {
         "id": "S41",
@@ -609,7 +625,7 @@ const phases = [
           "S40"
         ],
         "track": "cpu",
-        "number": 38
+        "number": 39
       },
       {
         "id": "R01",
@@ -625,7 +641,7 @@ const phases = [
           "S41"
         ],
         "track": "cpu",
-        "number": 39
+        "number": 40
       },
       {
         "id": "R02",
@@ -640,7 +656,7 @@ const phases = [
           "S11"
         ],
         "track": "cpu",
-        "number": 40
+        "number": 41
       },
       {
         "id": "R03",
@@ -656,7 +672,7 @@ const phases = [
           "S25"
         ],
         "track": "cpu",
-        "number": 41
+        "number": 42
       },
       {
         "id": "R04",
@@ -670,7 +686,7 @@ const phases = [
           "R03"
         ],
         "track": "cpu",
-        "number": 42
+        "number": 43
       },
       {
         "id": "R05",
@@ -685,7 +701,7 @@ const phases = [
           "S28"
         ],
         "track": "cpu",
-        "number": 43
+        "number": 44
       },
       {
         "id": "R06",
@@ -700,7 +716,7 @@ const phases = [
           "S35"
         ],
         "track": "cpu",
-        "number": 44
+        "number": 45
       },
       {
         "id": "R07",
@@ -714,7 +730,7 @@ const phases = [
           "R06"
         ],
         "track": "cpu",
-        "number": 45
+        "number": 46
       }
     ]
   },
@@ -1038,6 +1054,20 @@ const phases = [
         "number": 21
       },
       {
+        "id": "c-bits",
+        "kind": "Задача",
+        "name": "C1. Битовое поле регистра",
+        "doc": "projects/c-basics/bits.md",
+        "goal": "Измените режим, не затронув соседние биты 32-битного слова.",
+        "result": "Пройдены проверки всех восьми режимов и недопустимых значений.",
+        "command": "python check.py c-bits",
+        "needs": [
+          "S10"
+        ],
+        "track": "zynq",
+        "number": 22
+      },
+      {
         "id": "F07",
         "kind": "Основы",
         "name": "Zynq и управление периферией через AXI4-Lite",
@@ -1050,7 +1080,7 @@ const phases = [
           "S10"
         ],
         "track": "zynq",
-        "number": 22
+        "number": 23
       },
       {
         "id": "Z02",
@@ -1065,7 +1095,7 @@ const phases = [
           "F07"
         ],
         "track": "zynq",
-        "number": 23
+        "number": 24
       },
       {
         "id": "regs",
@@ -1079,7 +1109,7 @@ const phases = [
           "Z02"
         ],
         "track": "zynq",
-        "number": 24
+        "number": 25
       },
       {
         "id": "L01",
@@ -1094,7 +1124,44 @@ const phases = [
           "S04"
         ],
         "track": "zynq",
-        "number": 25
+        "number": 26
+      }
+    ]
+  },
+  {
+    "track": "zynq",
+    "label": "Zynq и ПЛИС",
+    "title": "Память RK-ZYNQ7100-F",
+    "target": "Сопоставьте eMMC и microSD с выводами платы. Проверьте границы чтения и разберите EEPROM на шине I²C.",
+    "steps": [
+      {
+        "id": "L14",
+        "kind": "Практикум Zynq",
+        "name": "eMMC и microSD",
+        "doc": "projects/zynq-practice/14-emmc/README.md",
+        "goal": "По схеме и данным Linux определить носитель и источник корневой файловой системы.",
+        "result": "Для каждого накопителя указаны контроллер и тип. Отдельно проверены источник загрузчика и границы чтения.",
+        "command": "",
+        "needs": [
+          "S04",
+          "Z00"
+        ],
+        "track": "zynq",
+        "number": 27
+      },
+      {
+        "id": "c-emmc",
+        "kind": "Задача",
+        "name": "C2. Границы чтения eMMC",
+        "doc": "projects/c-basics/emmc.md",
+        "goal": "Решите, помещается ли запрос в область логических блоков. Диск и плата не нужны.",
+        "result": "Проверены пустые запросы, последний блок и переполнение при сложении.",
+        "command": "python check.py emmc",
+        "needs": [
+          "L14"
+        ],
+        "track": "zynq",
+        "number": 28
       },
       {
         "id": "Z01",
@@ -1108,7 +1175,7 @@ const phases = [
           "Z00"
         ],
         "track": "zynq",
-        "number": 26
+        "number": 29
       },
       {
         "id": "B09",
@@ -1122,7 +1189,7 @@ const phases = [
           "Z01"
         ],
         "track": "zynq",
-        "number": 27
+        "number": 30
       },
       {
         "id": "L02",
@@ -1138,7 +1205,7 @@ const phases = [
           "B09"
         ],
         "track": "zynq",
-        "number": 28
+        "number": 31
       }
     ]
   },
@@ -1161,7 +1228,7 @@ const phases = [
           "S10"
         ],
         "track": "zynq",
-        "number": 29
+        "number": 32
       },
       {
         "id": "L03",
@@ -1177,7 +1244,7 @@ const phases = [
           "S31"
         ],
         "track": "zynq",
-        "number": 30
+        "number": 33
       },
       {
         "id": "S46",
@@ -1192,7 +1259,7 @@ const phases = [
           "S31"
         ],
         "track": "zynq",
-        "number": 31
+        "number": 34
       },
       {
         "id": "gpio",
@@ -1204,7 +1271,7 @@ const phases = [
         "command": "",
         "needs": [],
         "track": "zynq",
-        "number": 32
+        "number": 35
       },
       {
         "id": "mmio",
@@ -1218,7 +1285,7 @@ const phases = [
           "Z02"
         ],
         "track": "zynq",
-        "number": 33
+        "number": 36
       },
       {
         "id": "driver",
@@ -1232,7 +1299,7 @@ const phases = [
           "regs"
         ],
         "track": "zynq",
-        "number": 34
+        "number": 37
       },
       {
         "id": "registers",
@@ -1248,7 +1315,7 @@ const phases = [
           "S46"
         ],
         "track": "zynq",
-        "number": 35
+        "number": 38
       },
       {
         "id": "L12",
@@ -1262,7 +1329,7 @@ const phases = [
           "registers"
         ],
         "track": "zynq",
-        "number": 36
+        "number": 39
       }
     ]
   },
@@ -1285,7 +1352,7 @@ const phases = [
           "S09"
         ],
         "track": "zynq",
-        "number": 37
+        "number": 40
       },
       {
         "id": "F08",
@@ -1299,7 +1366,7 @@ const phases = [
           "S34"
         ],
         "track": "zynq",
-        "number": 38
+        "number": 41
       },
       {
         "id": "F09",
@@ -1311,7 +1378,7 @@ const phases = [
         "command": "",
         "needs": [],
         "track": "zynq",
-        "number": 39
+        "number": 42
       },
       {
         "id": "B10",
@@ -1325,7 +1392,7 @@ const phases = [
           "S34"
         ],
         "track": "zynq",
-        "number": 40
+        "number": 43
       },
       {
         "id": "L04",
@@ -1341,7 +1408,7 @@ const phases = [
           "F02"
         ],
         "track": "zynq",
-        "number": 41
+        "number": 44
       },
       {
         "id": "L05",
@@ -1355,7 +1422,7 @@ const phases = [
           "L04"
         ],
         "track": "zynq",
-        "number": 42
+        "number": 45
       },
       {
         "id": "L06",
@@ -1370,7 +1437,7 @@ const phases = [
           "F06"
         ],
         "track": "zynq",
-        "number": 43
+        "number": 46
       },
       {
         "id": "L13",
@@ -1385,7 +1452,7 @@ const phases = [
           "L12"
         ],
         "track": "zynq",
-        "number": 44
+        "number": 47
       },
       {
         "id": "dma",
@@ -1400,7 +1467,7 @@ const phases = [
           "L13"
         ],
         "track": "zynq",
-        "number": 45
+        "number": 48
       }
     ]
   },
@@ -1425,7 +1492,7 @@ const phases = [
           "S46"
         ],
         "track": "zynq",
-        "number": 46
+        "number": 49
       },
       {
         "id": "L08",
@@ -1441,7 +1508,7 @@ const phases = [
           "L07"
         ],
         "track": "zynq",
-        "number": 47
+        "number": 50
       },
       {
         "id": "B14",
@@ -1456,7 +1523,7 @@ const phases = [
           "L08"
         ],
         "track": "zynq",
-        "number": 48
+        "number": 51
       },
       {
         "id": "L09",
@@ -1472,7 +1539,7 @@ const phases = [
           "S46"
         ],
         "track": "zynq",
-        "number": 49
+        "number": 52
       },
       {
         "id": "L10",
@@ -1487,7 +1554,7 @@ const phases = [
           "L08"
         ],
         "track": "zynq",
-        "number": 50
+        "number": 53
       },
       {
         "id": "L11",
@@ -1502,7 +1569,7 @@ const phases = [
           "L10"
         ],
         "track": "zynq",
-        "number": 51
+        "number": 54
       }
     ]
   },
@@ -1524,7 +1591,7 @@ const phases = [
           "F05"
         ],
         "track": "zynq",
-        "number": 52
+        "number": 55
       },
       {
         "id": "B12",
@@ -1538,7 +1605,7 @@ const phases = [
           "B11"
         ],
         "track": "zynq",
-        "number": 53
+        "number": 56
       },
       {
         "id": "B13",
@@ -1552,7 +1619,7 @@ const phases = [
           "B12"
         ],
         "track": "zynq",
-        "number": 54
+        "number": 57
       },
       {
         "id": "B15",
@@ -1567,7 +1634,7 @@ const phases = [
           "B14"
         ],
         "track": "zynq",
-        "number": 55
+        "number": 58
       },
       {
         "id": "S47",
@@ -1582,7 +1649,7 @@ const phases = [
           "S46"
         ],
         "track": "zynq",
-        "number": 56
+        "number": 59
       },
       {
         "id": "F12",
@@ -1597,7 +1664,7 @@ const phases = [
           "S47"
         ],
         "track": "zynq",
-        "number": 57
+        "number": 60
       }
     ]
   },
