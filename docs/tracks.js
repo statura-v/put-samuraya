@@ -7,7 +7,6 @@ const idPattern = /^(embedded|rtl)\/([1-9]|1[0-6])$/;
 const format = n => String(n).padStart(2, "0");
 const practical = "https://github.com/statura-v/put-samuraya/tree/main/projects/first-board";
 const repo = location.protocol === "file:" ? "../projects/first-board/README.md" : practical;
-if (location.protocol === "file:") byId("home").href = "../../coding_teach/index.html";
 if (location.hostname === "127.0.0.1" && location.port === "8765" && location.pathname.startsWith("/hardware/")) byId("home").href = "/";
 const html = str => str.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 let records = {};

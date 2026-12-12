@@ -76,7 +76,7 @@ function refresh() {
 
 function linkFor(step) {
   if (/^[SF]\d{2}$/.test(step.id)) return "book.html#" + step.id;
-  if (step.doc.startsWith("projects/") && step.doc.endsWith(".md")) return "labs.html#" + step.id;
+  if (step.lab) return "labs.html#" + step.id;
   if (!local) return github + step.doc;
   if (!step.doc.includes(".md")) return "../" + step.doc;
   return course + "lesson-" + step.id;
@@ -95,6 +95,15 @@ function select(step, open = true) {
     button.textContent = (prereq.track === track ? prereq.number + ". " : "") + prereq.name;
     button.addEventListener("click", () => navigate(prereq));
     byId("needs").append(button);
+  }
+  byId("review").hidden = !step.background.length;
+  byId("review-links").replaceChildren();
+  for (const id of step.background) {
+    const other = lookup.get(id);
+    const link = document.createElement("a");
+    link.href = linkFor(other);
+    link.textContent = id+" · "+other.name;
+    byId("review-links").append(link);
   }
   byId("goal").textContent = step.goal;
   byId("test").hidden = !step.command;

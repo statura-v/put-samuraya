@@ -105,6 +105,8 @@ progress::-moz-progress-bar { background: var(--green) }
 .turns button:disabled { visibility: hidden }
 #needs { gap: 6px; align-items: start; flex-direction: column }
 #needs button { text-align: left; font-weight: 500 }
+#review-links { display:grid; gap:5px; font-size:14px }
+#review-links a { color:var(--green) }
 #goal, #result { overflow-wrap: anywhere; font-size: 15px; line-height: 1.45 }
 #goal a, #result a { display: inline }
 #title { overflow-wrap: anywhere }

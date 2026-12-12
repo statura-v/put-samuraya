@@ -3,6 +3,11 @@
 .tiles a[data-done] .code,#list a[data-done] .code {background:var(--wash);color:var(--teal)}
 a[data-done] .code::after {content:" ✓";font-weight:700}
 .all {font-weight:680}
+#prepare {padding:10px 16px; margin:0 0 20px; border-left:4px solid var(--teal); background:var(--wash);font-size:15px}
+#prepare div {display:flex;flex-wrap:wrap;column-gap:16px;row-gap:5px;margin:6px 0}
+#prepare a,#prepare code {overflow-wrap:anywhere;max-width:100%}
+#prepare code {color:var(--ink);font-weight:600}
+#prepare button {color:var(--teal);font-weight:650;text-decoration:underline}
 #start {font-size:17px;line-height:1.55;max-width:70ch}
 #empty {color:var(--muted)}
 #heading {font-size:clamp(29px,3.8vw,46px)}

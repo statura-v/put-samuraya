@@ -15,6 +15,9 @@ ONE = NEG * 8
 LETTER_A = ZERO + ONE + ZERO * 5 + ONE
 BINARY_PAYLOAD = b"\x00\xff\x80\x01"
 BINARY_IQ = ZERO * 8 + ONE * 8 + ONE + ZERO * 7 + ZERO * 7 + ONE
+# Move a single 1 through every bit position, including the middle of a byte.
+WALKING_BIT = bytes.fromhex("80 40 20 10 08 04 02 01")
+WALKING_IQ = b"".join(ZERO * k + ONE + ZERO * (7 - k) for k in range(8))
 
 
 class TransmitterTests(unittest.TestCase):
@@ -24,10 +27,13 @@ class TransmitterTests(unittest.TestCase):
         self.assertEqual(actual, LETTER_A)
 
     def test_empty_payload(self):
-        self.assertEqual(modulate(b""), b"")
+        actual = modulate(b"")
+        self.assertIsInstance(actual, bytes)
+        self.assertEqual(actual, b"")
 
     def test_bit_order_across_byte_boundaries(self):
         self.assertEqual(modulate(BINARY_PAYLOAD), BINARY_IQ)
+        self.assertEqual(modulate(WALKING_BIT), WALKING_IQ)
 
     def test_repeated_symbols_keep_their_full_duration(self):
         self.assertEqual(modulate(b"\xff" * 17), ONE * (8 * 17))
@@ -42,10 +48,13 @@ class ReceiverTests(unittest.TestCase):
     def test_empty_recording(self):
         for window in (1, 8):
             with self.subTest(window=window):
-                self.assertEqual(demodulate(b"", decision_samples=window), b"")
+                actual = demodulate(b"", decision_samples=window)
+                self.assertIsInstance(actual, bytes)
+                self.assertEqual(actual, b"")
 
     def test_multi_byte_recording(self):
         self.assertEqual(demodulate(BINARY_IQ), BINARY_PAYLOAD)
+        self.assertEqual(demodulate(WALKING_IQ), WALKING_BIT)
 
     def test_one_wrong_sample_per_symbol(self):
         capture = (NEG + 7 * POS) * 8
@@ -55,6 +64,7 @@ class ReceiverTests(unittest.TestCase):
     def test_zero_sum_decodes_as_zero(self):
         self.assertEqual(demodulate(bytes(256)), b"\x00")
         self.assertEqual(demodulate((NEG * 4 + POS * 4) * 8), b"\x00")
+        self.assertEqual(demodulate(struct.pack("<hh", 0, -32768) * 64), b"\x00")
 
     def test_window_keeps_symbol_spacing(self):
         # Nonzero Q makes an accidental swap of I and Q visible.
@@ -78,6 +88,11 @@ class ReceiverTests(unittest.TestCase):
         maximum = struct.pack("<hh", 32767, -32768)
         capture = (small * 7 + minimum) * 4 + maximum * 32
         self.assertEqual(demodulate(capture), b"\xf0")
+        # Sum is -1. Truncating the mean to an integer would give 0.
+        close = (maximum + minimum + bytes(6 * 4)) * 8
+        for window in (2, 8):
+            with self.subTest(window=window):
+                self.assertEqual(demodulate(close, decision_samples=window), b"\xff")
 
     def test_invalid_window(self):
         for window in (-1, 0, 9, 256):
@@ -100,7 +115,9 @@ class BitErrorsTests(unittest.TestCase):
     def test_equal_messages(self):
         for message in (b"", b"\xff", bytes(range(256))):
             with self.subTest(size=len(message)):
-                self.assertEqual(bit_errors(message, message), 0)
+                result = bit_errors(message, message)
+                self.assertIs(type(result), int)
+                self.assertEqual(result, 0)
 
     def test_one_bit_in_each_position(self):
         for mask in (1, 2, 4, 8, 16, 32, 64, 128):
@@ -110,9 +127,13 @@ class BitErrorsTests(unittest.TestCase):
 
     def test_many_different_bits(self):
         self.assertEqual(bit_errors(b"\x55" * 256, b"\xaa" * 256), 2048)
+        original = bytes.fromhex("00 55 80 ff")
+        received = bytes.fromhex("81 55 00 0f")
+        self.assertEqual(bit_errors(original, received), 2 + 0 + 1 + 4)
+        self.assertEqual(bit_errors(received, original), 2 + 0 + 1 + 4)
 
     def test_unequal_lengths(self):
-        for short, long in ((b"", b"\x00"), (b"abc", b"abc\x00")):
+        for short, long in ((b"", b"\x00"), (b"abc", b"abc\x00"), (b"\xf0", b"\x0f\xff")):
             with self.subTest(size=len(short)):
                 with self.assertRaises(ValueError):
                     bit_errors(short, long)

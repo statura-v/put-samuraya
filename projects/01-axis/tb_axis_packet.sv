@@ -53,8 +53,8 @@ module tb_axis_packet;
         check_word(expected, last, 1);
     endtask
 
-    task automatic check_idle;
-        tready = 1;
+    task automatic check_idle(input bit ready = 1);
+        tready = ready;
         @(posedge clk);
         if ({tvalid, tlast} !== 2'b00)
             $fatal(1, "Expected an idle source");
@@ -146,6 +146,28 @@ module tb_axis_packet;
         rst_n = 1;
         check_idle();
 
+        // A ready receiver cannot turn a zero-length command into a packet.
+        tready = 1;
+        launch(8'hD1, 0);
+        check_idle(0);
+        check_idle();
+
+        // Drop a partially transferred packet even if the receiver is ready.
+        launch(8'h48, 4);
+        take_byte(8'h48, 0, 0);
+        rst_n = 0;
+        tready = 1;
+        @(negedge clk);
+        rst_n = 1;
+        check_idle(0);
+
+        // An idle source also clears its flags when ready falls after TLAST.
+        launch(8'hE1, 2);
+        take_byte(8'hE1, 0, 0);
+        take_byte(8'hE2, 1, 0);
+        check_idle(0);
+        check_idle();
+
         if ($test$plusargs("CHECK_STEP")) begin
             step = 3;
             launch(8'hFE, 3);
@@ -175,6 +197,30 @@ module tb_axis_packet;
             take_byte(8'h55, 0, 0);
             take_byte(8'hD5, 0, 0);
             take_byte(8'h55, 1, 1);
+            check_idle();
+
+            // A rejected command must not overwrite the step of an active packet.
+            step = 8'h25;
+            launch(8'hE8, 3);
+            first_byte = 8'h11;
+            length = 2;
+            step = 8'h06;
+            start = 1;
+            check_word(8'hE8, 0, 0);
+            start = 0;
+            take_byte(8'hE8, 0, 0);
+            take_byte(8'h0D, 0, 0);
+            take_byte(8'h32, 1, 1);
+            check_idle(0);
+
+            // Check every possible step, including bits absent in small examples.
+            for (int delta = 0; delta < 256; delta++) begin
+                step = delta[7:0];
+                launch(8'hA6, 2);
+                step = ~step;
+                take_byte(8'hA6, 0, 0);
+                take_byte(8'hA6 + delta[7:0], 1, 0);
+            end
             check_idle();
             $display("PASS step");
         end

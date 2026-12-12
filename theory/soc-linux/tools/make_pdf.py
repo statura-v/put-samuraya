@@ -165,8 +165,11 @@ def make_parts(root):
             for key in keys) + "</ol></div>"
     board = ("<p>Выберите работу, чтобы открыть её в браузере. Для занятий без сети в скачанном "
              "сборнике откройте docs/labs.html. В самом PDF далее приведена " + ref("emmc","работа по eMMC") + ".</p>"
-             + "<h2>Подготовка</h2>" + task_list(["Z00", "Z01", "Z02"])
-             + "<h2>Лабораторные работы</h2>" + task_list([f"L{i:02}" for i in range(1, 19)]))
+             + "<h2>Три вводных задания и восемнадцать лабораторных</h2>"
+               "<p>Коды работ постоянны. Идите по списку сверху вниз. Модели для ПК находятся "
+               "в projects/zynq-practice/practice.py. Для L07 нужен декодер на C. "
+               "Проверка модели не заменяет симуляцию и измерения на плате.</p>"
+             + task_list([key for key in tasks if re.fullmatch(r"[LZ]\d\d", key)], commands=True))
     parts.append(Part("labs", "18 работ для Zynq-7100", "ПРАКТИКУМ  /  ПЛАТА", board, level=1))
     emmc = root / tasks["L14"]["doc"]
     title, body = split_title(read(emmc))
@@ -179,8 +182,12 @@ def make_parts(root):
                   + "<h2>С чего начать</h2><p>Откройте условие, найдите файл для работы и "
                     "запустите указанную команду из корня скачанного сборника. Пока в функции заглушка, "
                     "проверка ожидаемо завершается ошибкой. После решения сравните фактический результат с ожидаемым.</p>")
+    code_tasks += ("<h2>Сквозные проекты</h2>" + task_list(["registers", "ipc", "dma", "check", "ad9361"])
+                   + '<p>Если только начинаете, выберите '
+                     '<a href="https://statura-v.github.io/put-samuraya/tracks.html#embedded">практику на C</a>'
+                     ' или <a href="https://statura-v.github.io/put-samuraya/tracks.html#rtl">первые схемы RTL</a>.</p>')
     parts.append(Part("code", "Задачи с автопроверкой", "ПРАКТИКУМ  /  КОД", code_tasks, level=1))
-    examples = ("<h2>RK-ZYNQ7100-F</h2>" + task_list([f"B{i:02}" for i in range(1, 16)])
+    examples = ("<h2>RK-ZYNQ7100-F</h2>" + task_list([k for k in tasks if re.fullmatch(r"B\d\d", k)])
                 + "<h2>Rockchip RK3568</h2>" + task_list([f"R{i:02}" for i in range(1, 8)]))
     parts.append(Part("boards", "Практикумы для плат", "ПРАКТИКУМ  /  ПРИМЕРЫ", examples, level=1))
     projects = course / "PROJECTS.md"
@@ -315,7 +322,7 @@ def populate_nav(parts, chaps, pages):
 def render(browser_page, parts):
     starts_group = {"c01", "f01", "p1", "ex0"}
     def section(p):
-        flow = bool(re.fullmatch(r"(?:[cfp]|ex)\d+", p.key)) or p.key in ("library", "code")
+        flow = bool(re.fullmatch(r"(?:[cfp]|ex)\d+", p.key)) or p.key == "library"
         cls = "flow" if flow and p.key not in starts_group else ""
         if p.key=="reading": cls += " reading"
         if p.key=="c05": cls += " boot-protocol"

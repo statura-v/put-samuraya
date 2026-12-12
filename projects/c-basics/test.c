@@ -24,6 +24,8 @@ static void bits(void)
         uint32_t word = 0x800000bfu;
         CHECK(set_mode(&word, mode));
         CHECK(word == values[mode]);
+        CHECK(set_mode(&word, mode));
+        CHECK(word == values[mode]);
     }
     uint32_t word = UINT32_MAX;
     CHECK(set_mode(&word, 0));
@@ -35,6 +37,15 @@ static void bits(void)
     word = 0;
     CHECK(set_mode(&word, 5));
     CHECK(word == 0x50);
+    word = UINT32_C(0xa5365a59);
+    CHECK(set_mode(&word, 2));
+    CHECK(word == UINT32_C(0xa5365a29));
+    const uint32_t invalid[] = {8, 0x100, 0x10001, UINT32_MAX};
+    for (size_t i = 0; i < sizeof invalid / sizeof invalid[0]; i++) {
+        word = UINT32_C(0x2468ace9);
+        CHECK(!set_mode(&word, invalid[i]));
+        CHECK(word == UINT32_C(0x2468ace9));
+    }
 }
 
 static void emmc(void)
@@ -48,11 +59,24 @@ static void emmc(void)
     CHECK(!blocks_fit(8, 9, 0));
     CHECK(blocks_fit(0, 0, 0));
     CHECK(!blocks_fit(0, 0, 1));
+    CHECK(!blocks_fit(0, 1, 0));
+    CHECK(!blocks_fit(1, 3, 1));
+    CHECK(blocks_fit(6, 4, 2));
+    CHECK(!blocks_fit(6, 4, 3));
     CHECK(!blocks_fit(16, UINT64_MAX, 2));
     CHECK(!blocks_fit(16, 1, UINT64_MAX));
     CHECK(blocks_fit(UINT64_MAX, UINT64_MAX - 1, 1));
     CHECK(!blocks_fit(UINT64_MAX, UINT64_MAX - 1, 2));
     CHECK(blocks_fit(UINT64_C(1) << 34, UINT64_C(1) << 33, 512));
+    const uint64_t boundary = UINT64_C(1) << 32;
+    CHECK(!blocks_fit(8, boundary, 1));
+    CHECK(!blocks_fit(8, 1, boundary));
+    CHECK(blocks_fit(boundary + 1, boundary, 1));
+    CHECK(!blocks_fit(boundary + 1, boundary, 2));
+    CHECK(blocks_fit(UINT64_MAX, 0, UINT64_MAX));
+    CHECK(!blocks_fit(UINT64_MAX, 1, UINT64_MAX));
+    CHECK(blocks_fit(UINT64_MAX, UINT64_MAX, 0));
+    CHECK(!blocks_fit(UINT64_MAX, UINT64_MAX, 1));
 }
 
 static void ring(void)
@@ -77,6 +101,28 @@ static void ring(void)
     state = (enum slot_state)7;
     CHECK(!move_slot(&state, FREE));
     CHECK(state == (enum slot_state)7);
+    const enum slot_state invalid[] = {(enum slot_state)4, (enum slot_state)-1};
+    for (size_t k = 0; k < sizeof invalid / sizeof invalid[0]; k++) {
+        for (int i = 0; i < 4; i++) {
+            state = (enum slot_state)i;
+            CHECK(!move_slot(&state, invalid[k]));
+            CHECK(state == (enum slot_state)i);
+            state = invalid[k];
+            CHECK(!move_slot(&state, (enum slot_state)i));
+            CHECK(state == invalid[k]);
+        }
+    }
+    /* Reuse the same object. A rejected request must not disrupt its cycle. */
+    state = FREE;
+    for (unsigned round = 0; round < 2; round++) {
+        CHECK(move_slot(&state, WRITING));
+        CHECK(move_slot(&state, READY));
+        CHECK(move_slot(&state, READING));
+        CHECK(!move_slot(&state, WRITING));
+        CHECK(state == READING);
+        CHECK(move_slot(&state, FREE));
+        CHECK(state == FREE);
+    }
 }
 
 int main(int argc, char **argv)

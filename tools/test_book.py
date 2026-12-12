@@ -172,12 +172,23 @@ def check_catalog(page):
         if (!tiles.includes(id) || !article.innerText.trim() || get("lesson").hidden ||
             get("route").hash !== "#" + id || active.id !== id)
           throw Error("Cannot open " + id);
+        const links = [...get("prepare").querySelectorAll("a")];
+        const expectedLinks = active.needs.concat(active.background);
+        if (expectedLinks.some(id => !links.some(a => a.hash === "#"+id)))
+          throw Error("Incorrect reading list in " + id);
+        if (board.includes(active) && id!=="L07" && !get("prepare").querySelector("button"))
+          throw Error("Missing model shortcut in " + id);
+        if (active.command && get("prepare").querySelector("code")?.textContent !== active.command)
+          throw Error("Command missing in " + id);
         if (document.documentElement.scrollWidth > innerWidth + 1)
           throw Error("Horizontal overflow in " + id);
         for (const a of article.querySelectorAll("a[href^='#']")) {
           if (!expected.includes(a.hash.slice(1))) throw Error("Missing " + a.hash + " in " + id);
         }
       }
+      const expectedBoard = "Z00 L01 Z02 L14 Z01 L02 L03 L04 L05 L06 L07 L08 L09 L10 L11 L12 L13 L15 L16 L17 L18";
+      if (board.map(s=>s.id).join(" ") !== expectedBoard)
+        throw Error("Check the order against the board handbook");
       history.replaceState(null, "", location.pathname);
       render();
       return tiles.length;

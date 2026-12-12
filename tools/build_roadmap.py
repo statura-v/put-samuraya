@@ -36,23 +36,23 @@ PHASES = [
      "S39 S40 S41 R01 R02 R03 R04 R05 R06 R07"),
 
     ("zynq", "Регистры и схемы на ПЛИС", "Проверьте сигнал на фронте такта, измерьте период и задержку. Исследуйте память и два варианта FIFO.",
-     "F01 B01 B02 B03 B04 F05 B05 B06 B07 B08 F06"),
+     "F01 B01 B02 F05 B04 B05 B06 B07 B08 F06 B03"),
     ("zynq", "AXI и источник пакета", "Свяжите PS и PL. Проверьте источник с паузами в симуляторе.",
      "S08 S09 F02 source step"),
     ("zynq", "Загрузка и регистровый блок Zynq", "Проверьте паспорт платы и карту XSA. Соберите FSBL и испытайте собственный IP.",
-     "S04 S07 Z00 S10 xsa c-bits F07 Z02 regs L01"),
+     "S04 S10 Z00 xsa L01 c-bits F07 Z02 regs S07"),
     ("zynq", "Память RK-ZYNQ7100-F", "Сопоставьте eMMC и microSD с выводами платы. Проверьте границы чтения и разберите EEPROM на шине I²C.",
      "L14 c-emmc Z01 B09 L02"),
     ("zynq", "Управление и прерывания", "Сопоставьте команду, запись в регистр, линию IRQ и обработку события.",
-     "S31 L03 S46 gpio mmio driver registers L12"),
+     "S31 L03 S46 gpio mmio"),
     ("zynq", "DMA и очереди", "Настройте перенос в DDR, проверьте дескрипторы и исследуйте смену тактового домена.",
-     "S34 F08 F09 B10 L04 L05 L06 L13 dma"),
+     "S34 F08 S47 B10 L04 L05 L06"),
     ("zynq", "Ethernet и обмен с памятью", "Проверьте PHY, обмен UDP через PS и PL и приём тестового файла в DDR.",
      "L07 L08 B14 L09 L10 L11"),
-    ("zynq", "Два ядра, поток и фильтр", "Передайте блок между ядрами, разберите кадр и проверьте фильтр до сквозного опыта.",
-     "L15 L16 L17 L18"),
+    ("zynq", "Linux, два ядра и обработка потока", "Проверьте драйвер, передайте блок между ядрами и подготовьте фильтр к сквозному опыту.",
+     "F09 driver registers L12 L13 dma L15 L16 L17 L18"),
     ("zynq", "GTX, Aurora и измерения", "Сравните физический канал, кодирование и полезную скорость. Подготовьте воспроизводимый отчёт.",
-     "B11 B12 B13 B15 S47 F12"),
+     "B11 B12 B13 B15 F12"),
 
     ("dsp", "Символы и приём BPSK", "Начните с байта и сигнала I/Q. Проверьте передатчик и приёмник независимо и оцените долю ошибок.",
      "F03 tx F04 rx ber"),
@@ -74,24 +74,25 @@ REQUIRES = {
     "F13": "F03 F04", "qpsk": "F13", "F14": "F13", "pilot": "F14",
     "F15": "F13", "qam": "F15", "F16": "F04 F15", "decision": "F16",
     "F17": "F11 F14 F16", "ofdm": "F17", "F18": "F17", "prefix": "F18",
-    "c-bits": "S10", "c-ring": "S17 S19 S20", "L14": "S04 Z00", "c-emmc": "L14",
-    "L15": "L05 L12", "L16": "L06 L09", "L17": "L04 L06", "L18": "L09 L13 L16 L17",
-    "B01": "F01", "B02": "B01", "B03": "B02", "B04": "F01", "F05": "B04",
+    "c-bits": "S10 S11", "c-ring": "S17 S19 S20", "L14": "S04 Z00 S02 S05", "c-emmc": "L14",
+    "L15": "L05 L12 c-ring S19 S35", "L16": "F02 L06 L09", "L17": "F05 L04 L06 F11 F17",
+    "L18": "L09 L13 L16 L17 S47",
+    "B01": "F01", "B02": "B01", "B03": "B02 F06", "B04": "F05", "F05": "F01",
     "B05": "F01", "B06": "B05", "B07": "B05", "B08": "B07", "F06": "F05 B08",
     "S08": "F01", "F02": "F01 S08", "source": "F02", "step": "source", "tx": "F03", "F04": "F03",
     "rx": "F04", "ber": "F04", "check": "step tx rx ber", "F11": "F04",
-    "Z00": "S04 S09", "xsa": "Z00 S10", "F07": "S09 S10", "Z02": "Z00 F07",
-    "regs": "Z02", "ipc": "S20 S23", "L01": "Z00 S04 S42", "Z01": "Z00",
-    "B09": "Z01", "L02": "L01 Z01 B09", "gpio": "S26", "mmio": "S26 Z02",
+    "Z00": "S04 S09 S10 S01", "xsa": "Z00 S10", "F07": "S09 S10", "Z02": "Z00 c-bits F07",
+    "regs": "Z02", "ipc": "S20 S23 c-ring", "L01": "Z00 S04 xsa S03 S42", "Z01": "Z00 S02 S11",
+    "B09": "Z01", "L02": "L01 Z01 B09", "gpio": "S10 S26", "mmio": "S26 Z02",
     "L03": "L01 Z02 S31", "driver": "regs S29 S32", "registers": "S27 L03 driver S46",
-    "L12": "registers S30 S32", "F08": "S33 S34", "F09": "S24 S36",
-    "budget": "S38", "B10": "S34", "L04": "Z02 L03 F02 S35",
-    "L05": "L04 S38", "L06": "L05 F06", "L13": "L05 L12 S37",
-    "dma": "L06 L13 budget", "L07": "Z00 L01 S09 S46", "L08": "L03 L05 L07 S38",
+    "L12": "registers S28 S30 S32", "F08": "S33 S34", "F09": "F08 S24 S36",
+    "budget": "S38", "B10": "F07 S34 S02", "L04": "Z02 L03 F02 F08 S33 S35",
+    "L05": "L04 F08 S36", "L06": "L04 F06", "L13": "L05 L12 F09 S36 S37",
+    "dma": "L06 L13 budget", "L07": "Z00 L01 S09 S46 c-bits", "L08": "L03 L07 S47 S38",
     "B14": "L07 L08", "L09": "L06 L08 S46", "L10": "L05 L08 S42", "L11": "L08 L10",
     "R01": "S06 S39 S41", "R02": "R01 S11", "R03": "R01 S24 S25",
     "R04": "R03 L07", "R05": "R04 S28", "R06": "R05 S35", "R07": "R06 L11",
-    "B11": "F05", "B12": "B11", "B13": "B12", "B15": "B13 B14",
+    "B11": "F05", "B12": "step F06", "B13": "B12", "B15": "B13 B14",
     "F10": "F04 S38", "F12": "S46 S47", "ad9361": "check dma F10 F12",
 }
 
@@ -102,6 +103,11 @@ def read(path):
 def plain(line):
     line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
     return re.sub(r"[*\x60]", "", line).strip()
+
+
+def is_lab(path):
+    return (path.startswith("projects/") and path.endswith(".md")
+            or "PROJECTS.md#" in path or path == "CHECK.md")
 
 
 def catalogue():
@@ -139,7 +145,7 @@ def catalogue():
             r"^\| \[([Z]?\d\d)\. (.*?)\]\(([^)]+)\) \| (.*?) \| (.*?) \|$", read(base / "README.md"), re.M):
         key = code if code.startswith("Z") else "L" + code
         add(key, "Подготовка Zynq" if key.startswith("Z") else "Практикум Zynq",
-            name, base / path, task, result, "python check.py phy" if key == "L07" else "")
+            name, base / path, task, result, "python check.py " + key)
 
     for folder, prefix, kind in [("rk7100", "B", "Пример RK7100"), ("rk3568", "R", "Rockchip")]:
         for path in sorted((ROOT / "projects" / folder).glob(prefix + "[0-9][0-9].md")):
@@ -190,7 +196,9 @@ def ordered():
                 raise FileNotFoundError(card["doc"])
             visited.add(key)
             counters[track] += 1
-            items.append(dict(card, track=track, needs=needs, number=counters[track]))
+            background = [k for k in card["needs"] if k not in needs]
+            items.append(dict(card, track=track, needs=needs, background=background,
+                              lab=is_lab(card["doc"]), number=counters[track]))
         phases.append(dict(track=track, label=TRACKS[track], title=title, target=target, steps=items))
     return phases
 
@@ -204,7 +212,7 @@ def markdown(phases):
         "[Журнал](theory/soc-linux/PROGRESS.md) · [Общий опыт](CHECK.md)",
         "",
         "Выберите направление. Номера шагов, связи между уроками и прогресс у каждого направления свои. "
-        "В столбце «Сначала» указаны темы, которые пригодятся в работе. "
+        "В столбце «Сначала» указаны шаги выбранного направления. Ссылки на другие направления даны для повторения. "
         "На странице главы можно изменить условия опыта и ответить на три вопроса. После проверки доступны объяснения и повторная попытка.",
         "",
         "Для работы без сети откройте [карту](docs/index.html) или [книгу](docs/book.html) в скачанном репозитории. "
@@ -225,6 +233,8 @@ def markdown(phases):
             for s in phase["steps"]:
                 prior = ", ".join(str(steps[k]["number"]) if track != "extra" else steps[k]["name"]
                                   for k in s["needs"]) or "—"
+                if s["background"]:
+                    prior += " · " + ", ".join(f'[{k}]({steps[k]["doc"]})' for k in s["background"])
                 title = s["name"].replace("|", r"\|")
                 url = f"https://statura-v.github.io/put-samuraya/book.html#{s['id']}" if s in lessons else s["doc"]
                 lines.append(f"| {s['number']} | [{title}]({url}) | {s['kind']} | {prior} |")
@@ -282,9 +292,16 @@ def main():
         if set(chapters) != expected:
             raise ValueError("Web reader and roadmap have different sets of chapters")
         labs = js_data(ROOT, "labs.js", "labs")
-        lab_ids = {s["id"] for s in items if s["doc"].startswith("projects/") and s["doc"].endswith(".md")}
+        lab_ids = {s["id"] for s in items if s["lab"]}
         if set(labs) != lab_ids:
             raise ValueError("Lab catalogue and roadmap disagree")
+        tests = read(ROOT / "projects/zynq-practice/test_models.py")
+        for s in items:
+            code = s["id"]
+            if not re.fullmatch(r"[LZ]\d\d", code) or code == "L07":
+                continue
+            if f'def test_{code}(' not in tests or s["command"] not in labs[code]:
+                raise ValueError(f"{code}: missing model test or launch instructions")
         for key, body in {**chapters, **labs}.items():
             for dest, anchor in re.findall(r'<a href="(book\.html|labs\.html)?#([^"]+)"', body):
                 is_book = dest == "book.html" if dest else key in chapters

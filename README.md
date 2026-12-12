@@ -28,6 +28,10 @@ QPSK и QAM задают, как биты превращаются в точки
 
 ## Задачи для RK-ZYNQ7100-F
 
+**Первое занятие без платы.** Откройте [паспорт стенда Z00](https://statura-v.github.io/put-samuraya/labs.html#Z00). Нарисуйте окно регистров, напишите `has_register` в [practice.py](projects/zynq-practice/practice.py) и запустите `python check.py Z00` из корня сборника. В конце страницы нажмите «Далее». Карта подскажет, когда переходить от модели к симуляции и что сверить на плате.
+
+[Проверить последний такт DMA](https://statura-v.github.io/put-samuraya/labs.html#L04) · [Найти границу EEPROM](https://statura-v.github.io/put-samuraya/labs.html#Z01) · [Собрать сквозной проект](https://statura-v.github.io/put-samuraya/labs.html#registers)
+
 [Открыть все лабораторные работы для Zynq-7100](projects/zynq-practice/README.md) · [Примеры под вашу плату](projects/rk7100/README.md) · [Практикум на C](projects/c-basics/README.md)
 
 - [eMMC и microSD](projects/zynq-practice/14-emmc/README.md) — найдите оба накопителя на схеме и определите, с какого из них Linux читает корневую файловую систему. Для [проверки диапазона блоков](projects/c-basics/emmc.md) запустите `python check.py emmc`.
@@ -82,6 +86,10 @@ QPSK и QAM задают, как биты превращаются в точки
 |---|---|
 | Посмотреть список проверок | `python check.py` |
 | Проверить скачанные материалы до начала занятий | `python check.py materials` |
+| Проверить свою модель Zynq по коду занятия, например eMMC | `python check.py L14` |
+| Проверить все 20 моделей Zynq на Python | `python check.py zynq-models` |
+| Проверить декодер PHY на C | `python check.py L07` |
+| Сверить только исходные наборы данных Zynq | `python check.py zynq-data` |
 | Проверить своё решение, например передатчик BPSK | `python check.py 3` |
 
 Номера 1–5 в командах относятся к задачам по программированию. У шагов на карте своя нумерация.

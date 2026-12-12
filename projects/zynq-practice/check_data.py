@@ -60,11 +60,14 @@ class FixtureTests(unittest.TestCase):
             if r["expected_outcome"] == "PASS":
                 size = int(r["length_bytes"])
                 self.assertEqual(int(r["expected_beats"]), (size + 3) // 4)
-                self.assertEqual(bin(int(r["last_keep_hex"], 16)).count("1"), (size - 1) % 4 + 1)
+                self.assertEqual(int(r["last_keep_hex"], 16), (15, 1, 3, 7)[size % 4])
+                self.assertEqual(int(r["last_byte_hex"], 16), (int(r["seed_hex"], 16)+size-1) % 256)
 
     def test_fragments(self):
         totals = defaultdict(int)
         for r in rows(5, "packet_cases"):
+            self.assertEqual(int(r["bd_index"]), (int(r["start_index"])+int(r["fragment"])) % 8)
+            self.assertEqual(r["rxsof"] == "1", r["fragment"] == "0")
             totals[r["case"]] += int(r["actual_bytes"])
             self.assertLessEqual(int(r["actual_bytes"]), int(r["capacity_bytes"]))
             if r["rxeof"] == "1":
@@ -92,11 +95,22 @@ class FixtureTests(unittest.TestCase):
 
     def test_ethernet_bytes(self):
         frames = defaultdict(bytearray)
+        finished = set()
         for r in rows(9, "axis_beats"):
+            self.assertNotIn(r["seq"], finished)
+            self.assertEqual(int(r["beat"]), len(frames[r["seq"]]) // 4)
             word = int(r["tdata_hex"], 16).to_bytes(4, "little")
             keep = int(r["tkeep_hex"], 16)
+            self.assertIn(r["tlast"], ("0", "1"))
+            if r["tlast"] == "1":
+                self.assertIn(keep, (1, 3, 7, 15))
+                finished.add(r["seq"])
+            else:
+                self.assertEqual(keep, 15)
             frames[r["seq"]].extend(byte for i, byte in enumerate(word) if keep & (1 << i))
         for r in rows(9, "frames"):
+            self.assertIn(r["seq"], finished)
+            self.assertEqual(len(frames[r["seq"]]), int(r["bytes_no_fcs"]))
             self.assertEqual(frames.pop(r["seq"]), bytes.fromhex(r["frame_hex"]))
         self.assertFalse(frames)
 
@@ -114,7 +128,7 @@ class FixtureTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), r["sha256"])
 
     def test_linux_vectors(self):
-        for n in (12, 13):
+        for n in (11, 12, 13):
             with self.subTest(lab=n):
                 subprocess.run([sys.executable, "-E", fixtures(n) / "check_fixtures.py"], check=True)
 

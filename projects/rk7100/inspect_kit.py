@@ -7,10 +7,13 @@ import xml.etree.ElementTree as ET
 
 
 def main():
+    manifest = json.loads(Path(__file__).with_name("kit.json").read_text(encoding="utf-8"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="directory containing 1_led_flash")
+    parser.add_argument("--only", choices=manifest, help="check a single example folder")
     args = parser.parse_args()
-    manifest = json.loads(Path(__file__).with_name("kit.json").read_text(encoding="utf-8"))
+    if args.only:
+        manifest = {args.only: manifest[args.only]}
     errors = []
     projects = 0
     for folder, files in manifest.items():
@@ -31,7 +34,8 @@ def main():
                     errors.append(f"{folder}/{name}: {exc}")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"PASS: {len(manifest)} example folders, {projects} Vivado projects. Checked file presence, size and part only.")
+    print(f"PASS: {len(manifest)} example folder(s), {projects} Vivado project(s). "
+          "Checked file presence, size and part only.")
 
 
 if __name__ == "__main__":

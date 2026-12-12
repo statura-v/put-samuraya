@@ -100,6 +100,7 @@ def main() -> None:
     elif task == "materials":
         run(ROOT / "tools" / "build_roadmap.py", "--check")
         run(*CHECKS["zynq-data"])
+        run(ZYNQ / "test_trace.py")
     elif task == "all":
         run(*CHECKS["2"])
         run(*CHECKS["python"])

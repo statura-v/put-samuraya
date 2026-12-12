@@ -2,7 +2,7 @@
 
 [Интерактивная карта](https://statura-v.github.io/put-samuraya/) · [Начало книги](README.md) · [Журнал](theory/soc-linux/PROGRESS.md) · [Общий опыт](CHECK.md)
 
-Выберите направление. Номера шагов, связи между уроками и прогресс у каждого направления свои. В столбце «Сначала» указаны темы, которые пригодятся в работе. На странице главы можно изменить условия опыта и ответить на три вопроса. После проверки доступны объяснения и повторная попытка.
+Выберите направление. Номера шагов, связи между уроками и прогресс у каждого направления свои. В столбце «Сначала» указаны шаги выбранного направления. Ссылки на другие направления даны для повторения. На странице главы можно изменить условия опыта и ответить на три вопроса. После проверки доступны объяснения и повторная попытка.
 
 Для работы без сети откройте [карту](docs/index.html) или [книгу](docs/book.html) в скачанном репозитории. Результаты сохраняются в браузере. Аппаратные измерения записывайте в журнал отдельно.
 
@@ -49,7 +49,7 @@
 | 17 | [Задача и планировщик Linux](https://statura-v.github.io/put-samuraya/book.html#S22) | Глава | 12, 16 |
 | 18 | [IPC и разделяемая память](https://statura-v.github.io/put-samuraya/book.html#S23) | Глава | 12, 15, 16 |
 | 19 | [C3. Кто владеет буфером](projects/c-basics/ring.md) | Задача | 12, 14, 15 |
-| 20 | [Два процесса и общая память](theory/soc-linux/PROJECTS.md#2-два-процесса-и-общее-кольцо-в-ddr) | Сквозной проект | 15, 18 |
+| 20 | [Два процесса и общая память](theory/soc-linux/PROJECTS.md#2-два-процесса-и-общее-кольцо-в-ddr) | Сквозной проект | 15, 18, 19 |
 
 ### 4. Сборка Linux и Device Tree
 
@@ -93,10 +93,10 @@
 | 40 | [Этапы загрузки и журнал UART](projects/rk3568/R01.md) | Rockchip | 5, 37, 39 |
 | 41 | [Индикация стадий загрузки](projects/rk3568/R02.md) | Rockchip | 40, 6 |
 | 42 | [Device Tree и ревизии SMARC](projects/rk3568/R03.md) | Rockchip | 40, 21, 22 |
-| 43 | [Связь GMAC, MDIO и PHY](projects/rk3568/R04.md) | Rockchip | 42 |
+| 43 | [Связь GMAC, MDIO и PHY](projects/rk3568/R04.md) | Rockchip | 42 · [L07](projects/zynq-practice/07-ethernet-phy-mdio/README.md) |
 | 44 | [От compatible до драйвера Barebox](projects/rk3568/R05.md) | Rockchip | 43, 29 |
 | 45 | [Кадры и владение DMA-буфером](projects/rk3568/R06.md) | Rockchip | 44, 34 |
-| 46 | [Получение файла в память](projects/rk3568/R07.md) | Rockchip | 45 |
+| 46 | [Получение файла в память](projects/rk3568/R07.md) | Rockchip | 45 · [L11](projects/zynq-practice/11-tftp-ddr/README.md) |
 
 ## Zynq и ПЛИС
 
@@ -111,14 +111,14 @@
 | 1 | [Регистр, фронт и состояние RTL-блока](https://statura-v.github.io/put-samuraya/book.html#F01) | Основы | — |
 | 2 | [Период мигания LED](projects/rk7100/B01.md) | Пример RK7100 | 1 |
 | 3 | [Бегущий огонь](projects/rk7100/B02.md) | Пример RK7100 | 2 |
-| 4 | [Дребезг кнопки](projects/rk7100/B03.md) | Пример RK7100 | 3 |
-| 5 | [PLL и готовность такта](projects/rk7100/B04.md) | Пример RK7100 | 1 |
-| 6 | [Как прочитать один временной путь](https://statura-v.github.io/put-samuraya/book.html#F05) | Основы | 5 |
-| 7 | [Двухпортовая память](projects/rk7100/B05.md) | Пример RK7100 | 1 |
-| 8 | [Форма сигнала из ROM](projects/rk7100/B06.md) | Пример RK7100 | 7 |
-| 9 | [FIFO со стандартным чтением](projects/rk7100/B07.md) | Пример RK7100 | 7 |
-| 10 | [FIFO с выдачей первого слова](projects/rk7100/B08.md) | Пример RK7100 | 9 |
-| 11 | [Как данные пересекают тактовый домен](https://statura-v.github.io/put-samuraya/book.html#F06) | Основы | 6, 10 |
+| 4 | [Как прочитать один временной путь](https://statura-v.github.io/put-samuraya/book.html#F05) | Основы | 1 |
+| 5 | [PLL и готовность такта](projects/rk7100/B04.md) | Пример RK7100 | 4 |
+| 6 | [Двухпортовая память](projects/rk7100/B05.md) | Пример RK7100 | 1 |
+| 7 | [Форма сигнала из ROM](projects/rk7100/B06.md) | Пример RK7100 | 6 |
+| 8 | [FIFO со стандартным чтением](projects/rk7100/B07.md) | Пример RK7100 | 6 |
+| 9 | [FIFO с выдачей первого слова](projects/rk7100/B08.md) | Пример RK7100 | 8 |
+| 10 | [Как данные пересекают тактовый домен](https://statura-v.github.io/put-samuraya/book.html#F06) | Основы | 4, 9 |
+| 11 | [Дребезг кнопки](projects/rk7100/B03.md) | Пример RK7100 | 3, 10 |
 
 ### 2. AXI и источник пакета
 
@@ -139,15 +139,15 @@
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
 | 17 | [Как загружается Zynq-7000](https://statura-v.github.io/put-samuraya/book.html#S04) | Глава | 13 |
-| 18 | [Загрузка Zynq UltraScale+ MPSoC](https://statura-v.github.io/put-samuraya/book.html#S07) | Глава | 17 |
-| 19 | [Паспорт стенда](projects/zynq-practice/Z00-board.md) | Подготовка Zynq | 17, 13 |
-| 20 | [Физическая карта адресов Zynq-7100](https://statura-v.github.io/put-samuraya/book.html#S10) | Глава | 12, 13 |
-| 21 | [Чтение карты XSA](theory/soc-linux/examples/xsa_map.py) | Разбор примера | 19, 20 |
-| 22 | [C1. Битовое поле регистра](projects/c-basics/bits.md) | Задача | 20 |
-| 23 | [Zynq и управление периферией через AXI4-Lite](https://statura-v.github.io/put-samuraya/book.html#F07) | Основы | 13, 20 |
-| 24 | [Периферия AXI4-Lite](projects/zynq-practice/Z02-axi-lite.md) | Подготовка Zynq | 19, 23 |
+| 18 | [Физическая карта адресов Zynq-7100](https://statura-v.github.io/put-samuraya/book.html#S10) | Глава | 12, 13 |
+| 19 | [Паспорт стенда](projects/zynq-practice/Z00-board.md) | Подготовка Zynq | 17, 13, 18 · [S01](theory/soc-linux/chapters/01.md) |
+| 20 | [Чтение карты XSA](theory/soc-linux/examples/xsa_map.py) | Разбор примера | 19, 18 |
+| 21 | [Загрузчик FSBL](projects/zynq-practice/01-fsbl/README.md) | Практикум Zynq | 19, 17, 20 · [S03](theory/soc-linux/chapters/03.md), [S42](theory/soc-linux/chapters/42.md) |
+| 22 | [C1. Битовое поле регистра](projects/c-basics/bits.md) | Задача | 18 · [S11](theory/soc-linux/chapters/11.md) |
+| 23 | [Zynq и управление периферией через AXI4-Lite](https://statura-v.github.io/put-samuraya/book.html#F07) | Основы | 13, 18 |
+| 24 | [Периферия AXI4-Lite](projects/zynq-practice/Z02-axi-lite.md) | Подготовка Zynq | 19, 22, 23 |
 | 25 | [Проверка регистров в XSim](theory/soc-linux/examples/rtl/README.md) | Разбор примера | 24 |
-| 26 | [Загрузчик FSBL](projects/zynq-practice/01-fsbl/README.md) | Практикум Zynq | 19, 17 |
+| 26 | [Загрузка Zynq UltraScale+ MPSoC](https://statura-v.github.io/put-samuraya/book.html#S07) | Глава | 17 |
 
 ### 4. Память RK-ZYNQ7100-F
 
@@ -155,11 +155,11 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 27 | [eMMC и microSD](projects/zynq-practice/14-emmc/README.md) | Практикум Zynq | 17, 19 |
+| 27 | [eMMC и microSD](projects/zynq-practice/14-emmc/README.md) | Практикум Zynq | 17, 19 · [S02](theory/soc-linux/chapters/02.md), [S05](theory/soc-linux/chapters/05.md) |
 | 28 | [C2. Границы чтения eMMC](projects/c-basics/emmc.md) | Задача | 27 |
-| 29 | [Драйвер I²C](projects/zynq-practice/Z01-i2c.md) | Подготовка Zynq | 19 |
+| 29 | [Драйвер I²C](projects/zynq-practice/Z01-i2c.md) | Подготовка Zynq | 19 · [S02](theory/soc-linux/chapters/02.md), [S11](theory/soc-linux/chapters/11.md) |
 | 30 | [EEPROM в модели I²C](projects/rk7100/B09.md) | Пример RK7100 | 29 |
-| 31 | [Конфигурация EEPROM](projects/zynq-practice/02-eeprom/README.md) | Практикум Zynq | 26, 29, 30 |
+| 31 | [Конфигурация EEPROM](projects/zynq-practice/02-eeprom/README.md) | Практикум Zynq | 21, 29, 30 |
 
 ### 5. Управление и прерывания
 
@@ -167,14 +167,11 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 32 | [От линии PL к обработчику прерывания](https://statura-v.github.io/put-samuraya/book.html#S31) | Глава | 13, 20 |
-| 33 | [IRQ от PL до Cortex-A9](projects/zynq-practice/03-axi-interrupts/README.md) | Практикум Zynq | 26, 24, 32 |
+| 32 | [От линии PL к обработчику прерывания](https://statura-v.github.io/put-samuraya/book.html#S31) | Глава | 13, 18 |
+| 33 | [IRQ от PL до Cortex-A9](projects/zynq-practice/03-axi-interrupts/README.md) | Практикум Zynq | 21, 24, 32 |
 | 34 | [Связать операцию программы с транзакцией в ILA](https://statura-v.github.io/put-samuraya/book.html#S46) | Глава | 12, 32 |
-| 35 | [Пример AXI GPIO на C](theory/soc-linux/examples/axi_gpio_led.c) | Разбор примера | — |
-| 36 | [Проверка ID и SCRATCH](theory/soc-linux/examples/zynq7100-mmio.c) | Разбор примера | 24 |
-| 37 | [Пример драйвера с IRQ](theory/soc-linux/examples/README-driver.md) | Разбор примера | 25 |
-| 38 | [Регистры AXI4-Lite](theory/soc-linux/PROJECTS.md#1-управление-своим-axi4-lite-ip-четырьмя-способами) | Сквозной проект | 33, 37, 34 |
-| 39 | [Драйвер Linux](projects/zynq-practice/12-linux-platform-driver/README.md) | Практикум Zynq | 38 |
+| 35 | [Пример AXI GPIO на C](theory/soc-linux/examples/axi_gpio_led.c) | Разбор примера | 18 · [S26](theory/soc-linux/chapters/26.md) |
+| 36 | [Проверка ID и SCRATCH](theory/soc-linux/examples/zynq7100-mmio.c) | Разбор примера | 24 · [S26](theory/soc-linux/chapters/26.md) |
 
 ### 6. DMA и очереди
 
@@ -182,15 +179,13 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 40 | [Какой DMA синтезирован в Zynq-7100](https://statura-v.github.io/put-samuraya/book.html#S34) | Глава | 12, 13 |
-| 41 | [Как пакет попадает в DDR](https://statura-v.github.io/put-samuraya/book.html#F08) | Основы | 40 |
-| 42 | [От загрузки Zynq до владения DMA-буфером](https://statura-v.github.io/put-samuraya/book.html#F09) | Основы | — |
-| 43 | [AXI и внешняя DDR3](projects/rk7100/B10.md) | Пример RK7100 | 40 |
-| 44 | [Simple DMA](projects/zynq-practice/04-simple-dma/README.md) | Практикум Zynq | 24, 33, 14 |
-| 45 | [Scatter-Gather](projects/zynq-practice/05-scatter-gather/README.md) | Практикум Zynq | 44 |
-| 46 | [Асинхронный FIFO](projects/zynq-practice/06-async-fifo-cdc/README.md) | Практикум Zynq | 45, 11 |
-| 47 | [Клиент Linux DMAEngine](projects/zynq-practice/13-linux-dmaengine/README.md) | Практикум Zynq | 45, 39 |
-| 48 | [Поток через FIFO и DMA в DDR](theory/soc-linux/PROJECTS.md#3-аппаратный-генератор--fifo--dma--ddr--cpu) | Сквозной проект | 46, 47 |
+| 37 | [Какой DMA синтезирован в Zynq-7100](https://statura-v.github.io/put-samuraya/book.html#S34) | Глава | 12, 13 |
+| 38 | [Как пакет попадает в DDR](https://statura-v.github.io/put-samuraya/book.html#F08) | Основы | 37 · [S33](theory/soc-linux/chapters/33.md) |
+| 39 | [Измерить узкое место тракта, а не только скорость линка](https://statura-v.github.io/put-samuraya/book.html#S47) | Глава | 37, 34 |
+| 40 | [AXI и внешняя DDR3](projects/rk7100/B10.md) | Пример RK7100 | 23, 37 · [S02](theory/soc-linux/chapters/02.md) |
+| 41 | [Simple DMA](projects/zynq-practice/04-simple-dma/README.md) | Практикум Zynq | 24, 33, 14, 38 · [S33](theory/soc-linux/chapters/33.md), [S35](theory/soc-linux/chapters/35.md) |
+| 42 | [Scatter-Gather](projects/zynq-practice/05-scatter-gather/README.md) | Практикум Zynq | 41, 38 · [S36](theory/soc-linux/chapters/36.md) |
+| 43 | [Асинхронный FIFO](projects/zynq-practice/06-async-fifo-cdc/README.md) | Практикум Zynq | 41, 10 |
 
 ### 7. Ethernet и обмен с памятью
 
@@ -198,23 +193,29 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 49 | [PHY, MDIO и RGMII](projects/zynq-practice/07-ethernet-phy-mdio/README.md) | Практикум Zynq | 19, 26, 13, 34 |
-| 50 | [PS GEM и lwIP RAW](projects/zynq-practice/08-ps-gem-lwip-raw/README.md) | Практикум Zynq | 33, 45, 49 |
-| 51 | [ARP и UDP через RGMII](projects/rk7100/B14.md) | Пример RK7100 | 49, 50 |
-| 52 | [Ethernet в PL](projects/zynq-practice/09-pl-ethernet-dma/README.md) | Практикум Zynq | 46, 50, 34 |
-| 53 | [Сетевой этап после FSBL](projects/zynq-practice/10-network-stage-memory/README.md) | Практикум Zynq | 45, 50 |
-| 54 | [TFTP в DDR](projects/zynq-practice/11-tftp-ddr/README.md) | Практикум Zynq | 50, 53 |
+| 44 | [PHY, MDIO и RGMII](projects/zynq-practice/07-ethernet-phy-mdio/README.md) | Практикум Zynq | 19, 21, 13, 34, 22 |
+| 45 | [PS GEM и lwIP RAW](projects/zynq-practice/08-ps-gem-lwip-raw/README.md) | Практикум Zynq | 33, 44, 39 · [S38](theory/soc-linux/chapters/38.md) |
+| 46 | [ARP и UDP через RGMII](projects/rk7100/B14.md) | Пример RK7100 | 44, 45 |
+| 47 | [Ethernet в PL](projects/zynq-practice/09-pl-ethernet-dma/README.md) | Практикум Zynq | 43, 45, 34 |
+| 48 | [Сетевой этап после FSBL](projects/zynq-practice/10-network-stage-memory/README.md) | Практикум Zynq | 42, 45 · [S42](theory/soc-linux/chapters/42.md) |
+| 49 | [TFTP в DDR](projects/zynq-practice/11-tftp-ddr/README.md) | Практикум Zynq | 45, 48 |
 
-### 8. Два ядра, поток и фильтр
+### 8. Linux, два ядра и обработка потока
 
-Передайте блок между ядрами, разберите кадр и проверьте фильтр до сквозного опыта.
+Проверьте драйвер, передайте блок между ядрами и подготовьте фильтр к сквозному опыту.
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 55 | [Обмен между ядрами Cortex-A9](projects/zynq-practice/15-amp/README.md) | Практикум Zynq | 45, 39 |
-| 56 | [Разбор Ethernet-кадра в потоке AXI4-Stream](projects/zynq-practice/16-frame-stream/README.md) | Практикум Zynq | 46, 52 |
-| 57 | [Фильтр FIR с фиксированной точкой](projects/zynq-practice/17-fixed-fir/README.md) | Практикум Zynq | 44, 46 |
-| 58 | [Сбор и передача тестовых данных](projects/zynq-practice/18-capture/README.md) | Практикум Zynq | 52, 47, 56, 57 |
+| 50 | [От загрузки Zynq до владения DMA-буфером](https://statura-v.github.io/put-samuraya/book.html#F09) | Основы | 38 · [S24](theory/soc-linux/chapters/24.md), [S36](theory/soc-linux/chapters/36.md) |
+| 51 | [Пример драйвера с IRQ](theory/soc-linux/examples/README-driver.md) | Разбор примера | 25 · [S29](theory/soc-linux/chapters/29.md), [S32](theory/soc-linux/chapters/32.md) |
+| 52 | [Регистры AXI4-Lite](theory/soc-linux/PROJECTS.md#1-управление-своим-axi4-lite-ip-четырьмя-способами) | Сквозной проект | 33, 51, 34 · [S27](theory/soc-linux/chapters/27.md) |
+| 53 | [Драйвер Linux](projects/zynq-practice/12-linux-platform-driver/README.md) | Практикум Zynq | 52 · [S28](theory/soc-linux/chapters/28.md), [S30](theory/soc-linux/chapters/30.md), [S32](theory/soc-linux/chapters/32.md) |
+| 54 | [Клиент Linux DMAEngine](projects/zynq-practice/13-linux-dmaengine/README.md) | Практикум Zynq | 42, 53, 50 · [S36](theory/soc-linux/chapters/36.md), [S37](theory/soc-linux/chapters/37.md) |
+| 55 | [Поток через FIFO и DMA в DDR](theory/soc-linux/PROJECTS.md#3-аппаратный-генератор--fifo--dma--ddr--cpu) | Сквозной проект | 43, 54 · [budget](theory/soc-linux/examples/dma_budget.py) |
+| 56 | [Обмен между ядрами Cortex-A9](projects/zynq-practice/15-amp/README.md) | Практикум Zynq | 42, 53 · [c-ring](projects/c-basics/ring.md), [S19](theory/soc-linux/chapters/19.md), [S35](theory/soc-linux/chapters/35.md) |
+| 57 | [Разбор Ethernet-кадра в потоке AXI4-Stream](projects/zynq-practice/16-frame-stream/README.md) | Практикум Zynq | 14, 43, 47 |
+| 58 | [Фильтр FIR с фиксированной точкой](projects/zynq-practice/17-fixed-fir/README.md) | Практикум Zynq | 4, 41, 43 · [F11](theory/11-dsp-chain.md), [F17](theory/17-ofdm.md) |
+| 59 | [Сбор и передача тестовых данных](projects/zynq-practice/18-capture/README.md) | Практикум Zynq | 47, 54, 57, 58, 39 |
 
 ### 9. GTX, Aurora и измерения
 
@@ -222,12 +223,11 @@
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 59 | [GTX и счётчики IBERT](projects/rk7100/B11.md) | Пример RK7100 | 6 |
-| 60 | [Канал Aurora 8B/10B](projects/rk7100/B12.md) | Пример RK7100 | 59 |
-| 61 | [Канал Aurora 64B/66B](projects/rk7100/B13.md) | Пример RK7100 | 60 |
-| 62 | [UDP и интерфейс XGMII](projects/rk7100/B15.md) | Пример RK7100 | 61, 51 |
-| 63 | [Измерить узкое место тракта, а не только скорость линка](https://statura-v.github.io/put-samuraya/book.html#S47) | Глава | 40, 34 |
-| 64 | [Как измерить результат и передать проект коллеге](https://statura-v.github.io/put-samuraya/book.html#F12) | Основы | 34, 63 |
+| 60 | [GTX и счётчики IBERT](projects/rk7100/B11.md) | Пример RK7100 | 4 |
+| 61 | [Канал Aurora 8B/10B](projects/rk7100/B12.md) | Пример RK7100 | 16, 10 |
+| 62 | [Канал Aurora 64B/66B](projects/rk7100/B13.md) | Пример RK7100 | 61 |
+| 63 | [UDP и интерфейс XGMII](projects/rk7100/B15.md) | Пример RK7100 | 62, 46 |
+| 64 | [Как измерить результат и передать проект коллеге](https://statura-v.github.io/put-samuraya/book.html#F12) | Основы | 34, 39 |
 
 ## Модуляция и ЦОС
 

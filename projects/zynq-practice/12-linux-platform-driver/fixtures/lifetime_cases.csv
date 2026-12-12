@@ -1,5 +1,5 @@
 case,scenario,refs_before,refs_after,expected,lifetime
-L01,probe fails after state allocation before IRQ registration,1,0,no node; no MMIO before ID/version validation; no free_irq,object destroyed if allocated
+L01,probe fails after state allocation before IRQ registration,1,0,no node; no MMIO writes before ID/version validation; no free_irq,object destroyed if allocated
 L02,request_irq fails,1,0,source disabled; no free_irq for failed registration,object destroyed
 L03,misc_register fails after request_irq,1,0,mask/readback then free_irq; no node,object destroyed after rollback
 L04,open then second independent open,2,2,second open EBUSY; no extra ref,same object

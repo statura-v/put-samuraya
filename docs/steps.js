@@ -16,6 +16,8 @@ const phases = [
         "command": "",
         "needs": [],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 1
       },
       {
@@ -30,6 +32,8 @@ const phases = [
           "S01"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 2
       },
       {
@@ -45,6 +49,8 @@ const phases = [
           "S02"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 3
       },
       {
@@ -59,6 +65,8 @@ const phases = [
           "S03"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 4
       },
       {
@@ -74,6 +82,8 @@ const phases = [
           "S05"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 5
       }
     ]
@@ -96,6 +106,8 @@ const phases = [
           "S02"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 6
       },
       {
@@ -110,6 +122,8 @@ const phases = [
           "S11"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 7
       },
       {
@@ -124,6 +138,8 @@ const phases = [
           "S12"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 8
       },
       {
@@ -139,6 +155,8 @@ const phases = [
           "S12"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 9
       },
       {
@@ -154,6 +172,8 @@ const phases = [
           "S14"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 10
       },
       {
@@ -169,6 +189,8 @@ const phases = [
           "S15"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 11
       }
     ]
@@ -191,6 +213,8 @@ const phases = [
           "S12"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 12
       },
       {
@@ -206,6 +230,8 @@ const phases = [
           "S17"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 13
       },
       {
@@ -221,6 +247,8 @@ const phases = [
           "S18"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 14
       },
       {
@@ -237,6 +265,8 @@ const phases = [
           "S19"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 15
       },
       {
@@ -252,6 +282,8 @@ const phases = [
           "S17"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 16
       },
       {
@@ -267,6 +299,8 @@ const phases = [
           "S21"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 17
       },
       {
@@ -283,6 +317,8 @@ const phases = [
           "S21"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 18
       },
       {
@@ -299,6 +335,8 @@ const phases = [
           "S20"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": true,
         "number": 19
       },
       {
@@ -311,9 +349,12 @@ const phases = [
         "command": "",
         "needs": [
           "S20",
-          "S23"
+          "S23",
+          "c-ring"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": true,
         "number": 20
       }
     ]
@@ -336,6 +377,8 @@ const phases = [
           "S11"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 21
       },
       {
@@ -350,6 +393,8 @@ const phases = [
           "S24"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 22
       },
       {
@@ -364,6 +409,8 @@ const phases = [
           "S21"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 23
       },
       {
@@ -379,6 +426,8 @@ const phases = [
           "S42"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 24
       },
       {
@@ -395,6 +444,8 @@ const phases = [
           "S43"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 25
       },
       {
@@ -411,6 +462,8 @@ const phases = [
           "S44"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 26
       }
     ]
@@ -434,6 +487,8 @@ const phases = [
           "S13"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 27
       },
       {
@@ -449,6 +504,8 @@ const phases = [
           "S26"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 28
       },
       {
@@ -464,6 +521,8 @@ const phases = [
           "S25"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 29
       },
       {
@@ -480,6 +539,8 @@ const phases = [
           "S28"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 30
       },
       {
@@ -496,6 +557,8 @@ const phases = [
           "S29"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 31
       },
       {
@@ -511,6 +574,8 @@ const phases = [
           "S30"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 32
       },
       {
@@ -526,6 +591,8 @@ const phases = [
           "S16"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 33
       },
       {
@@ -542,6 +609,8 @@ const phases = [
           "S33"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 34
       },
       {
@@ -557,6 +626,8 @@ const phases = [
           "S35"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 35
       },
       {
@@ -572,6 +643,8 @@ const phases = [
           "S36"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 36
       }
     ]
@@ -595,6 +668,8 @@ const phases = [
           "S32"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 37
       },
       {
@@ -609,6 +684,8 @@ const phases = [
           "S39"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 38
       },
       {
@@ -625,6 +702,8 @@ const phases = [
           "S40"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": false,
         "number": 39
       },
       {
@@ -633,7 +712,7 @@ const phases = [
         "name": "Этапы загрузки и журнал UART",
         "doc": "projects/rk3568/R01.md",
         "goal": "Нарисуйте этапы запуска от BootROM до Linux. Отметьте раннюю часть Barebox (PBL), доверенную прошивку BL31 и основной Barebox.",
-        "result": "Команда python check.py rk3568 завершается с OK. На схеме для каждой метки указан этап, уровень исполнения и наблюдение, которым можно подтвердить переход.",
+        "result": "Команда python check.py rk3568 завершается с OK. На схеме для каждой метки указан этап, известный уровень исполнения или способ его выяснить. Тест проверяет только последовательность меток, а не физическую загрузку.",
         "command": "python check.py rk3568",
         "needs": [
           "S06",
@@ -641,6 +720,8 @@ const phases = [
           "S41"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": true,
         "number": 40
       },
       {
@@ -649,13 +730,15 @@ const phases = [
         "name": "Индикация стадий загрузки",
         "doc": "projects/rk3568/R02.md",
         "goal": "Найдите som:live и som:act в описании SoM. Сверьте полярность и подключение со схемой своей ревизии, а назначение выводов с pinctrl.",
-        "result": "Для каждого изменения есть соответствующая метка UART. После запуска Linux назначение обоих индикаторов совпадает с активным деревом устройств. В отчёте указаны ревизия, версия Barebox и способ восстановления исходного состояния.",
+        "result": "На ПК подготовлены диаграмма и способ проверить причины пропажи журнала. На стенде для каждого изменения есть метка UART, назначение LED после старта Linux сверено с живым деревом. Указаны ревизия, версия Barebox и способ восстановления.",
         "command": "",
         "needs": [
           "R01",
           "S11"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": true,
         "number": 41
       },
       {
@@ -672,6 +755,8 @@ const phases = [
           "S25"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": true,
         "number": 42
       },
       {
@@ -686,6 +771,10 @@ const phases = [
           "R03"
         ],
         "track": "cpu",
+        "background": [
+          "L07"
+        ],
+        "lab": true,
         "number": 43
       },
       {
@@ -701,6 +790,8 @@ const phases = [
           "S28"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": true,
         "number": 44
       },
       {
@@ -716,6 +807,8 @@ const phases = [
           "S35"
         ],
         "track": "cpu",
+        "background": [],
+        "lab": true,
         "number": 45
       },
       {
@@ -730,6 +823,10 @@ const phases = [
           "R06"
         ],
         "track": "cpu",
+        "background": [
+          "L11"
+        ],
+        "lab": true,
         "number": 46
       }
     ]
@@ -750,6 +847,8 @@ const phases = [
         "command": "",
         "needs": [],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 1
       },
       {
@@ -764,6 +863,8 @@ const phases = [
           "F01"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 2
       },
       {
@@ -778,20 +879,24 @@ const phases = [
           "B01"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 3
       },
       {
-        "id": "B03",
-        "kind": "Пример RK7100",
-        "name": "Дребезг кнопки",
-        "doc": "projects/rk7100/B03.md",
-        "goal": "Определите число тактов за 40 мс. Сравните его с константой в исходнике, затем отдельно проверьте разрядность счётчика.",
-        "result": "Ожидается строка PASS button_filter. Короткое нажатие не меняет выход. Для обоих устойчивых переходов в журнале видна задержка около 40 мс.",
+        "id": "F05",
+        "kind": "Основы",
+        "name": "Как прочитать один временной путь",
+        "doc": "theory/05-timing.md",
+        "goal": "У схемы есть 10 нс от одного фронта до другого. Выясните, почему путь на 11,2 нс не укладывается и что изменит ещё один регистр.",
+        "result": "Покажи на своём отчёте, где в примере с −0,30 нс могла бы помочь конвейеризация. Как доказать, что после изменения TLAST остался привязан к правильному байту? Сохрани исходное и новое значения вместе с задержкой в тактах.",
         "command": "",
         "needs": [
-          "B02"
+          "F01"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 4
       },
       {
@@ -803,24 +908,12 @@ const phases = [
         "result": "Для каждого выхода запишите заданную и измеренную частоту. Отметьте, с какого момента начали считать периоды и почему исключили запуск.",
         "command": "",
         "needs": [
-          "F01"
+          "F05"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 5
-      },
-      {
-        "id": "F05",
-        "kind": "Основы",
-        "name": "Как прочитать один временной путь",
-        "doc": "theory/05-timing.md",
-        "goal": "У схемы есть 10 нс от одного фронта до другого. Выясните, почему путь на 11,2 нс не укладывается и что изменит ещё один регистр.",
-        "result": "Покажи на своём отчёте, где в примере с −0,30 нс могла бы помочь конвейеризация. Как доказать, что после изменения TLAST остался привязан к правильному байту? Сохрани исходное и новое значения вместе с задержкой в тактах.",
-        "command": "",
-        "needs": [
-          "B04"
-        ],
-        "track": "zynq",
-        "number": 6
       },
       {
         "id": "B05",
@@ -834,7 +927,9 @@ const phases = [
           "F01"
         ],
         "track": "zynq",
-        "number": 7
+        "background": [],
+        "lab": true,
+        "number": 6
       },
       {
         "id": "B06",
@@ -848,7 +943,9 @@ const phases = [
           "B05"
         ],
         "track": "zynq",
-        "number": 8
+        "background": [],
+        "lab": true,
+        "number": 7
       },
       {
         "id": "B07",
@@ -862,7 +959,9 @@ const phases = [
           "B05"
         ],
         "track": "zynq",
-        "number": 9
+        "background": [],
+        "lab": true,
+        "number": 8
       },
       {
         "id": "B08",
@@ -876,7 +975,9 @@ const phases = [
           "B07"
         ],
         "track": "zynq",
-        "number": 10
+        "background": [],
+        "lab": true,
+        "number": 9
       },
       {
         "id": "F06",
@@ -891,6 +992,25 @@ const phases = [
           "B08"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
+        "number": 10
+      },
+      {
+        "id": "B03",
+        "kind": "Пример RK7100",
+        "name": "Дребезг кнопки",
+        "doc": "projects/rk7100/B03.md",
+        "goal": "Определите число тактов за 40 мс. Сравните его с константой в исходнике, затем отдельно проверьте разрядность счётчика.",
+        "result": "Ожидается строка PASS button_filter. Короткое нажатие не меняет выход. Для обоих устойчивых переходов в журнале видна задержка около 40 мс.",
+        "command": "",
+        "needs": [
+          "B02",
+          "F06"
+        ],
+        "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 11
       }
     ]
@@ -913,6 +1033,8 @@ const phases = [
           "F01"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 12
       },
       {
@@ -927,6 +1049,8 @@ const phases = [
           "S08"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 13
       },
       {
@@ -942,6 +1066,8 @@ const phases = [
           "S08"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 14
       },
       {
@@ -956,6 +1082,8 @@ const phases = [
           "F02"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 15
       },
       {
@@ -970,6 +1098,8 @@ const phases = [
           "source"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 16
       }
     ]
@@ -992,36 +1122,9 @@ const phases = [
           "S09"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 17
-      },
-      {
-        "id": "S07",
-        "kind": "Глава",
-        "name": "Загрузка Zynq UltraScale+ MPSoC",
-        "doc": "theory/soc-linux/chapters/07.md",
-        "goal": "Представьте, что Linux перезагрузился, а программа управления продолжает работать. Разберитесь, какие блоки могут запускаться и сбрасываться независимо.",
-        "result": "Почему работоспособная прошивка R5F на MPSoC может продолжать выдавать данные, даже если на A53 журнал остановился при монтировании rootfs?",
-        "command": "",
-        "needs": [
-          "S04"
-        ],
-        "track": "zynq",
-        "number": 18
-      },
-      {
-        "id": "Z00",
-        "kind": "Подготовка Zynq",
-        "name": "Паспорт стенда",
-        "doc": "projects/zynq-practice/Z00-board.md",
-        "goal": "Установить модель кристалла, подключение памяти и тактов. Сохранить экспорт XSA.",
-        "result": "Схема и экспорт согласованы, непроверенные параметры явно отмечены.",
-        "command": "",
-        "needs": [
-          "S04",
-          "S09"
-        ],
-        "track": "zynq",
-        "number": 19
       },
       {
         "id": "S10",
@@ -1036,7 +1139,29 @@ const phases = [
           "S09"
         ],
         "track": "zynq",
-        "number": 20
+        "background": [],
+        "lab": false,
+        "number": 18
+      },
+      {
+        "id": "Z00",
+        "kind": "Подготовка Zynq",
+        "name": "Паспорт стенда",
+        "doc": "projects/zynq-practice/Z00-board.md",
+        "goal": "Установить модель кристалла, подключение памяти и тактов. Сохранить экспорт XSA.",
+        "result": "Схема и экспорт согласованы, непроверенные параметры явно отмечены.",
+        "command": "python check.py Z00",
+        "needs": [
+          "S04",
+          "S09",
+          "S10"
+        ],
+        "track": "zynq",
+        "background": [
+          "S01"
+        ],
+        "lab": true,
+        "number": 19
       },
       {
         "id": "xsa",
@@ -1051,6 +1176,29 @@ const phases = [
           "S10"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
+        "number": 20
+      },
+      {
+        "id": "L01",
+        "kind": "Практикум Zynq",
+        "name": "Загрузчик FSBL",
+        "doc": "projects/zynq-practice/01-fsbl/README.md",
+        "goal": "Собрать отдельную платформу и проследить передачу управления приложению.",
+        "result": "Есть карта ELF, журнал UART и повторяемый запуск.",
+        "command": "python check.py L01",
+        "needs": [
+          "Z00",
+          "S04",
+          "xsa"
+        ],
+        "track": "zynq",
+        "background": [
+          "S03",
+          "S42"
+        ],
+        "lab": true,
         "number": 21
       },
       {
@@ -1065,6 +1213,10 @@ const phases = [
           "S10"
         ],
         "track": "zynq",
+        "background": [
+          "S11"
+        ],
+        "lab": true,
         "number": 22
       },
       {
@@ -1080,6 +1232,8 @@ const phases = [
           "S10"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 23
       },
       {
@@ -1089,12 +1243,15 @@ const phases = [
         "doc": "projects/zynq-practice/Z02-axi-lite.md",
         "goal": "Задать карту регистров и протестировать независимые каналы чтения и записи.",
         "result": "Проверены порядок AW/W, частичная запись и удержание ответа.",
-        "command": "",
+        "command": "python check.py Z02",
         "needs": [
           "Z00",
+          "c-bits",
           "F07"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 24
       },
       {
@@ -1109,21 +1266,24 @@ const phases = [
           "Z02"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 25
       },
       {
-        "id": "L01",
-        "kind": "Практикум Zynq",
-        "name": "Загрузчик FSBL",
-        "doc": "projects/zynq-practice/01-fsbl/README.md",
-        "goal": "Собрать отдельную платформу и проследить передачу управления приложению.",
-        "result": "Есть карта ELF, журнал UART и повторяемый запуск.",
+        "id": "S07",
+        "kind": "Глава",
+        "name": "Загрузка Zynq UltraScale+ MPSoC",
+        "doc": "theory/soc-linux/chapters/07.md",
+        "goal": "Представьте, что Linux перезагрузился, а программа управления продолжает работать. Разберитесь, какие блоки могут запускаться и сбрасываться независимо.",
+        "result": "Почему работоспособная прошивка R5F на MPSoC может продолжать выдавать данные, даже если на A53 журнал остановился при монтировании rootfs?",
         "command": "",
         "needs": [
-          "Z00",
           "S04"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 26
       }
     ]
@@ -1141,12 +1301,17 @@ const phases = [
         "doc": "projects/zynq-practice/14-emmc/README.md",
         "goal": "По схеме и данным Linux определить носитель и источник корневой файловой системы.",
         "result": "Для каждого накопителя указаны контроллер и тип. Отдельно проверены источник загрузчика и границы чтения.",
-        "command": "",
+        "command": "python check.py L14",
         "needs": [
           "S04",
           "Z00"
         ],
         "track": "zynq",
+        "background": [
+          "S02",
+          "S05"
+        ],
+        "lab": true,
         "number": 27
       },
       {
@@ -1161,6 +1326,8 @@ const phases = [
           "L14"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 28
       },
       {
@@ -1170,11 +1337,16 @@ const phases = [
         "doc": "projects/zynq-practice/Z01-i2c.md",
         "goal": "Описать интерфейс EEPROM и модель границ страниц.",
         "result": "Модель воспроизводит штатный ответ, отказ и ожидание по таймауту.",
-        "command": "",
+        "command": "python check.py Z01",
         "needs": [
           "Z00"
         ],
         "track": "zynq",
+        "background": [
+          "S02",
+          "S11"
+        ],
+        "lab": true,
         "number": 29
       },
       {
@@ -1189,6 +1361,8 @@ const phases = [
           "Z01"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 30
       },
       {
@@ -1198,13 +1372,15 @@ const phases = [
         "doc": "projects/zynq-practice/02-eeprom/README.md",
         "goal": "Описать чтение конфигурации и проверить формат на двух двоичных файлах.",
         "result": "Корректная запись принята, повреждённая отвергнута до применения параметров.",
-        "command": "",
+        "command": "python check.py L02",
         "needs": [
           "L01",
           "Z01",
           "B09"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 31
       }
     ]
@@ -1228,6 +1404,8 @@ const phases = [
           "S10"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 32
       },
       {
@@ -1237,13 +1415,15 @@ const phases = [
         "doc": "projects/zynq-practice/03-axi-interrupts/README.md",
         "goal": "Провести два источника событий через GIC.",
         "result": "Согласованы счётчики, маски и результат одновременной установки и очистки.",
-        "command": "",
+        "command": "python check.py L03",
         "needs": [
           "L01",
           "Z02",
           "S31"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 33
       },
       {
@@ -1259,6 +1439,8 @@ const phases = [
           "S31"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 34
       },
       {
@@ -1269,8 +1451,14 @@ const phases = [
         "goal": "Проверьте, как отображается выделенный регистр управления светодиодом. Сопоставьте базу и направление порта с XSA.",
         "result": "Объяснены границы mmap и назначение каждого доступа к регистру.",
         "command": "",
-        "needs": [],
+        "needs": [
+          "S10"
+        ],
         "track": "zynq",
+        "background": [
+          "S26"
+        ],
+        "lab": false,
         "number": 35
       },
       {
@@ -1285,51 +1473,11 @@ const phases = [
           "Z02"
         ],
         "track": "zynq",
+        "background": [
+          "S26"
+        ],
+        "lab": false,
         "number": 36
-      },
-      {
-        "id": "driver",
-        "kind": "Разбор примера",
-        "name": "Пример драйвера с IRQ",
-        "doc": "theory/soc-linux/examples/README-driver.md",
-        "goal": "Разберите связь между Device Tree, platform driver, атрибутами sysfs и сигналом IRQ у блока lab_regs.",
-        "result": "Есть журнал чтения статуса, одного события и повторной привязки устройства.",
-        "command": "",
-        "needs": [
-          "regs"
-        ],
-        "track": "zynq",
-        "number": 37
-      },
-      {
-        "id": "registers",
-        "kind": "Сквозной проект",
-        "name": "Регистры AXI4-Lite",
-        "doc": "theory/soc-linux/PROJECTS.md#1-управление-своим-axi4-lite-ip-четырьмя-способами",
-        "goal": "Свяжите свой блок с процессором Zynq. Сравните управление из bare-metal, через mmap, UIO и драйвер Linux.",
-        "result": "Одна операция подтверждается журналом программы и захватом ILA. Получено прерывание от логики.",
-        "command": "",
-        "needs": [
-          "L03",
-          "driver",
-          "S46"
-        ],
-        "track": "zynq",
-        "number": 38
-      },
-      {
-        "id": "L12",
-        "kind": "Практикум Zynq",
-        "name": "Драйвер Linux",
-        "doc": "projects/zynq-practice/12-linux-platform-driver/README.md",
-        "goal": "Передать события через read и poll и исследовать отключение устройства.",
-        "result": "Пройдены сценарии снятия драйвера с открытым файлом и ожидающим читателем.",
-        "command": "",
-        "needs": [
-          "registers"
-        ],
-        "track": "zynq",
-        "number": 39
       }
     ]
   },
@@ -1352,7 +1500,9 @@ const phases = [
           "S09"
         ],
         "track": "zynq",
-        "number": 40
+        "background": [],
+        "lab": false,
+        "number": 37
       },
       {
         "id": "F08",
@@ -1366,19 +1516,28 @@ const phases = [
           "S34"
         ],
         "track": "zynq",
-        "number": 41
+        "background": [
+          "S33"
+        ],
+        "lab": false,
+        "number": 38
       },
       {
-        "id": "F09",
-        "kind": "Основы",
-        "name": "От загрузки Zynq до владения DMA-буфером",
-        "doc": "theory/09-linux.md",
-        "goal": "Захват остановлен, но программа ещё показывает старый блок на экране. Разберите, когда буфер можно выдать повторно.",
-        "result": "Буфер A уже обрабатывает CPU, B заполняет DMA, свободных буферов нет. Опиши действия при завершении B в двух вариантах — источник допускает паузу и источник продолжает выдавать отсчёты. По каким статусам программа отличит перегрузку очереди от таймаута устройства?",
+        "id": "S47",
+        "kind": "Глава",
+        "name": "Измерить узкое место тракта, а не только скорость линка",
+        "doc": "theory/soc-linux/chapters/47.md",
+        "goal": "Увеличили буфер вдвое. Передача ускорилась, но далеко не вдвое. Посчитайте, сколько времени тратится на запуск и сколько на сами данные.",
+        "result": "Что нужно измерить, чтобы отличить насыщение DDR от задержки планировщика, если средняя скорость падает одинаково в обоих случаях?",
         "command": "",
-        "needs": [],
+        "needs": [
+          "S34",
+          "S46"
+        ],
         "track": "zynq",
-        "number": 42
+        "background": [],
+        "lab": false,
+        "number": 39
       },
       {
         "id": "B10",
@@ -1386,13 +1545,18 @@ const phases = [
         "name": "AXI и внешняя DDR3",
         "doc": "projects/rk7100/B10.md",
         "goal": "Найдите в ddr3_top.v связи между mig_7series_0 и AXI_Master_Drive. Отметьте w_user_clk, w_user_rst и init_calib_complete.",
-        "result": "В журнале разделены калибровка, ответ шины и сверка данных. Если не было успешной передачи, укажите, на каком событии остановился опыт.",
+        "result": "Для расчёта покажите границы запросов и найденные несовпадения. Для симуляции отдельно отметьте калибровку, ответ шины и сверку данных. Если запуск невозможен, укажите первую причину.",
         "command": "",
         "needs": [
+          "F07",
           "S34"
         ],
         "track": "zynq",
-        "number": 43
+        "background": [
+          "S02"
+        ],
+        "lab": true,
+        "number": 40
       },
       {
         "id": "L04",
@@ -1401,14 +1565,20 @@ const phases = [
         "doc": "projects/zynq-practice/04-simple-dma/README.md",
         "goal": "Передать один пакет через HP в DDR.",
         "result": "Нет изменений за границами буфера, проверены неполные слова и паузы.",
-        "command": "",
+        "command": "python check.py L04",
         "needs": [
           "Z02",
           "L03",
-          "F02"
+          "F02",
+          "F08"
         ],
         "track": "zynq",
-        "number": 44
+        "background": [
+          "S33",
+          "S35"
+        ],
+        "lab": true,
+        "number": 41
       },
       {
         "id": "L05",
@@ -1417,12 +1587,17 @@ const phases = [
         "doc": "projects/zynq-practice/05-scatter-gather/README.md",
         "goal": "Разместить дескрипторы в кольце и собрать пакет из фрагментов.",
         "result": "Проверены переход через конец кольца, длины и владельцы всех дескрипторов.",
-        "command": "",
+        "command": "python check.py L05",
         "needs": [
-          "L04"
+          "L04",
+          "F08"
         ],
         "track": "zynq",
-        "number": 45
+        "background": [
+          "S36"
+        ],
+        "lab": true,
+        "number": 42
       },
       {
         "id": "L06",
@@ -1431,43 +1606,15 @@ const phases = [
         "doc": "projects/zynq-practice/06-async-fifo-cdc/README.md",
         "goal": "Соединить два тактовых домена и проверить сбросы.",
         "result": "Журнал не содержит необъяснимых потерь и повторов, есть отчёт CDC.",
-        "command": "",
+        "command": "python check.py L06",
         "needs": [
-          "L05",
+          "L04",
           "F06"
         ],
         "track": "zynq",
-        "number": 46
-      },
-      {
-        "id": "L13",
-        "kind": "Практикум Zynq",
-        "name": "Клиент Linux DMAEngine",
-        "doc": "projects/zynq-practice/13-linux-dmaengine/README.md",
-        "goal": "Организовать приём пакета через штатный DMA-провайдер и завершение операций.",
-        "result": "Доказан возврат владения буфером при успехе и обработке отказа.",
-        "command": "",
-        "needs": [
-          "L05",
-          "L12"
-        ],
-        "track": "zynq",
-        "number": 47
-      },
-      {
-        "id": "dma",
-        "kind": "Сквозной проект",
-        "name": "Поток через FIFO и DMA в DDR",
-        "doc": "theory/soc-linux/PROJECTS.md#3-аппаратный-генератор--fifo--dma--ddr--cpu",
-        "goal": "Доставьте данные аппаратного генератора в память процессора. Сравните один буфер, два чередующихся буфера и кольцо.",
-        "result": "Данные проверены по номерам и содержимому. Есть измерения скорости, задержки и частоты прерываний.",
-        "command": "",
-        "needs": [
-          "L06",
-          "L13"
-        ],
-        "track": "zynq",
-        "number": 48
+        "background": [],
+        "lab": true,
+        "number": 43
       }
     ]
   },
@@ -1483,16 +1630,19 @@ const phases = [
         "name": "PHY, MDIO и RGMII",
         "doc": "projects/zynq-practice/07-ethernet-phy-mdio/README.md",
         "goal": "Сверить подключение Ethernet и реализовать декодер снимков регистров на C.",
-        "result": "Пройдены 19 проверок декодера, отдельно подтверждена конфигурация PHY.",
-        "command": "python check.py phy",
+        "result": "Пройдены 43 проверки декодера, отдельно подтверждена конфигурация PHY.",
+        "command": "python check.py L07",
         "needs": [
           "Z00",
           "L01",
           "S09",
-          "S46"
+          "S46",
+          "c-bits"
         ],
         "track": "zynq",
-        "number": 49
+        "background": [],
+        "lab": true,
+        "number": 44
       },
       {
         "id": "L08",
@@ -1501,14 +1651,18 @@ const phases = [
         "doc": "projects/zynq-practice/08-ps-gem-lwip-raw/README.md",
         "goal": "Обработать UDP-сообщения с разными границами pbuf.",
         "result": "Одинаковые данные обрабатываются одинаково при разном разбиении на части.",
-        "command": "",
+        "command": "python check.py L08",
         "needs": [
           "L03",
-          "L05",
-          "L07"
+          "L07",
+          "S47"
         ],
         "track": "zynq",
-        "number": 50
+        "background": [
+          "S38"
+        ],
+        "lab": true,
+        "number": 45
       },
       {
         "id": "B14",
@@ -1523,7 +1677,9 @@ const phases = [
           "L08"
         ],
         "track": "zynq",
-        "number": 51
+        "background": [],
+        "lab": true,
+        "number": 46
       },
       {
         "id": "L09",
@@ -1532,14 +1688,16 @@ const phases = [
         "doc": "projects/zynq-practice/09-pl-ethernet-dma/README.md",
         "goal": "Сопоставить Ethernet-кадр, поток AXI и буферы SG.",
         "result": "Сошлись байты кадра, маска последнего слова и длины буферов.",
-        "command": "",
+        "command": "python check.py L09",
         "needs": [
           "L06",
           "L08",
           "S46"
         ],
         "track": "zynq",
-        "number": 52
+        "background": [],
+        "lab": true,
+        "number": 47
       },
       {
         "id": "L10",
@@ -1548,13 +1706,17 @@ const phases = [
         "doc": "projects/zynq-practice/10-network-stage-memory/README.md",
         "goal": "По ELF и map-файлам сравнить размещение кода и данных в OCM и DDR.",
         "result": "Области не пересекаются, учтены стек, куча, выравнивание и резерв.",
-        "command": "",
+        "command": "python check.py L10",
         "needs": [
           "L05",
           "L08"
         ],
         "track": "zynq",
-        "number": 53
+        "background": [
+          "S42"
+        ],
+        "lab": true,
+        "number": 48
       },
       {
         "id": "L11",
@@ -1563,22 +1725,142 @@ const phases = [
         "doc": "projects/zynq-practice/11-tftp-ddr/README.md",
         "goal": "Проверить приём тестовых данных и обработку повторов и таймаутов.",
         "result": "Размер и хеш совпали, отказ не оставляет готового к использованию буфера.",
-        "command": "",
+        "command": "python check.py L11",
         "needs": [
           "L08",
           "L10"
         ],
         "track": "zynq",
-        "number": 54
+        "background": [],
+        "lab": true,
+        "number": 49
       }
     ]
   },
   {
     "track": "zynq",
     "label": "Zynq и ПЛИС",
-    "title": "Два ядра, поток и фильтр",
-    "target": "Передайте блок между ядрами, разберите кадр и проверьте фильтр до сквозного опыта.",
+    "title": "Linux, два ядра и обработка потока",
+    "target": "Проверьте драйвер, передайте блок между ядрами и подготовьте фильтр к сквозному опыту.",
     "steps": [
+      {
+        "id": "F09",
+        "kind": "Основы",
+        "name": "От загрузки Zynq до владения DMA-буфером",
+        "doc": "theory/09-linux.md",
+        "goal": "Захват остановлен, но программа ещё показывает старый блок на экране. Разберите, когда буфер можно выдать повторно.",
+        "result": "Буфер A уже обрабатывает CPU, B заполняет DMA, свободных буферов нет. Опиши действия при завершении B в двух вариантах — источник допускает паузу и источник продолжает выдавать отсчёты. По каким статусам программа отличит перегрузку очереди от таймаута устройства?",
+        "command": "",
+        "needs": [
+          "F08"
+        ],
+        "track": "zynq",
+        "background": [
+          "S24",
+          "S36"
+        ],
+        "lab": false,
+        "number": 50
+      },
+      {
+        "id": "driver",
+        "kind": "Разбор примера",
+        "name": "Пример драйвера с IRQ",
+        "doc": "theory/soc-linux/examples/README-driver.md",
+        "goal": "Разберите связь между Device Tree, platform driver, атрибутами sysfs и сигналом IRQ у блока lab_regs.",
+        "result": "Есть журнал чтения статуса, одного события и повторной привязки устройства.",
+        "command": "",
+        "needs": [
+          "regs"
+        ],
+        "track": "zynq",
+        "background": [
+          "S29",
+          "S32"
+        ],
+        "lab": false,
+        "number": 51
+      },
+      {
+        "id": "registers",
+        "kind": "Сквозной проект",
+        "name": "Регистры AXI4-Lite",
+        "doc": "theory/soc-linux/PROJECTS.md#1-управление-своим-axi4-lite-ip-четырьмя-способами",
+        "goal": "Свяжите свой блок с процессором Zynq. Сравните управление из bare-metal, через mmap, UIO и драйвер Linux.",
+        "result": "Одна операция подтверждается журналом программы и захватом ILA. Получено прерывание от логики.",
+        "command": "",
+        "needs": [
+          "L03",
+          "driver",
+          "S46"
+        ],
+        "track": "zynq",
+        "background": [
+          "S27"
+        ],
+        "lab": true,
+        "number": 52
+      },
+      {
+        "id": "L12",
+        "kind": "Практикум Zynq",
+        "name": "Драйвер Linux",
+        "doc": "projects/zynq-practice/12-linux-platform-driver/README.md",
+        "goal": "Передать события через read и poll и исследовать отключение устройства.",
+        "result": "Пройдены сценарии снятия драйвера с открытым файлом и ожидающим читателем.",
+        "command": "python check.py L12",
+        "needs": [
+          "registers"
+        ],
+        "track": "zynq",
+        "background": [
+          "S28",
+          "S30",
+          "S32"
+        ],
+        "lab": true,
+        "number": 53
+      },
+      {
+        "id": "L13",
+        "kind": "Практикум Zynq",
+        "name": "Клиент Linux DMAEngine",
+        "doc": "projects/zynq-practice/13-linux-dmaengine/README.md",
+        "goal": "Организовать приём пакета через штатный DMA-провайдер и завершение операций.",
+        "result": "Доказан возврат владения буфером при успехе и обработке отказа.",
+        "command": "python check.py L13",
+        "needs": [
+          "L05",
+          "L12",
+          "F09"
+        ],
+        "track": "zynq",
+        "background": [
+          "S36",
+          "S37"
+        ],
+        "lab": true,
+        "number": 54
+      },
+      {
+        "id": "dma",
+        "kind": "Сквозной проект",
+        "name": "Поток через FIFO и DMA в DDR",
+        "doc": "theory/soc-linux/PROJECTS.md#3-аппаратный-генератор--fifo--dma--ddr--cpu",
+        "goal": "Доставьте данные аппаратного генератора в память процессора. Сравните один буфер, два чередующихся буфера и кольцо.",
+        "result": "Данные проверены по номерам и содержимому. Есть измерения скорости, задержки и частоты прерываний.",
+        "command": "",
+        "needs": [
+          "L06",
+          "L13"
+        ],
+        "track": "zynq",
+        "background": [
+          "budget"
+        ],
+        "lab": true,
+        "number": 55
+      },
       {
         "id": "L15",
         "kind": "Практикум Zynq",
@@ -1586,13 +1868,19 @@ const phases = [
         "doc": "projects/zynq-practice/15-amp/README.md",
         "goal": "Передать сообщение между двумя ядрами через общую память.",
         "result": "Установлены границы памяти и владелец каждого слота, проверен перезапуск.",
-        "command": "",
+        "command": "python check.py L15",
         "needs": [
           "L05",
           "L12"
         ],
         "track": "zynq",
-        "number": 55
+        "background": [
+          "c-ring",
+          "S19",
+          "S35"
+        ],
+        "lab": true,
+        "number": 56
       },
       {
         "id": "L16",
@@ -1601,13 +1889,16 @@ const phases = [
         "doc": "projects/zynq-practice/16-frame-stream/README.md",
         "goal": "Восстановить кадр по словам, маскам и границам пакета.",
         "result": "После пауз длины и октеты совпадают с исходными кадрами.",
-        "command": "",
+        "command": "python check.py L16",
         "needs": [
+          "F02",
           "L06",
           "L09"
         ],
         "track": "zynq",
-        "number": 56
+        "background": [],
+        "lab": true,
+        "number": 57
       },
       {
         "id": "L17",
@@ -1616,13 +1907,19 @@ const phases = [
         "doc": "projects/zynq-practice/17-fixed-fir/README.md",
         "goal": "Сравнить расчёт на ПК с тремя отводами фильтра в RTL.",
         "result": "Совпали выходы, учтены знаки, паузы и задержка.",
-        "command": "",
+        "command": "python check.py L17",
         "needs": [
+          "F05",
           "L04",
           "L06"
         ],
         "track": "zynq",
-        "number": 57
+        "background": [
+          "F11",
+          "F17"
+        ],
+        "lab": true,
+        "number": 58
       },
       {
         "id": "L18",
@@ -1631,15 +1928,18 @@ const phases = [
         "doc": "projects/zynq-practice/18-capture/README.md",
         "goal": "Провести синтетические данные через очередь, память и сеть.",
         "result": "По журналу видно, где возник первый пропуск или повтор.",
-        "command": "",
+        "command": "python check.py L18",
         "needs": [
           "L09",
           "L13",
           "L16",
-          "L17"
+          "L17",
+          "S47"
         ],
         "track": "zynq",
-        "number": 58
+        "background": [],
+        "lab": true,
+        "number": 59
       }
     ]
   },
@@ -1661,7 +1961,9 @@ const phases = [
           "F05"
         ],
         "track": "zynq",
-        "number": 59
+        "background": [],
+        "lab": true,
+        "number": 60
       },
       {
         "id": "B12",
@@ -1672,10 +1974,13 @@ const phases = [
         "result": "Время запуска и скорость после запуска записаны отдельно. Для скорости указан интервал, число принятых слов и полезных байтов в слове.",
         "command": "",
         "needs": [
-          "B11"
+          "step",
+          "F06"
         ],
         "track": "zynq",
-        "number": 60
+        "background": [],
+        "lab": true,
+        "number": 61
       },
       {
         "id": "B13",
@@ -1689,7 +1994,9 @@ const phases = [
           "B12"
         ],
         "track": "zynq",
-        "number": 61
+        "background": [],
+        "lab": true,
+        "number": 62
       },
       {
         "id": "B15",
@@ -1704,21 +2011,8 @@ const phases = [
           "B14"
         ],
         "track": "zynq",
-        "number": 62
-      },
-      {
-        "id": "S47",
-        "kind": "Глава",
-        "name": "Измерить узкое место тракта, а не только скорость линка",
-        "doc": "theory/soc-linux/chapters/47.md",
-        "goal": "Увеличили буфер вдвое. Передача ускорилась, но далеко не вдвое. Посчитайте, сколько времени тратится на запуск и сколько на сами данные.",
-        "result": "Что нужно измерить, чтобы отличить насыщение DDR от задержки планировщика, если средняя скорость падает одинаково в обоих случаях?",
-        "command": "",
-        "needs": [
-          "S34",
-          "S46"
-        ],
-        "track": "zynq",
+        "background": [],
+        "lab": true,
         "number": 63
       },
       {
@@ -1734,6 +2028,8 @@ const phases = [
           "S47"
         ],
         "track": "zynq",
+        "background": [],
+        "lab": false,
         "number": 64
       }
     ]
@@ -1754,6 +2050,8 @@ const phases = [
         "command": "",
         "needs": [],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 1
       },
       {
@@ -1762,12 +2060,14 @@ const phases = [
         "name": "Передатчик BPSK",
         "doc": "projects/02-bpsk/03-transmitter.md",
         "goal": "Преобразуйте байты в комплексные отсчёты I/Q. Для старта хватит Python 3.10+ без дополнительных библиотек.",
-        "result": "Тесты TransmitterTests сверяют двоичный формат и длительность символов. Все четыре проверки завершаются с OK.",
+        "result": "Тесты TransmitterTests сверяют двоичный формат и длительность символов. Все проверки завершаются с OK.",
         "command": "python check.py 3",
         "needs": [
           "F03"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 2
       },
       {
@@ -1782,6 +2082,8 @@ const phases = [
           "F03"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 3
       },
       {
@@ -1796,6 +2098,8 @@ const phases = [
           "F04"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 4
       },
       {
@@ -1810,6 +2114,8 @@ const phases = [
           "F04"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 5
       }
     ]
@@ -1833,6 +2139,8 @@ const phases = [
           "F04"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 6
       },
       {
@@ -1847,6 +2155,8 @@ const phases = [
           "F13"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 7
       },
       {
@@ -1861,6 +2171,8 @@ const phases = [
           "F13"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 8
       },
       {
@@ -1875,6 +2187,8 @@ const phases = [
           "F14"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 9
       }
     ]
@@ -1897,6 +2211,8 @@ const phases = [
           "F13"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 10
       },
       {
@@ -1911,6 +2227,8 @@ const phases = [
           "F15"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 11
       },
       {
@@ -1926,6 +2244,8 @@ const phases = [
           "F15"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 12
       },
       {
@@ -1940,6 +2260,8 @@ const phases = [
           "F16"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 13
       }
     ]
@@ -1962,6 +2284,8 @@ const phases = [
           "F04"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 14
       },
       {
@@ -1978,6 +2302,8 @@ const phases = [
           "F16"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 15
       },
       {
@@ -1992,6 +2318,8 @@ const phases = [
           "F17"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 16
       },
       {
@@ -2006,6 +2334,8 @@ const phases = [
           "F17"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 17
       },
       {
@@ -2020,6 +2350,8 @@ const phases = [
           "F18"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": true,
         "number": 18
       }
     ]
@@ -2040,6 +2372,8 @@ const phases = [
         "command": "",
         "needs": [],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 19
       },
       {
@@ -2054,6 +2388,8 @@ const phases = [
           "S38"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 20
       },
       {
@@ -2069,6 +2405,8 @@ const phases = [
           "S38"
         ],
         "track": "dsp",
+        "background": [],
+        "lab": false,
         "number": 21
       }
     ]
@@ -2094,6 +2432,8 @@ const phases = [
           "ber"
         ],
         "track": "extra",
+        "background": [],
+        "lab": true,
         "number": 1
       },
       {
@@ -2111,6 +2451,8 @@ const phases = [
           "F12"
         ],
         "track": "extra",
+        "background": [],
+        "lab": true,
         "number": 2
       }
     ]

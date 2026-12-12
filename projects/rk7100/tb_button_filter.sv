@@ -41,6 +41,11 @@ module tb_button_filter;
         hold_level(1, 500, 1);
         check_transition(0);
         hold_level(0, 32, 0);
+        // Bounce on release as well. Each change restarts the stability interval.
+        hold_level(1, 20_000, 0);
+        hold_level(0, 100, 0);
+        hold_level(1, 40_000, 0);
+        hold_level(0, 200, 0);
         check_transition(1);
         hold_level(1, 32, 1);
         $display("PASS button_filter");

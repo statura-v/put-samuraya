@@ -14,8 +14,11 @@ import markdown
 from build_roadmap import ROOT, ordered
 
 
-def render(source, paths, *, lesson=True):
+def render(source, paths, *, lesson=True, project=None):
     text = source.read_text(encoding="utf-8").split("\n", 1)[1]
+    if project is not None:
+        sections = re.split(r"^## (\d+)\. [^\n]*\n", text, flags=re.M)
+        text = dict(zip(sections[1::2], sections[2::2]))[project]
     text = text.split("<!-- interactive-links -->")[0].rstrip()
     result = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
 
@@ -35,6 +38,8 @@ def render(source, paths, *, lesson=True):
                     image.seek(16)
                     w, h = struct.unpack(">II", image.read(8))
             return f'src="{escape(value, quote=True)}" width="{int(w)}" height="{int(h)}"'
+        elif (path, unquote(target.fragment)) in paths:
+            value = paths[path, unquote(target.fragment)]
         elif path in paths:
             value = paths[path]
         else:
@@ -61,15 +66,23 @@ def main():
     steps = [s for phase in ordered() for s in phase["steps"]]
     chapters = {ROOT / s["doc"]: s["id"] for s in steps
                 if re.fullmatch(r"[SF]\d\d", s["id"])}
-    labs = {ROOT / s["doc"]: s["id"] for s in steps if s["doc"].startswith("projects/") and s["doc"].endswith(".md")}
+    labs = {s["id"]: s["doc"] for s in steps if s["lab"]}
     book_links = {path: "#" + key for path, key in chapters.items()}
-    lab_links = {path: "#" + key for path, key in labs.items()}
+    lab_links = {}
+    for key, doc in labs.items():
+        file, _, fragment = doc.partition("#")
+        path = ROOT / file
+        lab_links[(path, fragment) if fragment else path] = "#" + key
     for path, anchor in lab_links.items():
         book_links[path] = "labs.html" + anchor
     for path, key in chapters.items():
         lab_links[path] = "book.html#" + key
     bodies = {key: render(path, book_links) for path, key in chapters.items()}
-    tasks = {key: render(path, lab_links, lesson=False) for path, key in labs.items()}
+    tasks = {}
+    for key, doc in labs.items():
+        file, _, fragment = doc.partition("#")
+        number = fragment.split("-")[0] if fragment else None
+        tasks[key] = render(ROOT / file, lab_links, lesson=False, project=number)
     path = ROOT / "docs/chapters.js"
     glossary = (ROOT / "theory/GLOSSARY.md").read_text(encoding="utf-8")
     terms = dict(re.findall(r"^\| ([^|]+?) \| ([^|]+?) \|$", glossary, flags=re.M))

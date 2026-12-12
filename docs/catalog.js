@@ -2,15 +2,17 @@
 
 const get = id => document.getElementById(id);
 const small = matchMedia("(max-width:900px)");
-const items = phases.flatMap(p=>p.steps).filter(s=>Object.hasOwn(labs,s.id));
+const steps = phases.flatMap(p=>p.steps);
+const items = steps.filter(s=>Object.hasOwn(labs,s.id));
+const board = items.filter(s=>/^[LZ]\d\d$/.test(s.id));
 const sections = [
-  ["Zynq-7100 · лабораторные работы", items.filter(s=>/^L\d\d$/.test(s.id)).sort((a,b)=>a.id.localeCompare(b.id))],
-  ["Zynq-7100 · подготовка", items.filter(s=>/^Z\d\d$/.test(s.id)).sort((a,b)=>a.id.localeCompare(b.id))],
+  ["Zynq-7100 · 3 вводных задания и 18 работ", board],
   ["Задачи на C", ["c-bits","c-emmc","c-ring"].map(id=>items.find(s=>s.id===id))],
   ["Цифровая связь · Python", items.filter(s=>s.track==="dsp")],
   ["AXI4-Stream · SystemVerilog", items.filter(s=>s.id==="source"||s.id==="step")],
-  ["RK-ZYNQ7100-F · примеры", items.filter(s=>/^B\d\d$/.test(s.id)).sort((a,b)=>a.id.localeCompare(b.id))],
-  ["Rockchip RK3568", items.filter(s=>/^R\d\d$/.test(s.id))]
+  ["RK-ZYNQ7100-F · примеры", items.filter(s=>/^B\d\d$/.test(s.id))],
+  ["Rockchip RK3568", items.filter(s=>/^R\d\d$/.test(s.id))],
+  ["Сквозные проекты и проверка", ["registers","ipc","dma","check","ad9361"].map(id=>items.find(s=>s.id===id))]
 ];
 const progressKey = "rtl-bpsk.practice.progress.v1";
 const git = "https://github.com/statura-v/put-samuraya/";
@@ -74,6 +76,29 @@ function nextLink(id,step,label) {
   if(step){a.href="#"+step.id; a.textContent=label+step.name;}
 }
 
+function preparation(step) {
+  const box=get("prepare");
+  box.replaceChildren();
+  for (const [label,keys] of [["Сначала",step.needs],["Повторить из других разделов",step.background]]) {
+    if (!keys.length) continue;
+    const row=add(box,"div");
+    add(row,"b",label);
+    for (const id of keys) {
+      const s=steps.find(x=>x.id===id);
+      const a=add(row,"a",s.name);
+      if(s.lab) a.href="#"+id;
+      else if(/^[SF]\d\d$/.test(id)) a.href="book.html#"+id;
+      else a.href="index.html#"+id;
+    }
+  }
+  if (step.command) {
+    const row=add(box,"div");
+    add(row,"b","Из корня сборника");
+    add(row,"code",step.command);
+  }
+  box.hidden=!box.childElementCount;
+}
+
 function render() {
   active=items.find(step=>step.id===location.hash.slice(1));
   get("find").value="";
@@ -87,11 +112,28 @@ function render() {
   if(active){
     const [label,group]=sections.find(([,g])=>g.includes(active));
     const i=group.indexOf(active);
-    get("eyebrow").textContent=label+" · "+(i+1)+" из "+group.length;
+    const title = group===board ? "Маршрут Zynq-7100 · "+active.id : label;
+    get("eyebrow").textContent=title+" · "+(i+1)+" из "+group.length;
     get("heading").textContent=active.name;
     get("route").href="index.html#"+active.id;
     get("source").href=git+"blob/main/"+active.doc;
+    preparation(active);
     article.innerHTML=labs[active.id];
+    if (group===board) {
+      const start = article.querySelector('p:nth-of-type(2)');
+      if (start?.firstElementChild?.textContent==="Перед началом" && start.querySelector("a")) {
+        const already = new Set([...get("prepare").querySelectorAll("a")].map(a=>a.href));
+        for(const link of start.querySelectorAll("a")) {
+          if(!already.has(link.href)) get("prepare").firstElementChild.append(link);
+        }
+        start.remove();
+      }
+      const model = [...article.querySelectorAll("p")].find(p=>p.textContent.startsWith("Модель на ПК ·"));
+      if (model) {
+        const jump = add(get("prepare").lastElementChild,"button","К функции ↓");
+        jump.onclick = ()=>model.previousElementSibling.scrollIntoView({block:"start"});
+      }
+    }
     const book="https://statura-v.github.io/put-samuraya/book.html#";
     for (const a of article.querySelectorAll("a[href]")){
       if(a.href.startsWith(book)) a.href="book.html"+a.hash;
@@ -115,7 +157,7 @@ function render() {
     nextLink("back",group[i-1],"← ");
     nextLink("forward",group[i+1],"Далее → ");
   } else {
-    get("eyebrow").textContent=items.length+" заданий · "+sections.length+" разделов";
+    get("eyebrow").textContent="Занятий · "+items.length+"   /   Разделов · "+sections.length;
     get("heading").textContent="Практикумы";
   }
   document.title=get("heading").textContent+" · Книжка по практике";
