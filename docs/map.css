@@ -208,6 +208,9 @@ footer { margin: 35px 0; padding-top: 20px; font-size: 14px; border-top: 1px sol
 #tracks button[aria-pressed=true] small {color:var(--ink)}
 .mastery,.test-score {display:block;font:600 13px var(--ui, "Segoe UI",sans-serif);color:var(--green);margin-top:7px}
 .test-score:empty {display:none}
+.shortcuts {justify-content:flex-start; flex-wrap:wrap; gap:9px 18px; margin:-6px 0 24px; color:var(--green)}
+.shortcuts a:first-child {font-weight:700; color:var(--ink)}
+@media(max-width:580px) {nav.shortcuts a:last-child {display:inline}}
 .extras {margin-top:25px;padding:14px 18px;border:1px solid var(--edge);border-radius:11px;background:white}
 .extras summary {font-weight:650;cursor:pointer}
 .extras p {margin:10px 0;color:var(--muted)}

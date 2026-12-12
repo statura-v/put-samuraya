@@ -47,6 +47,7 @@ function makeContents() {
   links.clear();
   element("list").replaceChildren();
   element("track").value = activeTrack;
+  element("board-guide").hidden = activeTrack !== "zynq";
   element("toc-label").textContent = "Оглавление направления";
   for (const [index, phase] of phases.filter(p => p.track === activeTrack).entries()) {
     const lessons = phase.steps.filter(s => Object.hasOwn(chapters, s.id));

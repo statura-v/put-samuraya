@@ -1576,6 +1576,76 @@ const phases = [
   {
     "track": "zynq",
     "label": "Zynq и ПЛИС",
+    "title": "Два ядра, поток и фильтр",
+    "target": "Передайте блок между ядрами, разберите кадр и проверьте фильтр до сквозного опыта.",
+    "steps": [
+      {
+        "id": "L15",
+        "kind": "Практикум Zynq",
+        "name": "Обмен между ядрами Cortex-A9",
+        "doc": "projects/zynq-practice/15-amp/README.md",
+        "goal": "Передать сообщение между двумя ядрами через общую память.",
+        "result": "Установлены границы памяти и владелец каждого слота, проверен перезапуск.",
+        "command": "",
+        "needs": [
+          "L05",
+          "L12"
+        ],
+        "track": "zynq",
+        "number": 55
+      },
+      {
+        "id": "L16",
+        "kind": "Практикум Zynq",
+        "name": "Разбор Ethernet-кадра в потоке AXI4-Stream",
+        "doc": "projects/zynq-practice/16-frame-stream/README.md",
+        "goal": "Восстановить кадр по словам, маскам и границам пакета.",
+        "result": "После пауз длины и октеты совпадают с исходными кадрами.",
+        "command": "",
+        "needs": [
+          "L06",
+          "L09"
+        ],
+        "track": "zynq",
+        "number": 56
+      },
+      {
+        "id": "L17",
+        "kind": "Практикум Zynq",
+        "name": "Фильтр FIR с фиксированной точкой",
+        "doc": "projects/zynq-practice/17-fixed-fir/README.md",
+        "goal": "Сравнить расчёт на ПК с тремя отводами фильтра в RTL.",
+        "result": "Совпали выходы, учтены знаки, паузы и задержка.",
+        "command": "",
+        "needs": [
+          "L04",
+          "L06"
+        ],
+        "track": "zynq",
+        "number": 57
+      },
+      {
+        "id": "L18",
+        "kind": "Практикум Zynq",
+        "name": "Сбор и передача тестовых данных",
+        "doc": "projects/zynq-practice/18-capture/README.md",
+        "goal": "Провести синтетические данные через очередь, память и сеть.",
+        "result": "По журналу видно, где возник первый пропуск или повтор.",
+        "command": "",
+        "needs": [
+          "L09",
+          "L13",
+          "L16",
+          "L17"
+        ],
+        "track": "zynq",
+        "number": 58
+      }
+    ]
+  },
+  {
+    "track": "zynq",
+    "label": "Zynq и ПЛИС",
     "title": "GTX, Aurora и измерения",
     "target": "Сравните физический канал, кодирование и полезную скорость. Подготовьте воспроизводимый отчёт.",
     "steps": [
@@ -1591,7 +1661,7 @@ const phases = [
           "F05"
         ],
         "track": "zynq",
-        "number": 55
+        "number": 59
       },
       {
         "id": "B12",
@@ -1605,7 +1675,7 @@ const phases = [
           "B11"
         ],
         "track": "zynq",
-        "number": 56
+        "number": 60
       },
       {
         "id": "B13",
@@ -1619,7 +1689,7 @@ const phases = [
           "B12"
         ],
         "track": "zynq",
-        "number": 57
+        "number": 61
       },
       {
         "id": "B15",
@@ -1634,7 +1704,7 @@ const phases = [
           "B14"
         ],
         "track": "zynq",
-        "number": 58
+        "number": 62
       },
       {
         "id": "S47",
@@ -1649,7 +1719,7 @@ const phases = [
           "S46"
         ],
         "track": "zynq",
-        "number": 59
+        "number": 63
       },
       {
         "id": "F12",
@@ -1664,7 +1734,7 @@ const phases = [
           "S47"
         ],
         "track": "zynq",
-        "number": 60
+        "number": 64
       }
     ]
   },

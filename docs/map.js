@@ -139,6 +139,7 @@ function renderTrack(key) {
   byId("route").replaceChildren();
   const first = steps.find(s => /^[FS]\d\d$/.test(s.id));
   byId("library").href = "book.html#" + (first?.id || "S01");
+  byId("board-links").hidden = key !== "zynq";
   byId("subtitle").textContent = track === "extra" ? trackNames.get(track) :
     trackNames.get(track) + " · Свой порядок занятий и отдельный прогресс";
   for (const [index, phase] of phases.filter(p => p.track === track).entries()) {
@@ -240,6 +241,7 @@ smallScreen.addEventListener("change", () => {
   select(current, false);
 });
 if (local) {
+  byId("board-all").href = course + "lab-zynq-practice-README";
   byId("guide").href = course + "roadmap";
   byId("course").href = course + "glossary";
 }

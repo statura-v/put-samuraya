@@ -205,18 +205,29 @@
 | 53 | [Сетевой этап после FSBL](projects/zynq-practice/10-network-stage-memory/README.md) | Практикум Zynq | 45, 50 |
 | 54 | [TFTP в DDR](projects/zynq-practice/11-tftp-ddr/README.md) | Практикум Zynq | 50, 53 |
 
-### 8. GTX, Aurora и измерения
+### 8. Два ядра, поток и фильтр
+
+Передайте блок между ядрами, разберите кадр и проверьте фильтр до сквозного опыта.
+
+| Шаг | Занятие | Раздел | Сначала |
+|---|---|---|---|
+| 55 | [Обмен между ядрами Cortex-A9](projects/zynq-practice/15-amp/README.md) | Практикум Zynq | 45, 39 |
+| 56 | [Разбор Ethernet-кадра в потоке AXI4-Stream](projects/zynq-practice/16-frame-stream/README.md) | Практикум Zynq | 46, 52 |
+| 57 | [Фильтр FIR с фиксированной точкой](projects/zynq-practice/17-fixed-fir/README.md) | Практикум Zynq | 44, 46 |
+| 58 | [Сбор и передача тестовых данных](projects/zynq-practice/18-capture/README.md) | Практикум Zynq | 52, 47, 56, 57 |
+
+### 9. GTX, Aurora и измерения
 
 Сравните физический канал, кодирование и полезную скорость. Подготовьте воспроизводимый отчёт.
 
 | Шаг | Занятие | Раздел | Сначала |
 |---|---|---|---|
-| 55 | [GTX и счётчики IBERT](projects/rk7100/B11.md) | Пример RK7100 | 6 |
-| 56 | [Канал Aurora 8B/10B](projects/rk7100/B12.md) | Пример RK7100 | 55 |
-| 57 | [Канал Aurora 64B/66B](projects/rk7100/B13.md) | Пример RK7100 | 56 |
-| 58 | [UDP и интерфейс XGMII](projects/rk7100/B15.md) | Пример RK7100 | 57, 51 |
-| 59 | [Измерить узкое место тракта, а не только скорость линка](https://statura-v.github.io/put-samuraya/book.html#S47) | Глава | 40, 34 |
-| 60 | [Как измерить результат и передать проект коллеге](https://statura-v.github.io/put-samuraya/book.html#F12) | Основы | 34, 59 |
+| 59 | [GTX и счётчики IBERT](projects/rk7100/B11.md) | Пример RK7100 | 6 |
+| 60 | [Канал Aurora 8B/10B](projects/rk7100/B12.md) | Пример RK7100 | 59 |
+| 61 | [Канал Aurora 64B/66B](projects/rk7100/B13.md) | Пример RK7100 | 60 |
+| 62 | [UDP и интерфейс XGMII](projects/rk7100/B15.md) | Пример RK7100 | 61, 51 |
+| 63 | [Измерить узкое место тракта, а не только скорость линка](https://statura-v.github.io/put-samuraya/book.html#S47) | Глава | 40, 34 |
+| 64 | [Как измерить результат и передать проект коллеге](https://statura-v.github.io/put-samuraya/book.html#F12) | Основы | 34, 63 |
 
 ## Модуляция и ЦОС
 
