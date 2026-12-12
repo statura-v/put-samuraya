@@ -140,6 +140,7 @@ function renderTrack(key) {
   const first = steps.find(s => /^[FS]\d\d$/.test(s.id));
   byId("library").href = "book.html#" + (first?.id || "S01");
   byId("board-links").hidden = key !== "zynq";
+  byId("dsp-links").hidden = key !== "dsp";
   byId("subtitle").textContent = track === "extra" ? trackNames.get(track) :
     trackNames.get(track) + " · Свой порядок занятий и отдельный прогресс";
   for (const [index, phase] of phases.filter(p => p.track === track).entries()) {

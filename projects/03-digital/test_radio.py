@@ -1,0 +1,139 @@
+"""Fixed examples and independent receiver checks for radio.py."""
+
+import cmath
+import math
+import unittest
+
+from radio import correct_phase, decide, ofdm, prefix, qam16, qpsk
+
+# Positions 0x0 ... 0xF from the published mapping, independent of both functions.
+CENTRES = [
+    -3-3j, -3-1j, -3+3j, -3+1j,
+    -1-3j, -1-1j, -1+3j, -1+1j,
+     3-3j,  3-1j,  3+3j,  3+1j,
+     1-3j,  1-1j,  1+3j,  1+1j,
+]
+
+
+class Samples(unittest.TestCase):
+    def assert_samples(self, actual, expected):
+        self.assertIsInstance(actual, list)
+        self.assertEqual(len(actual), len(expected))
+        for index, (got, want) in enumerate(zip(actual, expected)):
+            self.assertLessEqual(abs(got - want), 1e-9, f"sample {index}: {got} vs {want}")
+
+
+class QPSK(Samples):
+    def test_all_pairs(self):
+        self.assert_samples(qpsk(b"\x1b"), [1+1j, -1+1j, 1-1j, -1-1j])
+
+    def test_byte_boundary(self):
+        self.assert_samples(qpsk(b"\xff\x00"), [-1-1j]*4 + [1+1j]*4)
+
+    def test_empty(self):
+        self.assert_samples(qpsk(b""), [])
+
+
+class Pilot(Samples):
+    def test_quarter_turn(self):
+        self.assert_samples(correct_phase(-1+1j, [-1-1j, 1+1j]), [-1+1j, 1-1j])
+
+    def test_rotation_without_gain_correction(self):
+        original = [0j, 0.25-2j, -5+1j, 1+1j]
+        for angle in (0, math.pi, -math.pi/2, math.radians(27), -0.75, 0.6):
+            with self.subTest(angle=angle):
+                turn = cmath.exp(1j*angle)
+                points = [s*turn for s in original]
+                saved = points.copy()
+                self.assert_samples(correct_phase(2*(1+1j)*turn, points), original)
+                self.assertEqual(points, saved)
+
+    def test_bad_pilot_and_empty_data(self):
+        with self.assertRaises(ValueError):
+            correct_phase(0j, [])
+        self.assert_samples(correct_phase(1+1j, []), [])
+
+
+class QAM(Samples):
+    def test_distinct_axes(self):
+        self.assert_samples(qam16(b"\x69"), [-1+3j, 3-1j])
+
+    def test_levels(self):
+        self.assert_samples(qam16(bytes.fromhex("01 23 45 67 89 ab cd ef")), CENTRES)
+
+    def test_empty(self):
+        self.assert_samples(qam16(b""), [])
+
+
+class Decision(unittest.TestCase):
+    def test_centres(self):
+        for label, point in enumerate(CENTRES):
+            self.assertEqual(decide(point), label)
+
+    def test_thresholds(self):
+        for point, label in [(-2-2j,5), (0j,15), (2+2j,10), (-2.001-0.001j,1), (2-2j,9)]:
+            with self.subTest(point=point):
+                self.assertEqual(decide(point), label)
+
+    def test_noise_and_saturation(self):
+        self.assertEqual(decide(-0.4+1.8j), 7)
+        self.assertEqual(decide(15-12j), 8)
+
+
+class OFDM(Samples):
+    def test_dc_and_impulse(self):
+        self.assert_samples(ofdm([4+0j,0j,0j,0j]), [1+0j]*4)
+        self.assert_samples(ofdm([1+0j]*8), [1+0j]+[0j]*7)
+
+    def test_rotation_sign(self):
+        self.assert_samples(ofdm([0j,4+0j,0j,0j]), [1,1j,-1,-1j])
+
+    def test_receiver_recovers_bins(self):
+        for bins in ([1-1j], [1j, 2, -1j], [0,1,1,0,0,0,0,0], [1j,0,0,-1+1j]):
+            original = list(bins)
+            samples = ofdm(bins)
+            self.assertEqual(bins, original)
+            size = len(original)
+            self.assertEqual(len(samples), size)
+            recovered = [sum(x*cmath.exp(-2j*math.pi*k*n/size) for n,x in enumerate(samples))
+                         for k in range(size)]
+            self.assert_samples(recovered, original)
+
+    def test_zero_length(self):
+        with self.assertRaises(ValueError):
+            ofdm([])
+
+
+class Prefix(Samples):
+    def test_short_copy(self):
+        original = [1j,2j,3j,4j]
+        self.assert_samples(prefix(original,2), [3j,4j,1j,2j,3j,4j])
+        self.assertEqual(original, [1j,2j,3j,4j])
+
+    def test_boundaries(self):
+        data = [1j, 2j, 3j]
+        self.assert_samples(prefix(data,3), data*2)
+        self.assert_samples(prefix(data,0), data)
+        self.assertIsNot(prefix(data,0), data)
+        self.assert_samples(prefix([],0), [])
+
+    def test_bad_length(self):
+        for n in (-1,4):
+            with self.assertRaises(ValueError):
+                prefix([1,2,3], n)
+
+
+class Combined(Samples):
+    def test_all_labels(self):
+        points = qam16(bytes.fromhex("01 23 45 67 89 ab cd ef"))
+        self.assertEqual([decide(z) for z in points], list(range(16)))
+
+    def test_two_carriers_and_prefix(self):
+        signal = prefix(ofdm([0j,1,1,0,0,0,0,0]),2)
+        self.assertEqual(len(signal), 10)
+        self.assert_samples(signal[:2], signal[-2:])
+        self.assertAlmostEqual(abs(signal[2]-0.25), 0.0, places=9)
+
+
+if __name__ == "__main__":
+    unittest.main()

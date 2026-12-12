@@ -1,4 +1,4 @@
-"""Build the 59 illustrated chapters for GitHub Pages from their Markdown sources."""
+"""Build the illustrated chapters for GitHub Pages from their Markdown sources."""
 
 import argparse
 from html import escape, unescape

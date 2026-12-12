@@ -35,6 +35,27 @@ def check_examples(page):
     for sample, expected in [(-15, 1), (-14, 0), (-13, 0)]:
         assert model("F04", sample)["value"].endswith("бит " + str(expected))
     assert model("F11", 2, 9)["items"] == [8, 1]
+    for pair, bits in enumerate(["00", "01", "11", "10"]):
+        x = -1 if bits[1] == "1" else 1
+        y = -1 if bits[0] == "1" else 1
+        assert model("F13", pair)["value"] == f"{bits} → ({x}; {y})"
+    for angle in (-90, 27, 180):
+        assert model("F14", angle, True)["value"].endswith("· 0°")
+        assert model("F14", angle, False)["value"].endswith(f"· {angle}°")
+    gray = ["00", "01", "11", "10"]
+    for i, x in enumerate([-3, -1, 1, 3]):
+        for j, y in enumerate([-3, -1, 1, 3]):
+            bits = gray[i] + gray[j]
+            assert model("F15", i, j)["value"] == f"{bits} → ({x}; {y})"
+            assert model("F16", x, y)["value"].startswith("Метка " + bits)
+    assert "0111" in model("F16", -0.4, 1.8)["value"]
+    assert "0110" in model("F16", -0.4, 2)["value"]
+    assert model("F17", 0, 1)["value"].endswith("· 0 %")
+    assert model("F17", 0.5, 0)["value"].endswith("· 0 %")
+    assert not model("F17", 0.5, 1)["value"].endswith("· 0 %")
+    for guard in range(5):
+        for delay in range(5):
+            assert model("F18", guard, delay)["value"].endswith("позиций " + str(max(0, delay-guard)))
 
 
 # Use the actual shuffled radio inputs, not a second implementation of grading.

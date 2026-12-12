@@ -263,7 +263,7 @@ def populate_nav(parts, chaps, pages):
     <h2>{ref("zynq","Zynq и ПЛИС")}</h2>
     <p>От первого регистра и тактовой диаграммы перейдите к AXI, программируемой логике, прерываниям и переносу данных в DDR.</p>
     <h2>{ref("dsp","Модуляция и ЦОС")}</h2>
-    <p>Поверните созвездие BPSK, проверьте решение при шуме и исследуйте пропускную способность цифрового тракта.</p>
+    <p>Перейдите от BPSK к QPSK и 16-QAM. Разделите поднесущие OFDM, подберите циклический префикс и проверьте приём в канале с эхом.</p>
     <h2>Как заниматься</h2>
     <p>В конце каждой главы есть три вопроса. Варианты в браузере перемешиваются. Сравнивайте ответы по смыслу. По ссылкам в конце главы открываются опыт и проверка с объяснениями. Для работы без сети откройте docs/book.html в скачанном репозитории.</p>
     <p>Исходные номера S и F рядом с заголовками помогают сверять главы со ссылками в практикумах. На страницах 1–17 сохранён атлас загрузки и Device Tree.</p>
@@ -418,7 +418,9 @@ def main():
         dest={"kind":fitz.LINK_GOTO,"page":numbers[p.key]-1,"to":fitz.Point(0,positions[p.key]),"zoom":0}
         toc.append([p.level,p.title,numbers[p.key],dest])
     result.set_toc(toc)
-    result.set_metadata(dict(title="Книжка по практике · FPGA, SoC и Embedded Linux",subject="Три направления, 59 опытов и 177 вопросов для самопроверки"))
+    count = sum(len(items) for items in chaps.values())
+    result.set_metadata(dict(title="Книжка по практике · FPGA, SoC и Embedded Linux",
+                             subject=f"Три направления, {count} опытов и {3*count} вопросов для самопроверки"))
     args.output.parent.mkdir(parents=True,exist_ok=True)
     # Keeping the temporary PDF on the output volume makes replacement atomic
     # even when this script is launched from a different disk.

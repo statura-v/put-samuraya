@@ -8,9 +8,21 @@
 |---|---|---|
 | **Процессоры и Linux** · 37 глав | Проследить запуск платы, разобраться с памятью и выяснить, почему два потока теряют данные | [Читать](https://statura-v.github.io/put-samuraya/book.html#S01) · [Карта](https://statura-v.github.io/put-samuraya/#cpu) |
 | **Zynq и ПЛИС** · 17 глав | Собрать схему из регистров, передать пакет по AXI и записать его в память | [Читать](https://statura-v.github.io/put-samuraya/book.html#F01) · [Карта](https://statura-v.github.io/put-samuraya/#zynq) |
-| **Модуляция и ЦОС** · 5 глав | Превратить байты в сигнал, добавить шум и проверить, удалось ли восстановить сообщение | [Читать](https://statura-v.github.io/put-samuraya/book.html#F03) · [Карта](https://statura-v.github.io/put-samuraya/#dsp) |
+| **Модуляция и ЦОС** · 11 глав | Перейти от BPSK к QPSK и 16-QAM, разделить поднесущие OFDM и подобрать префикс | [Читать](https://statura-v.github.io/put-samuraya/book.html#F03) · [Карта](https://statura-v.github.io/put-samuraya/#dsp) |
 
 [Пошаговое оглавление](ROADMAP.md) · [Словарь](theory/GLOSSARY.md) · [Журнал занятий](theory/soc-linux/PROGRESS.md) · [Скачать PDF](theory/soc-linux/materials/rk3568-zynq-boot-guide.pdf)
+
+## Модуляция и ЦОС
+
+Для первого прохода достаточно браузера. Каждая глава заканчивается коротким тестом с объяснениями.
+
+| Что попробовать | Глава и опыт | Написать на Python |
+|---|---|---|
+| Выбрать два бита и повернуть созвездие | [QPSK](https://statura-v.github.io/put-samuraya/book.html#F13) · [Пилот](https://statura-v.github.io/put-samuraya/book.html#F14/lab) | [Передатчик](projects/03-digital/qpsk.md) · [Коррекция фазы](projects/03-digital/pilot.md) |
+| Разместить четыре бита в точке и сдвинуть её через границу | [16-QAM](https://statura-v.github.io/put-samuraya/book.html#F15) · [Приём в шуме](https://statura-v.github.io/put-samuraya/book.html#F16/lab) | [Созвездие](projects/03-digital/qam.md) · [Приёмник](projects/03-digital/decision.md) |
+| Разделить два тона и проверить влияние эха | [OFDM](https://statura-v.github.io/put-samuraya/book.html#F17) · [Префикс](https://statura-v.github.io/put-samuraya/book.html#F18/lab) | [Обратное ДПФ](projects/03-digital/ofdm.md) · [Защита от эха](projects/03-digital/prefix.md) |
+
+QPSK и QAM задают, как биты превращаются в точки. OFDM позволяет передать сразу несколько таких точек на разных частотах. [Весь практикум с тестами](projects/03-digital/README.md)
 
 ## Задачи для RK-ZYNQ7100-F
 
@@ -19,6 +31,8 @@
 - [eMMC и microSD](projects/zynq-practice/14-emmc/README.md) — найдите оба накопителя на схеме и определите, с какого из них Linux читает корневую файловую систему. Для [проверки диапазона блоков](projects/c-basics/emmc.md) запустите `python check.py emmc`.
 - [EEPROM на I²C](projects/zynq-practice/02-eeprom/README.md) — разберите настройки платы и проверьте контрольную сумму записи.
 - [Загрузчик FSBL](projects/zynq-practice/01-fsbl/README.md) · [Прерывания](projects/zynq-practice/03-axi-interrupts/README.md) · [DMA в DDR](projects/zynq-practice/04-simple-dma/README.md) · [Ethernet](projects/zynq-practice/07-ethernet-phy-mdio/README.md) · [Драйвер Linux](projects/zynq-practice/12-linux-platform-driver/README.md)
+
+В [работах 15–18](projects/zynq-practice/README.md) можно продолжить путь от [обмена между ядрами](projects/zynq-practice/15-amp/README.md) к [разбору кадров](projects/zynq-practice/16-frame-stream/README.md), [фильтру FIR](projects/zynq-practice/17-fixed-fir/README.md) и [сбору данных](projects/zynq-practice/18-capture/README.md).
 
 ## Первое занятие
 
@@ -72,6 +86,8 @@
 
 ### Процессоры и Linux
 
+[Три задачи на C](projects/c-basics/README.md) — [битовые поля](projects/c-basics/bits.md), [границы чтения eMMC](projects/c-basics/emmc.md) и [владение буфером](projects/c-basics/ring.md). Для проверок нужен GCC или Clang.
+
 [Семь работ для Rockchip RK3568](projects/rk3568/README.md) охватывают журнал загрузки, Device Tree, Barebox и Ethernet. Чтобы начать с компьютера, реализуйте [проверку порядка стадий UART](projects/rk3568/R01.md) и выполните `python check.py rk3568`.
 
 ### Zynq и ПЛИС
@@ -96,7 +112,7 @@
 | [Приёмник BPSK](projects/02-bpsk/04-receiver.md) | Декодирование записи с шумом | `python check.py 4` |
 | [Битовые ошибки и BER](projects/02-bpsk/05-bit-errors.md) | Число ошибок и сравнение окон приёма | `python check.py 5` |
 
-Весь модем проверяется командой `python check.py python`.
+Модем BPSK проверяется командой `python check.py python`. Для следующих шести задач запустите `python check.py radio`. Команды для отдельных функций есть в [условиях](projects/03-digital/README.md).
 
 ## Совместные опыты по желанию
 
@@ -106,6 +122,6 @@
 
 ## Материалы и проверки
 
-- [Оглавление всех 59 глав](theory/README.md) · [Примеры для SoC и Linux](theory/soc-linux/README.md) · [Практикум DTS/DTB](theory/soc-linux/materials/rk3568-zynq-dt-lab.zip).
+- [Оглавление всех 65 глав](theory/README.md) · [Примеры для SoC и Linux](theory/soc-linux/README.md) · [Практикум DTS/DTB](theory/soc-linux/materials/rk3568-zynq-dt-lab.zip).
 - Для работы без сети скачайте репозиторий и откройте [docs/index.html](docs/index.html) или [тренажёр с моделями](theory/soc-linux/workbench.html).
 - `python check.py materials` проверяет карту, порядок тем, внутренние ссылки и данные лабораторных работ. Для проверки реальной платы нужны измерения из условий соответствующих заданий.

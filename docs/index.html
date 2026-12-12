@@ -36,13 +36,21 @@
       </div>
       <section class="progress" aria-label="Прогресс">
         <div><strong id="counter" aria-live="polite"></strong><button id="clear" hidden>Сбросить</button></div>
-        <progress id="meter" aria-label="Выполнено шагов" max="113" value="0"></progress>
+        <progress id="meter" aria-label="Выполнено шагов" max="1" value="0"></progress>
         <div class="mastery" id="mastery"></div>
       </section>
     </div>
     <noscript>Для отметок прогресса включите JavaScript. <a href="https://github.com/statura-v/put-samuraya/blob/main/ROADMAP.md">Все задачи доступны на GitHub</a>.</noscript>
 
     <nav id="tracks" aria-label="Направления обучения"></nav>
+    <nav id="dsp-links" class="shortcuts" hidden aria-label="Разделы цифровой связи">
+      <a href="book.html#F03">BPSK</a>
+      <a href="book.html#F13">QPSK</a>
+      <a href="book.html#F15">16-QAM</a>
+      <a href="book.html#F17">OFDM</a>
+      <a href="book.html#F18/lab">Опыт с эхом</a>
+      <a href="#qpsk">Задачи на Python</a>
+    </nav>
     <nav id="board-links" class="shortcuts" hidden aria-label="Лабораторные работы Zynq-7100">
       <a id="board-all" href="https://github.com/statura-v/put-samuraya/blob/main/projects/zynq-practice/README.md">Все 18 работ Zynq-7100 ↗</a>
       <a href="#L14">eMMC / microSD</a>

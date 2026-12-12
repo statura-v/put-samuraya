@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-label="Известный пилот и поворот канала">
+<title>Известный пилот и поворот канала</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif}.num{font-family:Consolas,monospace}</style>
+<rect x="0" y="0" width="800" height="460" rx="17" fill="#f1f6f5"/>
+<rect x="25" y="23" width="7" height="30" rx="3" fill="#087967"/>
+<text x="45" y="47" text-anchor="start" font-size="26" fill="#163441" font-weight="700">Известный пилот и поворот канала</text>
+<text x="768" y="45" text-anchor="end" font-size="18" fill="#4d6872" font-weight="600" class="num">QPSK</text>
+<rect x="54" y="80" width="352" height="352" rx="10" fill="#ffffff"/>
+<path d="M66 256 L395 256" fill="none" stroke="#4d6872" stroke-width="2" stroke-dasharray=""/>
+<path d="M230 90 L230 422" fill="none" stroke="#4d6872" stroke-width="2" stroke-dasharray=""/>
+<text x="393" y="244" text-anchor="middle" font-size="20" fill="#163441" font-weight="600">I</text>
+<text x="246" y="102" text-anchor="middle" font-size="20" fill="#163441" font-weight="600">Q</text>
+<circle cx="230" cy="256" r="131" fill="none" stroke="#aec4c5" stroke-width="2"/>
+<circle cx="322.63" cy="163.37" r="7" fill="#ffffff" stroke="#4d6872" stroke-width="2"/>
+<circle cx="137.37" cy="163.37" r="7" fill="#ffffff" stroke="#4d6872" stroke-width="2"/>
+<circle cx="137.37" cy="348.63" r="7" fill="#ffffff" stroke="#4d6872" stroke-width="2"/>
+<circle cx="322.63" cy="348.63" r="7" fill="#ffffff" stroke="#4d6872" stroke-width="2"/>
+<path d="M230 256 L322.63 163.37" fill="none" stroke="#087967" stroke-width="4" stroke-dasharray=""/>
+<path d="M322.63 163.37 L318.72 175.77" fill="none" stroke="#087967" stroke-width="4" stroke-dasharray=""/>
+<path d="M322.63 163.37 L310.23 167.28" fill="none" stroke="#087967" stroke-width="4" stroke-dasharray=""/>
+<path d="M230 256 L137.37 163.37" fill="none" stroke="#b4452a" stroke-width="4" stroke-dasharray=""/>
+<path d="M137.37 163.37 L149.77 167.28" fill="none" stroke="#b4452a" stroke-width="4" stroke-dasharray=""/>
+<path d="M137.37 163.37 L141.28 175.77" fill="none" stroke="#b4452a" stroke-width="4" stroke-dasharray=""/>
+<path d="M271.01 214.99 L268.95 213.02" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M268.95 213.02 L266.79 211.17" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M266.79 211.17 L264.55 209.41" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M264.55 209.41 L262.22 207.77" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M262.22 207.77 L259.82 206.25" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M259.82 206.25 L257.34 204.85" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M257.34 204.85 L254.8 203.57" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M254.8 203.57 L252.2 202.41" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M252.2 202.41 L249.54 201.39" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M249.54 201.39 L246.84 200.5" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M246.84 200.5 L244.09 199.74" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M244.09 199.74 L241.32 199.11" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M241.32 199.11 L238.51 198.63" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M238.51 198.63 L235.68 198.28" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M235.68 198.28 L232.85 198.07" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M232.85 198.07 L230 198" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M230 198 L227.15 198.07" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M227.15 198.07 L224.32 198.28" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M224.32 198.28 L221.49 198.63" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M221.49 198.63 L218.68 199.11" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M218.68 199.11 L215.91 199.74" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M215.91 199.74 L213.16 200.5" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M213.16 200.5 L210.46 201.39" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M210.46 201.39 L207.8 202.41" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M207.8 202.41 L205.2 203.57" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M205.2 203.57 L202.66 204.85" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M202.66 204.85 L200.18 206.25" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M200.18 206.25 L197.78 207.77" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M197.78 207.77 L195.45 209.41" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M195.45 209.41 L193.21 211.17" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M193.21 211.17 L191.05 213.02" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M191.05 213.02 L188.99 214.99" fill="none" stroke="#b4452a" stroke-width="3" stroke-dasharray=""/>
+<path d="M197.78 207.77 L188.99 214.99" fill="none" stroke="#b4452a" stroke-width="4" stroke-dasharray=""/>
+<path d="M188.99 214.99 L194.09 203.03" fill="none" stroke="#b4452a" stroke-width="4" stroke-dasharray=""/>
+<path d="M188.99 214.99 L201.71 212.31" fill="none" stroke="#b4452a" stroke-width="4" stroke-dasharray=""/>
+<circle cx="322.63" cy="163.37" r="12" fill="#ffd666" stroke="#087967" stroke-width="3"/>
+<circle cx="137.37" cy="163.37" r="7" fill="#b4452a" stroke="#b4452a" stroke-width="1"/>
+<text x="471" y="110" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Известный пилот</text>
+<text x="471" y="145" text-anchor="start" font-size="26" fill="#087967" font-weight="700" class="num">45° · (1; 1)</text>
+<text x="471" y="202" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Угол после канала</text>
+<text x="471" y="237" text-anchor="start" font-size="26" fill="#b4452a" font-weight="700" class="num">135°</text>
+<text x="471" y="294" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Поправка приёмника</text>
+<text x="471" y="329" text-anchor="start" font-size="26" fill="#295e9d" font-weight="700" class="num">-90°</text>
+<text x="471" y="403" text-anchor="start" font-size="22" fill="#163441" font-weight="650">После · 45°</text>
+</svg>

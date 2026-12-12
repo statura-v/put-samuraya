@@ -90,6 +90,27 @@ function renderModel(id, panel) {
     box.querySelector(".lab-readout output").textContent = model.value;
     note.textContent = model.note;
 
+    if (model.view === "radio") {
+      graphic.innerHTML = model.items;
+      const svg = graphic.querySelector("svg");
+      if (["F13","F14","F15","F16"].includes(id)) {
+        // On narrow screens the plot and its numeric legend stack vertically.
+        const plot = svg.cloneNode(true);
+        plot.setAttribute("class","compact-plot");
+        plot.setAttribute("viewBox","0 58 440 " + (Number(svg.getAttribute("height"))-58));
+        plot.removeAttribute("width");
+        plot.removeAttribute("height");
+        const values = [...plot.querySelectorAll('text[x="471"]')];
+        const legend = node(graphic,"div","","compact-legend");
+        for (let i=0; i<values.length; i+=2) {
+          const item = node(legend,"div");
+          node(item,"span",values[i].textContent);
+          if (values[i+1]) node(item,"b",values[i+1].textContent);
+        }
+        graphic.insertBefore(plot,legend);
+      }
+      return;
+    }
     if (["iq","spectrum"].includes(model.view)) return plot(model.view, model.items);
     if (model.view === "cache") {
       const line = node(graphic, "div", "", "cache-lines");

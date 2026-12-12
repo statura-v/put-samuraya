@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="490" viewBox="0 0 800 490" role="img" aria-label="К какой точке отнесут отсчёт?">
+<title>К какой точке отнесут отсчёт?</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif}.num{font-family:Consolas,monospace}</style>
+<rect x="0" y="0" width="800" height="490" rx="17" fill="#f1f6f5"/>
+<rect x="25" y="23" width="7" height="30" rx="3" fill="#087967"/>
+<text x="45" y="47" text-anchor="start" font-size="26" fill="#163441" font-weight="700">К какой точке отнесут отсчёт?</text>
+<text x="768" y="45" text-anchor="end" font-size="18" fill="#4d6872" font-weight="600" class="num">16-QAM</text>
+<rect x="53" y="89" width="344" height="344" rx="8" fill="#ffffff"/>
+<rect x="140" y="176" width="84" height="84" rx="6" fill="#ffedac"/>
+<path d="M139 89 L139 433" fill="none" stroke="#aec4c5" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path d="M53 347 L397 347" fill="none" stroke="#aec4c5" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path d="M225 89 L225 433" fill="none" stroke="#4d6872" stroke-width="1.7" stroke-dasharray=""/>
+<path d="M53 261 L397 261" fill="none" stroke="#4d6872" stroke-width="1.7" stroke-dasharray=""/>
+<path d="M311 89 L311 433" fill="none" stroke="#aec4c5" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path d="M53 175 L397 175" fill="none" stroke="#aec4c5" stroke-width="1.7" stroke-dasharray="5 5"/>
+<text x="96" y="459" text-anchor="middle" font-size="19" fill="#163441" font-weight="600">-3</text>
+<text x="31" y="396" text-anchor="middle" font-size="19" fill="#163441" font-weight="600">-3</text>
+<circle cx="96" cy="390" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="96" cy="304" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="96" cy="218" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="96" cy="132" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<text x="182" y="459" text-anchor="middle" font-size="19" fill="#163441" font-weight="600">-1</text>
+<text x="31" y="310" text-anchor="middle" font-size="19" fill="#163441" font-weight="600">-1</text>
+<circle cx="182" cy="390" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="182" cy="304" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="182" cy="218" r="7" fill="#ffd666" stroke="#163441" stroke-width="1.5"/>
+<circle cx="182" cy="132" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<text x="268" y="459" text-anchor="middle" font-size="19" fill="#163441" font-weight="600">1</text>
+<text x="31" y="224" text-anchor="middle" font-size="19" fill="#163441" font-weight="600">1</text>
+<circle cx="268" cy="390" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="268" cy="304" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="268" cy="218" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="268" cy="132" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<text x="354" y="459" text-anchor="middle" font-size="19" fill="#163441" font-weight="600">3</text>
+<text x="31" y="138" text-anchor="middle" font-size="19" fill="#163441" font-weight="600">3</text>
+<circle cx="354" cy="390" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="354" cy="304" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="354" cy="218" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<circle cx="354" cy="132" r="7" fill="#087967" stroke="#163441" stroke-width="1.5"/>
+<text x="417" y="267" text-anchor="middle" font-size="20" fill="#163441" font-weight="600">I</text>
+<text x="225" y="79" text-anchor="middle" font-size="20" fill="#163441" font-weight="600">Q</text>
+<circle cx="182" cy="132" r="14" fill="none" stroke="#295e9d" stroke-width="3"/>
+<path d="M182 132 L207.8 183.6" fill="none" stroke="#b4452a" stroke-width="2.5" stroke-dasharray="5 3"/>
+<circle cx="207.8" cy="183.6" r="7" fill="#b4452a" stroke="#ffffff" stroke-width="2"/>
+<text x="471" y="111" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Передано · 0110</text>
+<text x="471" y="146" text-anchor="start" font-size="26" fill="#295e9d" font-weight="700" class="num">(−1; 3)</text>
+<text x="471" y="193" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Принято</text>
+<text x="471" y="228" text-anchor="start" font-size="26" fill="#b4452a" font-weight="700" class="num">(-0,4; 1,8)</text>
+<text x="471" y="275" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Ближайшая точка</text>
+<text x="471" y="310" text-anchor="start" font-size="26" fill="#087967" font-weight="700" class="num">(-1; 1)</text>
+<text x="471" y="357" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Решение</text>
+<text x="471" y="392" text-anchor="start" font-size="26" fill="#163441" font-weight="700" class="num">0111</text>
+</svg>

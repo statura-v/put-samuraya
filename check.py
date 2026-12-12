@@ -13,6 +13,7 @@ BUILD = ROOT / "build" / "practice"
 MODEM_TESTS = BPSK / "test_modem.py"
 ZYNQ = ROOT / "projects" / "zynq-practice"
 C_TESTS = ROOT / "projects" / "c-basics" / "run.py"
+RADIO_TESTS = ROOT / "projects" / "03-digital" / "test_radio.py"
 CHECKS = {
     "1": (AXIS,),
     "2": (AXIS, "--step"),
@@ -26,6 +27,13 @@ CHECKS = {
     "c-bits": (C_TESTS, "bits"),
     "emmc": (C_TESTS, "emmc"),
     "c-ring": (C_TESTS, "ring"),
+    "qpsk": (RADIO_TESTS, "-v", "-f", "QPSK"),
+    "pilot": (RADIO_TESTS, "-v", "-f", "Pilot"),
+    "qam": (RADIO_TESTS, "-v", "-f", "QAM"),
+    "decision": (RADIO_TESTS, "-v", "-f", "Decision"),
+    "ofdm": (RADIO_TESTS, "-v", "-f", "OFDM"),
+    "prefix": (RADIO_TESTS, "-v", "-f", "Prefix"),
+    "radio": (RADIO_TESTS, "-v"),
 }
 
 
@@ -60,9 +68,13 @@ def main() -> None:
   c-bits     Изменение битового поля на C
   emmc       Границы чтения логических блоков на C
   c-ring     Состояния буфера на C
+  qpsk, pilot     Символы QPSK и коррекция фазы
+  qam, decision   Передатчик и приёмник 16-QAM
+  ofdm, prefix    Поднесущие и циклический префикс
 
 Другие проверки
   python     Модем BPSK и его совместные тесты
+  radio      Все задачи QPSK, 16-QAM и OFDM вместе
   all        Задачи 1–5 и передача пакета из XSim через модем
   zynq-data  Тестовые данные лабораторных работ
   materials  Книга, карта, тесты по главам и данные Zynq""",

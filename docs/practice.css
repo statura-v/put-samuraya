@@ -27,6 +27,16 @@
 .lab .view-trace .ruler span {background:transparent;color:var(--muted);border:0;line-height:1.15}
 .lab .view-trace .ruler b {font-weight:500;color:var(--muted)}
 .lab .visual svg {display:block;width:100%;max-width:500px;margin:auto}
+.lab .view-radio svg {height:auto;max-width:800px}
+.lab .view-radio svg.compact-plot, .lab .compact-legend {display:none}
+@media(max-width:600px) {
+  .lab .view-radio {background:#f1f6f5}
+  .lab .view-radio:has(.compact-plot) svg:first-child {display:none}
+  .lab .view-radio svg.compact-plot {display:block;width:100%;height:auto}
+  .lab .compact-legend {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .lab .compact-legend div {background:white;padding:8px 10px;border-radius:6px;font-size:13px}
+  .lab .compact-legend b {display:block;font:600 15px var(--mono);color:var(--teal)}
+}
 .lab .model-row {min-width:0}
 .lab .view-fields,.lab .view-flow {grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
 .lab .view-fields .model-row, .lab .view-flow .model-row {display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px;border-radius:8px;text-align:center;background:white;border:1px solid var(--line);font-size:14px}

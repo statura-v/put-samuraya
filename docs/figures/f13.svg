@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-label="Два бита выбирают одну точку">
+<title>Два бита выбирают одну точку</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif}.num{font-family:Consolas,monospace}</style>
+<rect x="0" y="0" width="800" height="460" rx="17" fill="#f1f6f5"/>
+<rect x="25" y="23" width="7" height="30" rx="3" fill="#087967"/>
+<text x="45" y="47" text-anchor="start" font-size="26" fill="#163441" font-weight="700">Два бита выбирают одну точку</text>
+<text x="768" y="45" text-anchor="end" font-size="18" fill="#4d6872" font-weight="600" class="num">QPSK</text>
+<rect x="54" y="80" width="352" height="352" rx="10" fill="#ffffff"/>
+<path d="M66 256 L395 256" fill="none" stroke="#4d6872" stroke-width="2" stroke-dasharray=""/>
+<path d="M230 90 L230 422" fill="none" stroke="#4d6872" stroke-width="2" stroke-dasharray=""/>
+<text x="393" y="244" text-anchor="middle" font-size="20" fill="#163441" font-weight="600">I</text>
+<text x="246" y="102" text-anchor="middle" font-size="20" fill="#163441" font-weight="600">Q</text>
+<circle cx="230" cy="256" r="138.59292911256333" fill="none" stroke="#aec4c5" stroke-width="1.8"/>
+<path d="M230 256 L328 158" fill="none" stroke="#087967" stroke-width="4" stroke-dasharray=""/>
+<path d="M328 158 L324.09 170.4" fill="none" stroke="#087967" stroke-width="4" stroke-dasharray=""/>
+<path d="M328 158 L315.6 161.91" fill="none" stroke="#087967" stroke-width="4" stroke-dasharray=""/>
+<circle cx="328" cy="158" r="13" fill="#ffd666" stroke="#163441" stroke-width="2"/>
+<text x="328" y="140" text-anchor="middle" font-size="23" fill="#163441" font-weight="700" class="num">00</text>
+<circle cx="132" cy="158" r="8" fill="#087967" stroke="#163441" stroke-width="2"/>
+<text x="132" y="140" text-anchor="middle" font-size="23" fill="#163441" font-weight="700" class="num">01</text>
+<circle cx="132" cy="354" r="8" fill="#087967" stroke="#163441" stroke-width="2"/>
+<text x="132" y="384" text-anchor="middle" font-size="23" fill="#163441" font-weight="700" class="num">11</text>
+<circle cx="328" cy="354" r="8" fill="#087967" stroke="#163441" stroke-width="2"/>
+<text x="328" y="384" text-anchor="middle" font-size="23" fill="#163441" font-weight="700" class="num">10</text>
+<text x="471" y="124" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Пара битов</text>
+<text x="471" y="159" text-anchor="start" font-size="26" fill="#163441" font-weight="700" class="num">00</text>
+<text x="471" y="223" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Координаты I и Q</text>
+<text x="471" y="258" text-anchor="start" font-size="26" fill="#087967" font-weight="700" class="num">(1; 1)</text>
+<text x="471" y="322" text-anchor="start" font-size="19" fill="#4d6872" font-weight="500">Фаза от оси I</text>
+<text x="471" y="357" text-anchor="start" font-size="26" fill="#295e9d" font-weight="700" class="num">45°</text>
+</svg>

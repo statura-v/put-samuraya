@@ -38,13 +38,14 @@ fieldset{border:1px solid var(--line);border-radius:6px;padding:1rem;margin:1.2r
 <script src="../../docs/steps.js"></script>
 <script src="../../docs/scores.js"></script>
 <script src="../../docs/questions.js"></script>
+<script src="../../docs/radio.js"></script>
 <script src="../../docs/models.js"></script>
 <script src="../../docs/simulate.js"></script>
 <script src="../../docs/lab.js"></script>
 <script src="../../docs/quiz.js"></script>
 </head>
 <body><header class="top"><div><a class="brand" href="#home">Книжка по практике</a><nav aria-label="Разделы" class="toolbar"><a href="../../docs/index.html">Карта</a><a href="#tasks">Задачи</a><a href="#projects">Проекты</a><a href="#experiments">Модели</a><a href="#journal">Журнал</a></nav></div></header>
-<div class="layout"><aside class="sidebar"><details id="contents"><summary>Три направления · 59 глав</summary><nav id="chapters" aria-label="Главы"></nav></details></aside><main id="view" tabindex="-1"></main></div>
+<div class="layout"><aside class="sidebar"><details id="contents"><summary>Три направления · 65 глав</summary><nav id="chapters" aria-label="Главы"></nav></details></aside><main id="view" tabindex="-1"></main></div>
 <script type="application/json" id="courseData"><!--COURSE_DATA--></script>
 <script><!--EXPERIMENTS_JS--></script>
 <script>
@@ -118,7 +119,7 @@ function article(d){
 function home(){
   title('Книжка по практике','Три направления');
   const block=el('section');
-  block.innerHTML='<p>Выберите тему. В каждой главе можно менять условия опыта, ответить на три вопроса и посмотреть разбор.</p><div class="cards"><a href="#chapter-1"><strong>Процессоры и Linux →</strong><span>Память, ARM, загрузка, Linux и RK3568</span></a><a href="#rtl-01"><strong>Zynq и ПЛИС →</strong><span>Регистры, AXI, программируемая логика и отладка</span></a><a href="#rtl-03"><strong>Модуляция и ЦОС →</strong><span>Сигналы, BPSK, приём, фильтры и I/Q</span></a><a href="#experiments"><strong>Дополнительные модели →</strong><span>Загрузка, AXI, MMU, кэш, потоки и DMA</span></a></div><h2>Справочные материалы</h2><p><a href="#hardware">Карта адресов</a> · <a href="materials/rk3568-zynq-boot-guide.pdf">PDF</a> · <a href="materials/rk3568-zynq-dt-lab.zip">Практикум DTS/DTB</a> · <a href="#reading">Источники</a> · <a href="#glossary">Словарь</a> · <a href="#roadmap">Все занятия</a></p>';
+  block.innerHTML='<p>Выберите тему. В каждой главе можно менять условия опыта, ответить на три вопроса и посмотреть разбор.</p><div class="cards"><a href="#chapter-1"><strong>Процессоры и Linux →</strong><span>Память, ARM, загрузка, Linux и RK3568</span></a><a href="#rtl-01"><strong>Zynq и ПЛИС →</strong><span>Регистры, AXI, программируемая логика и отладка</span></a><a href="#rtl-03"><strong>Модуляция и ЦОС →</strong><span>BPSK, QPSK, 16-QAM, OFDM, фильтры и I/Q</span></a><a href="#experiments"><strong>Дополнительные модели →</strong><span>Загрузка, AXI, MMU, кэш, потоки и DMA</span></a></div><h2>Справочные материалы</h2><p><a href="#hardware">Карта адресов</a> · <a href="materials/rk3568-zynq-boot-guide.pdf">PDF</a> · <a href="materials/rk3568-zynq-dt-lab.zip">Практикум DTS/DTB</a> · <a href="#reading">Источники</a> · <a href="#glossary">Словарь</a> · <a href="#roadmap">Все занятия</a></p>';
   view.append(block);
 }
 function journal(){

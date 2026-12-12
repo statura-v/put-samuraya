@@ -22,14 +22,14 @@
   <rect x="826" y="18" width="225" height="45" rx="10" fill="#182b36"/>
   <text x="853" y="47" style="fill:white">Открыть карту</text>
   <path d="M1009 47l14-14m-13 0h13v13" stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round"/>
-  <text class="small" x="340" y="46">59 опытов · 177 вопросов</text>
+  <text class="small" x="340" y="46">65 опытов · 195 вопросов</text>
   <g transform="translate(30 82)">
     <rect class="box" width="323" height="154" rx="12"/>
     <rect x="17" y="15" width="51" height="50" rx="9" fill="#d9e8fb"/>
     <path d="M28 34h29v20H28zM34 28v6m8-6v6m8-6v6M34 54v6m8-6v6m8-6v6M34 40h16v8H34z" class="wire" style="stroke:#173847;stroke-width:2"/>
     <text x="79" y="46" style="font-size:21px">Процессоры и Linux</text>
     <text x="18" y="96">ARM · MMU · RK3568</text>
-    <text class="small" x="18" y="130">37 глав · 45 шагов</text>
+    <text class="small" x="18" y="130">37 глав · 46 шагов</text>
   </g>
   <g transform="translate(378 82)">
     <rect class="box" width="323" height="154" rx="12"/>
@@ -37,7 +37,7 @@
     <path d="M24 49h8V30h10v19h10V30h10" stroke="#173847" stroke-width="3" fill="none"/>
     <text x="79" y="46" style="font-size:21px">Zynq и ПЛИС</text>
     <text x="18" y="96">SystemVerilog · AXI · DMA</text>
-    <text class="small" x="18" y="130">17 глав · 57 шагов</text>
+    <text class="small" x="18" y="130">17 глав · 64 шага</text>
   </g>
   <g transform="translate(726 82)">
     <rect class="box" width="323" height="154" rx="12"/>
@@ -45,7 +45,7 @@
     <path d="M23 40h39M42 20v40" class="wire" style="stroke-width:1.6"/>
     <circle cx="30" cy="40" r="4.5" fill="#173847"/><circle cx="54" cy="40" r="4.5" fill="#173847"/>
     <text x="79" y="46" style="font-size:21px">Модуляция и ЦОС</text>
-    <text x="18" y="96">BPSK · Фильтры · I/Q</text>
-    <text class="small" x="18" y="130">5 глав · 9 шагов</text>
+    <text x="18" y="96">QPSK · 16-QAM · OFDM</text>
+    <text class="small" x="18" y="130">11 глав · 21 шаг</text>
   </g>
 </svg>
