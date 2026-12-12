@@ -8,6 +8,26 @@ URL = (DOCS / "tracks.html").as_uri()
 EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 
 
+def check_numbers(page):
+    """Recalculate the numerical exercises without consulting the answer key."""
+    samples = [1, 0, 1, 0, 0, 0, 0, 1, 1, 1]
+    pressed = next(i for i in range(3, len(samples)+1) if samples[i-3:i] == [0]*3)
+    embedded = [
+        260 % 256, (1 << 5) | (1 << 1), 9-3, int.from_bytes(bytes([2, 1]), "little"),
+        pressed, (4-250) % 256, 115200 // (1+8+1), 16-27 % 16,
+        0b1111 & ~0b0100, 16-1, 6-4, len(range(0, 23, 5)),
+        (2+1)*4, 64-4, 4*1024, (1-254-1) % 256,
+    ]
+    rtl = [
+        2**4, 2, (16).bit_length(), sum(v & r for v, r in zip([1,1,0,1], [0,1,1,1])),
+        (5-1).bit_length(), sum([0,0,1,1]), 3+5-6, 12-9,
+        8-11, 100_000_000 // 1_000_000, sum(2 <= t < 7 for t in (0,10,20)), sum([1,2,1])*255,
+        len(["AW", "W", "B"]), 2*4+1, 1024-256, 32//8 * 100//2,
+    ]
+    for name, answers in (("embedded", embedded), ("rtl", rtl)):
+        assert page.evaluate("name => tracks[name].lessons.map(row => row[6])", name) == answers
+
+
 def check_signals(page):
     """Compare every eight-cycle READY pattern with the first three ready edges."""
     traces = page.evaluate("""() => {
@@ -39,6 +59,7 @@ def check(browser, width):
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.set_default_timeout(5000)
     page.goto(URL + "#embedded")
+    check_numbers(page)
     assert page.evaluate("window.scrollY") == 0
     page.click('[data-id="4"]')
     assert page.inner_text("#result").startswith("73 ")
